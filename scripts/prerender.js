@@ -56,7 +56,10 @@ async function prerender() {
     const { html: appHtml } = render(url);
     const meta = ROUTES_METADATA[url];
 
-    let pageHtml = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    const cleanedAppHtml = appHtml
+      .replace(/style="([^"]*?)opacity:\s*0(?![.0-9])(;?)/g, 'style="$1opacity:1$2');
+
+    let pageHtml = template.replace('<div id="root"></div>', `<div id="root">${cleanedAppHtml}</div>`);
 
     if (meta) {
       pageHtml = pageHtml
