@@ -11,8 +11,9 @@ const defaultRenderItem = (item) => (
                     fontSize: '0.65rem', 
                     padding: '4px 8px', 
                     borderRadius: 'var(--radius-pill)', 
-                    backgroundColor: 'rgba(255, 92, 40, 0.1)', 
+                    background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
                     color: 'var(--accent-primary)',
+                    border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)',
                     fontWeight: 'var(--fw-bold)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.05em'

@@ -82,7 +82,7 @@ const ProjectAzafran = () => {
                     ]}
                     renderItem={(item) => (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 6px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-primary)' }}>
                                 {item.label}
                             </p>
                             <p style={{ fontWeight: 'var(--fw-medium)', margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>{item.text}</p>
@@ -136,7 +136,7 @@ const ProjectAzafran = () => {
                     ]}
                     renderItem={(pilar) => (
                         <>
-                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 6px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{pilar.type}</p>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{pilar.type}</p>
                             <p style={{ fontWeight: 'var(--fw-medium)', margin: '0 0 var(--space-2)', fontSize: '1.05rem', color: 'var(--accent-primary)' }}>{pilar.name}</p>
                             <p style={{ fontSize: '0.9rem', margin: 0, opacity: 0.8, lineHeight: 1.6 }}>{pilar.desc}</p>
                         </>
@@ -199,3 +199,4 @@ const ProjectAzafran = () => {
 };
 
 export default ProjectAzafran;
+

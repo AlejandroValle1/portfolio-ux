@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
 import ProjectSection from '../components/ProjectSection';
 import ProjectGroupLabel from '../components/ProjectGroupLabel';
@@ -17,8 +17,21 @@ const ProjectSmartock = () => {
     const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [], index: 0 });
     const [activeScreenIdx, setActiveScreenIdx] = useState(0);
     const [activeVersionIdx, setActiveVersionIdx] = useState(-1);
-    const [activeTab, setActiveTab] = useState('general'); // 'general' | 'despiece'
+    const [searchParams, setSearchParams] = useSearchParams();
+    const activeTab = searchParams.get('tab') === 'despiece' ? 'despiece' : 'general';
     const { isMobile } = usePerformance();
+
+    const handleTabChange = (tab, scrollToTabs = true) => {
+        if (tab === 'despiece') {
+            setSearchParams({ tab: 'despiece' }, { replace: true });
+        } else {
+            setSearchParams({}, { replace: true });
+        }
+        if (scrollToTabs) {
+            const el = document.getElementById('smartock-tabs');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+    };
 
     const GENERAL_INDEX = [
         { label: 'Introducción y Desafío', id: 'smartock-intro' },
@@ -140,11 +153,7 @@ const ProjectSmartock = () => {
                     boxShadow: '0 8px 24px rgba(0,0,0,0.06)'
                 }}>
                     <button
-                        onClick={() => {
-                            setActiveTab('general');
-                            const el = document.getElementById('smartock-tabs');
-                            if (el) el.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => handleTabChange('general')}
                         style={{
                             flex: 1,
                             padding: '12px 20px',
@@ -167,11 +176,7 @@ const ProjectSmartock = () => {
                     </button>
 
                     <button
-                        onClick={() => {
-                            setActiveTab('despiece');
-                            const el = document.getElementById('smartock-tabs');
-                            if (el) el.scrollIntoView({ behavior: 'smooth' });
-                        }}
+                        onClick={() => handleTabChange('despiece')}
                         style={{
                             flex: 1,
                             padding: '12px 20px',
@@ -265,10 +270,10 @@ const ProjectSmartock = () => {
                                 <span style={{ 
                                     fontSize: '0.65rem', 
                                     padding: '4px 8px', 
-                                    borderRadius: '4px', 
-                                    backgroundColor: 'var(--surface-color)', 
-                                    color: 'var(--text-color)', 
-                                    border: '1px solid var(--border-inactive)', 
+                                    borderRadius: 'var(--radius-pill)', 
+                                    background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', 
+                                    color: 'var(--accent-primary)', 
+                                    border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                     textTransform: 'uppercase', 
                                     letterSpacing: '0.05em', 
                                     fontWeight: 'var(--fw-bold)' 
@@ -276,7 +281,7 @@ const ProjectSmartock = () => {
                                     {item.teoria}
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 6px', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 {item.label}
                             </p>
                             <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85 }}>{item.text}</p>
@@ -304,7 +309,7 @@ const ProjectSmartock = () => {
                     ]}
                     renderItem={(persona) => (
                         <>
-                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 6px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{persona.type}</p>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{persona.type}</p>
                             <p style={{ fontWeight: 'var(--fw-medium)', margin: '0 0 var(--space-2)', fontSize: '1.05rem', color: 'var(--accent-primary)' }}>{persona.name}</p>
                             <p style={{ fontSize: '0.9rem', margin: 0, opacity: 0.8, lineHeight: 1.6 }}>{persona.desc}</p>
                         </>
@@ -712,11 +717,7 @@ const ProjectSmartock = () => {
             {/* ── Feature Highlight: Módulo Despiece ── */}
             <div className="container" style={{ paddingTop: 'var(--space-12)' }}>
                 <div 
-                    onClick={() => {
-                        setActiveTab('despiece');
-                        const el = document.getElementById('smartock-tabs');
-                        if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }}
+                    onClick={() => handleTabChange('despiece')}
                     className="glass-card btn-elegant"
                     style={{
                         padding: 'clamp(var(--space-6), 4vw, var(--space-10))',
@@ -733,7 +734,7 @@ const ProjectSmartock = () => {
                     }}
                 >
                     <div style={{ maxWidth: '680px' }}>
-                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', display: 'block', marginBottom: '6px' }}>
+                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', display: 'block', marginBottom: '8px' }}>
                             Feature Deep Dive · Operación de Carnicerías
                         </span>
                         <h4 style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2.2rem)', fontWeight: 'var(--fw-black)', margin: 0, color: 'var(--text-color)', letterSpacing: '-0.02em' }}>
@@ -763,11 +764,7 @@ const ProjectSmartock = () => {
             </div>
             </>
             ) : (
-                <SmartockDespieceSection onSwitchToMain={() => {
-                    setActiveTab('general');
-                    const el = document.getElementById('smartock-tabs');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }} />
+                <SmartockDespieceSection onSwitchToMain={() => handleTabChange('general')} />
             )}
 
             {/* ── Navegación al siguiente proyecto ── */}
@@ -787,3 +784,5 @@ const ProjectSmartock = () => {
 };
 
 export default ProjectSmartock;
+
+

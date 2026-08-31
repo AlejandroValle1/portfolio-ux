@@ -26,9 +26,9 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         alignItems: 'center',
                         gap: '8px',
                         padding: '4px 10px',
-                        borderRadius: '4px',
-                        backgroundColor: 'var(--surface-color)',
-                        border: '1px solid var(--border-inactive)',
+                        borderRadius: 'var(--radius-pill)',
+                        background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                        border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)',
                         color: 'var(--accent-primary)',
                         fontSize: '0.7rem',
                         fontWeight: 'var(--fw-bold)',
@@ -99,8 +99,8 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)' }}>
                     {/* Modelo Convencional */}
                     <div className="glass-card" style={{
-                        padding: 'var(--space-6)',
-                        borderRadius: 'var(--radius-inner)',
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
                         border: '1.5px solid var(--border-inactive)',
                         backgroundColor: 'var(--surface-color)'
                     }}>
@@ -108,10 +108,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             <span style={{ 
                                 fontSize: '0.65rem', 
                                 padding: '4px 8px', 
-                                borderRadius: '4px', 
-                                backgroundColor: 'var(--surface-color)', 
-                                color: 'var(--text-color)', 
-                                border: '1px solid var(--border-inactive)', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                 textTransform: 'uppercase', 
                                 letterSpacing: '0.05em', 
                                 fontWeight: 'var(--fw-bold)',
@@ -131,7 +128,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             fontSize: '0.9rem',
                             padding: 'var(--space-3)',
                             backgroundColor: 'rgba(0,0,0,0.04)',
-                            borderRadius: '4px',
+                            borderRadius: 'var(--radius-small)',
                             border: '1px solid var(--border-inactive)'
                         }}>
                             <div>📦 Producto ingresa</div>
@@ -147,8 +144,8 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
 
                     {/* Modelo Carnicería */}
                     <div className="glass-card" style={{
-                        padding: 'var(--space-6)',
-                        borderRadius: 'var(--radius-inner)',
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
                         border: '1.5px solid var(--accent-primary)',
                         backgroundColor: 'var(--surface-color)',
                         boxShadow: '0 8px 30px rgba(0,0,0,0.06)'
@@ -157,10 +154,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             <span style={{ 
                                 fontSize: '0.65rem', 
                                 padding: '4px 8px', 
-                                borderRadius: '4px', 
-                                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', 
-                                color: 'var(--accent-primary)', 
-                                border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                 textTransform: 'uppercase', 
                                 letterSpacing: '0.05em', 
                                 fontWeight: 'var(--fw-bold)',
@@ -180,7 +174,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             fontSize: '0.9rem',
                             padding: 'var(--space-3)',
                             backgroundColor: 'color-mix(in srgb, var(--accent-primary) 6%, transparent)',
-                            borderRadius: '4px',
+                            borderRadius: 'var(--radius-small)',
                             border: '1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent)'
                         }}>
                             <div>🚚 Ingreso de Media Res</div>
@@ -200,10 +194,10 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                 {/* Pregunta Clave de Diseño */}
                 <div style={{
                     marginTop: 'var(--space-8)',
-                    padding: 'var(--space-6) var(--space-8)',
+                    padding: 'var(--space-4) var(--space-6)',
                     borderLeft: '4px solid var(--accent-primary)',
                     backgroundColor: 'var(--surface-color)',
-                    borderRadius: '0 var(--radius-inner) var(--radius-inner) 0',
+                    borderRadius: 'var(--radius-card)',
                     border: '1.5px solid var(--border-inactive)',
                     borderLeftWidth: '4px',
                     boxShadow: '0 4px 20px rgba(0,0,0,0.04)'
@@ -212,10 +206,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         <span style={{ 
                             fontSize: '0.65rem', 
                             padding: '4px 8px', 
-                            borderRadius: '4px', 
-                            backgroundColor: 'var(--surface-color)', 
-                            color: 'var(--accent-primary)', 
-                            border: '1px solid var(--border-inactive)', 
+                            borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                             textTransform: 'uppercase', 
                             letterSpacing: '0.05em', 
                             fontWeight: 'var(--fw-bold)',
@@ -264,10 +255,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                                 <span style={{ 
                                     fontSize: '0.65rem', 
                                     padding: '4px 8px', 
-                                    borderRadius: '4px', 
-                                    backgroundColor: 'var(--surface-color)', 
-                                    color: 'var(--text-color)', 
-                                    border: '1px solid var(--border-inactive)', 
+                                    borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                     textTransform: 'uppercase', 
                                     letterSpacing: '0.05em', 
                                     fontWeight: 'var(--fw-bold)',
@@ -276,7 +264,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                                     {item.teoria}
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-1)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 {item.label}
                             </p>
                             <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85 }}>
@@ -302,49 +290,57 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         borderRadius: 'var(--radius-card)',
                         boxShadow: '0 8px 32px rgba(0,0,0,0.06)'
                     }}>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 'var(--space-4)', alignItems: 'center' }}>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                                <div style={{ padding: '12px 16px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', textAlign: 'center', fontWeight: 'var(--fw-bold)', fontSize: '0.85rem', color: 'var(--text-color)' }}>
+                        <div style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '16px',
+                            overflowX: 'auto',
+                            paddingBottom: '8px',
+                        }}>
+                            {/* Columna 1: Entradas */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                                <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', textAlign: 'center', fontWeight: 'var(--fw-bold)', fontSize: '0.85rem', color: 'var(--text-color)', whiteSpace: 'nowrap' }}>
                                     🐂 INGRESO POR TROPA
                                 </div>
-                                <div style={{ padding: '12px 16px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', textAlign: 'center', fontWeight: 'var(--fw-bold)', fontSize: '0.85rem', color: 'var(--text-color)' }}>
+                                <div style={{ padding: '12px 16px', borderRadius: '8px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', textAlign: 'center', fontWeight: 'var(--fw-bold)', fontSize: '0.85rem', color: 'var(--text-color)', whiteSpace: 'nowrap' }}>
                                     🚛 INGRESO DIRECTO
                                 </div>
                             </div>
 
-                            <div style={{ textAlign: 'center', fontSize: '1.5rem', color: 'var(--accent-primary)', opacity: 0.8 }}>
-                                ➔
-                            </div>
+                            {/* Flecha 1 */}
+                            <div style={{ fontSize: '1.5rem', color: 'var(--accent-primary)', opacity: 0.8, flexShrink: 0 }}>➔</div>
 
-                            <div style={{ padding: '16px', borderRadius: 'var(--radius-small)', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', border: '1.5px solid var(--accent-primary)', textAlign: 'center' }}>
+                            {/* Columna 2: Estado intermedio */}
+                            <div style={{ padding: '16px 20px', borderRadius: '12px', backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', border: '1.5px solid var(--accent-primary)', textAlign: 'center', flexShrink: 0 }}>
                                 <span style={{ 
                                     fontSize: '0.65rem', 
                                     padding: '3px 8px', 
-                                    borderRadius: '4px', 
-                                    backgroundColor: 'var(--surface-color)', 
-                                    color: 'var(--accent-primary)', 
-                                    border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                    borderRadius: 'var(--radius-pill)',
+                                    background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                                    border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)',
+                                    color: 'var(--accent-primary)',
                                     textTransform: 'uppercase', 
                                     letterSpacing: '0.05em', 
                                     fontWeight: 'var(--fw-bold)',
                                     display: 'inline-block',
-                                    marginBottom: 'var(--space-1)'
+                                    marginBottom: '8px'
                                 }}>
                                     Estado Intermedio
                                 </span>
-                                <strong style={{ fontSize: '0.95rem', color: 'var(--text-color)', display: 'block' }}>
+                                <strong style={{ fontSize: '0.95rem', color: 'var(--text-color)', display: 'block', whiteSpace: 'nowrap' }}>
                                     PENDIENTE DE DESPIECE
                                 </strong>
                             </div>
 
-                            <div style={{ textAlign: 'center', fontSize: '1.5rem', color: 'var(--accent-primary)', opacity: 0.8 }}>
-                                ➔
-                            </div>
+                            {/* Flecha 2 */}
+                            <div style={{ fontSize: '1.5rem', color: 'var(--accent-primary)', opacity: 0.8, flexShrink: 0 }}>➔</div>
 
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-                                <div style={{ padding: '8px 12px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)' }}>🥩 Cortes (Stock)</div>
-                                <div style={{ padding: '8px 12px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)' }}>🦴 Subproductos</div>
-                                <div style={{ padding: '8px 12px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)' }}>⚖️ Desperdicio / Merma</div>
+                            {/* Columna 3: Salidas */}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flexShrink: 0 }}>
+                                <div style={{ padding: '8px 16px', borderRadius: '8px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)', whiteSpace: 'nowrap' }}>🥩 Cortes (Stock)</div>
+                                <div style={{ padding: '8px 16px', borderRadius: '8px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)', whiteSpace: 'nowrap' }}>🦴 Subproductos</div>
+                                <div style={{ padding: '8px 16px', borderRadius: '8px', backgroundColor: 'var(--surface-color)', border: '1px solid var(--border-inactive)', fontSize: '0.85rem', fontWeight: 'var(--fw-medium)', whiteSpace: 'nowrap' }}>⚖️ Desperdicio / Merma</div>
                             </div>
                         </div>
                     </div>
@@ -364,8 +360,8 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 'var(--space-6)' }}>
                     {/* Estructura del Árbol */}
                     <div className="glass-card" style={{
-                        padding: 'var(--space-6)',
-                        borderRadius: 'var(--radius-inner)',
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
                         border: '1.5px solid var(--border-inactive)',
                         backgroundColor: 'var(--surface-color)'
                     }}>
@@ -373,10 +369,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             <span style={{ 
                                 fontSize: '0.65rem', 
                                 padding: '4px 8px', 
-                                borderRadius: '4px', 
-                                backgroundColor: 'var(--surface-color)', 
-                                color: 'var(--text-color)', 
-                                border: '1px solid var(--border-inactive)', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                 textTransform: 'uppercase', 
                                 letterSpacing: '0.05em', 
                                 fontWeight: 'var(--fw-bold)',
@@ -403,8 +396,8 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
 
                     {/* Recetas en contexto */}
                     <div className="glass-card" style={{
-                        padding: 'var(--space-6)',
-                        borderRadius: 'var(--radius-inner)',
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
                         border: '1.5px solid var(--border-inactive)',
                         backgroundColor: 'var(--surface-color)',
                         display: 'flex',
@@ -415,10 +408,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             <span style={{ 
                                 fontSize: '0.65rem', 
                                 padding: '4px 8px', 
-                                borderRadius: '4px', 
-                                backgroundColor: 'var(--surface-color)', 
-                                color: 'var(--text-color)', 
-                                border: '1px solid var(--border-inactive)', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                 textTransform: 'uppercase', 
                                 letterSpacing: '0.05em', 
                                 fontWeight: 'var(--fw-bold)',
@@ -438,19 +428,19 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
 
                 {/* Decisiones Clave en Cards */}
                 <div style={{ marginTop: 'var(--space-16)' }}>
-                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-6)', color: 'var(--text-color)' }}>
+                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-4)', color: 'var(--text-color)' }}>
                         Seis Decisiones Clave de Lógica de Producto
                     </h4>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)' }}>
                         {/* 1. Pendientes como estado */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Estado Operativo
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Pendientes como estado
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -459,13 +449,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         </div>
 
                         {/* 2. Carga en vivo vs diferida */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Flexibilidad de Carga
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Carga en vivo vs. Diferida
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -474,13 +464,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         </div>
 
                         {/* 3. Recetas como referencia */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Regla de Dominio
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Receta orienta, la realidad manda
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -489,13 +479,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         </div>
 
                         {/* 4. Balance de peso */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Consistencia Física
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Balance de Peso Estricto
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -504,13 +494,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         </div>
 
                         {/* 5. Borrador vs Confirmación */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Control de Stock
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Borrador vs. Confirmación
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -519,13 +509,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         </div>
 
                         {/* 6. Roles: Operador vs Admin */}
-                        <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-inner)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
                             <div style={{ marginBottom: 'var(--space-2)' }}>
-                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: '4px', backgroundColor: 'var(--surface-color)', color: 'var(--text-color)', border: '1px solid var(--border-inactive)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)', display: 'inline-block' }}>
                                     Jerarquía de Roles
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--accent-primary)' }}>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
                                 Información según el Rol
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -556,8 +546,8 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                         { num: '06', title: 'Mostrar a cada persona lo necesario', desc: 'La profundidad del sistema no debe convertirse automáticamente en complejidad o sobrecarga visual en la pantalla del operador.' }
                     ].map((principle) => (
                         <div key={principle.num} className="glass-card" style={{
-                            padding: 'var(--space-6)',
-                            borderRadius: 'var(--radius-inner)',
+                            padding: 'var(--space-4)',
+                            borderRadius: '20px',
                             border: '1.5px solid var(--border-inactive)',
                             backgroundColor: 'var(--surface-color)',
                             position: 'relative',
@@ -578,10 +568,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                                 <span style={{ 
                                     fontSize: '0.65rem', 
                                     padding: '4px 8px', 
-                                    borderRadius: '4px', 
-                                    backgroundColor: 'var(--surface-color)', 
-                                    color: 'var(--accent-primary)', 
-                                    border: '1px solid var(--border-inactive)', 
+                                    borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                     textTransform: 'uppercase', 
                                     letterSpacing: '0.05em', 
                                     fontWeight: 'var(--fw-bold)',
@@ -590,7 +577,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                                     Principio {principle.num}
                                 </span>
                             </div>
-                            <p style={{ fontSize: '1.1rem', fontWeight: 'var(--fw-bold)', margin: '0 0 var(--space-2)', color: 'var(--text-color)' }}>
+                            <p style={{ fontSize: '1.1rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--text-color)' }}>
                                 {principle.title}
                             </p>
                             <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85, margin: 0 }}>
@@ -613,21 +600,19 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
             >
                 {/* Alerta de Honestidad de Diseño */}
                 <div style={{
-                    padding: 'var(--space-6) var(--space-8)',
-                    borderRadius: 'var(--radius-inner)',
+                    padding: 'var(--space-4) var(--space-6)',
+                    borderRadius: 'var(--radius-card)',
                     backgroundColor: 'var(--surface-color)',
                     border: '1.5px solid var(--border-inactive)',
                     borderLeft: '4px solid var(--accent-primary)',
+                    borderLeftWidth: '4px',
                     boxShadow: '0 4px 20px rgba(0,0,0,0.04)'
                 }}>
                     <div style={{ marginBottom: 'var(--space-2)' }}>
                         <span style={{ 
                             fontSize: '0.65rem', 
                             padding: '4px 8px', 
-                            borderRadius: '4px', 
-                            backgroundColor: 'var(--surface-color)', 
-                            color: 'var(--accent-primary)', 
-                            border: '1px solid var(--border-inactive)', 
+                            borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                             textTransform: 'uppercase', 
                             letterSpacing: '0.05em', 
                             fontWeight: 'var(--fw-bold)',
@@ -646,13 +631,13 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
 
                 {/* Mi Aporte */}
                 <div style={{ marginTop: 'var(--space-16)' }}>
-                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-6)', color: 'var(--text-color)' }}>
+                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-4)', color: 'var(--text-color)' }}>
                         Mi aporte integral como Product Designer
                     </h4>
                     <div style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: 'var(--space-3)'
+                        gap: 'var(--space-2)'
                     }}>
                         {[
                             'Comprender y descomponer una operación física específica del dominio',
@@ -666,10 +651,10 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             'Trabajar codo a codo con los 2 desarrolladores hasta producción'
                         ].map((item, idx) => (
                             <div key={idx} style={{
-                                padding: '14px 18px',
-                                borderRadius: '4px',
+                                padding: '12px 16px',
+                                borderRadius: 'var(--radius-small)',
                                 backgroundColor: 'var(--surface-color)',
-                                border: '1px solid var(--border-inactive)',
+                                border: '1.5px solid var(--border-inactive)',
                                 fontSize: '0.9rem',
                                 lineHeight: 1.5,
                                 display: 'flex',
@@ -718,10 +703,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             <span style={{ 
                                 fontSize: '0.65rem', 
                                 padding: '4px 8px', 
-                                borderRadius: '4px', 
-                                backgroundColor: 'var(--surface-color)', 
-                                color: 'var(--accent-primary)', 
-                                border: '1px solid var(--border-inactive)', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
                                 textTransform: 'uppercase', 
                                 letterSpacing: '0.05em', 
                                 fontWeight: 'var(--fw-bold)',
@@ -753,3 +735,7 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
 };
 
 export default SmartockDespieceSection;
+
+
+
+
