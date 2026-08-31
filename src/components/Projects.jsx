@@ -34,7 +34,7 @@ const projectsSummary = [
         tags: ["E-commerce", "Web Design", "UX Research"],
         link: "/tienda-tecno",
         image: "/Mockup-home-tienda_tecno.webp",
-        imgStyle: { objectFit: 'contain', scale: 1.6, backgroundColor: '#fff' }
+        imgStyle: { objectFit: 'contain', scale: 1, backgroundColor: '#fff' }
     },
     {
         id: 'azafran',
