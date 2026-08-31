@@ -19,7 +19,7 @@ const StepCard = ({ step, index, isActive, isLeft, isMobile, isLowEnd }) => {
     return (
         <motion.div
             /* ── Enter animation ── */
-            initial={{ opacity: 0, x: isMobile ? 0 : (isLeft ? -40 : 40), y: isMobile ? 20 : 0 }}
+            initial={typeof window === 'undefined' ? false : { opacity: 0, x: isMobile ? 0 : (isLeft ? -40 : 40), y: isMobile ? 20 : 0 }}
             whileInView={{ opacity: 1, x: 0, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
 
