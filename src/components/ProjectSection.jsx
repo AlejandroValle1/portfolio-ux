@@ -75,6 +75,7 @@ const ProjectSection = ({
                         width: '100%',
                         borderRadius: 'var(--radius-inner)',
                         overflow: 'hidden',
+                        backgroundColor: 'var(--surface-color)',
                         border: '1.5px solid var(--border-inactive)',
                         boxShadow: '0 8px 24px rgba(0, 0, 0, 0.05)',
                         cursor: onImageClick ? 'pointer' : 'default',
@@ -89,11 +90,14 @@ const ProjectSection = ({
                     />
                     {imageCaption && (
                         <p style={{
-                            padding: 'var(--space-2) var(--space-4)',
-                            fontSize: '0.8rem',
-                            opacity: 0.5,
-                            fontStyle: 'italic',
+                            padding: 'var(--space-3) var(--space-4)',
+                            fontSize: '0.85rem',
+                            color: 'var(--text-color)',
+                            opacity: 0.95,
+                            fontWeight: 'var(--fw-medium)',
+                            fontStyle: 'normal',
                             margin: 0,
+                            backgroundColor: 'var(--surface-color)',
                             borderTop: '1px solid var(--border-inactive)'
                         }}>
                             {imageCaption}

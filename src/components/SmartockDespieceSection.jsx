@@ -5,7 +5,7 @@ import ProjectGroupLabel from './ProjectGroupLabel';
 import SpotlightGrid from './SpotlightGrid';
 import ProjectSummary from './ProjectSummary';
 
-const SmartockDespieceSection = ({ onSwitchToMain }) => {
+const SmartockDespieceSection = ({ onSwitchToMain, openLightbox }) => {
     return (
         <div style={{ position: 'relative' }}>
             {/* ── Sub-Hero / Header del Módulo ── */}
@@ -95,6 +95,9 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                 icon="🥩"
                 title="Cuando un inventario tradicional no alcanza"
                 text="Smartock es un sistema de gestión para comercios y PyMEs. Al incorporar operaciones específicas de carnicerías apareció un problema que un inventario tradicional no podía representar correctamente: Una media res no permanece como un único producto, sino que se transforma físicamente en múltiples cortes vendibles."
+                image="/pendientes-con-medias.webp"
+                imageCaption="Vista de inventario en Smartock: Cola de medias reses ingresadas y pendientes de despiece con información de origen y pesaje inicial."
+                onImageClick={openLightbox}
             >
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)' }}>
                     {/* Modelo Convencional */}
@@ -523,8 +526,74 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                             </p>
                         </div>
                     </div>
+
+                    {/* Visual Highlights: Recetas y Balance de Pesos */}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'var(--space-6)', marginTop: 'var(--space-8)' }}>
+                        {/* 1. Recetas */}
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)' }}>
+                                    Regla #3 · Rendimiento Teórico
+                                </span>
+                                <span style={{ fontSize: '0.75rem', opacity: 0.6, fontWeight: 'var(--fw-medium)' }}>
+                                    🔍 Zoom
+                                </span>
+                            </div>
+                            <div 
+                                onClick={() => openLightbox && openLightbox('/recetas-listado.webp')}
+                                style={{ borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border-inactive)', cursor: 'zoom-in', position: 'relative' }}
+                            >
+                                <img src="/recetas-listado.webp" alt="Listado de recetas de despiece" style={{ width: '100%', height: 'auto', display: 'block' }} />
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.5, opacity: 0.85 }}>
+                                <strong>Catálogo de Recetas:</strong> Las proporciones de cortes orientan al usuario sobre el rendimiento esperado sin bloquear la carga de datos reales.
+                            </p>
+                        </div>
+
+                        {/* 2. Balance de Pesos */}
+                        <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '20px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '4px 8px', borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 'var(--fw-bold)' }}>
+                                    Regla #4 · Consistencia Física
+                                </span>
+                                <span style={{ fontSize: '0.75rem', opacity: 0.6, fontWeight: 'var(--fw-medium)' }}>
+                                    🔍 Zoom
+                                </span>
+                            </div>
+                            <div 
+                                onClick={() => openLightbox && openLightbox('/Balancepesos-despiece.webp')}
+                                style={{ 
+                                    borderRadius: '12px', 
+                                    overflow: 'hidden', 
+                                    border: '1px solid var(--border-inactive)', 
+                                    cursor: 'zoom-in', 
+                                    position: 'relative',
+                                    backgroundColor: '#121215',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '16px'
+                                }}
+                            >
+                                <img src="/Balancepesos-despiece.webp" alt="Balance de pesos de despiece" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'contain' }} />
+                            </div>
+                            <p style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.5, opacity: 0.85 }}>
+                                <strong>Control de Masa:</strong> La barra valida en tiempo real la equivalencia estricta: <code>Peso Inicial = Cortes + Subproductos + Merma</code>.
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </ProjectSection>
+
+            {/* Evidencia de UI: El Modal de Desposte */}
+            <ProjectSection
+                icon="⚖️"
+                title="El flujo de desposte: Registro de cortes y cálculo en vivo"
+                text="La interfaz del modal permite que el operario ingrese los kilos reales obtenidos en la balanza para cada corte. El sistema compara el peso en tiempo real contra la receta sugerida, calculando la merma y permitiendo guardar borradores para no interrumpir la jornada de trabajo."
+                image="/registrar-desposte-parcial-dark.webp"
+                imageCaption="Modal de registro de desposte (Modo Oscuro): Carga de cortes, cálculo de rendimiento y guardado asincrónico."
+                onImageClick={openLightbox}
+            />
 
             {/* ════════════════════════════════
                 GRUPO 4: Principios de Diseño
@@ -629,40 +698,84 @@ const SmartockDespieceSection = ({ onSwitchToMain }) => {
                     </p>
                 </div>
 
-                {/* Mi Aporte */}
+                {/* Mi Aporte — 3 Pilares Estratégicos */}
                 <div style={{ marginTop: 'var(--space-16)' }}>
-                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-4)', color: 'var(--text-color)' }}>
+                    <h4 style={{ fontSize: '1.3rem', fontWeight: 'var(--fw-black)', marginBottom: 'var(--space-6)', color: 'var(--text-color)' }}>
                         Mi aporte integral como Product Designer
                     </h4>
                     <div style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-                        gap: 'var(--space-2)'
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                        gap: 'var(--space-6)'
                     }}>
                         {[
-                            'Comprender y descomponer una operación física específica del dominio',
-                            'Identificar incertidumbres y límites de conocimiento del negocio',
-                            'Modelar el flujo de transformación de inventario y convergencia',
-                            'Reorganizar la arquitectura de información de Smartock',
-                            'Definir estados del sistema (Pendiente, Borrador, Confirmado)',
-                            'Diferenciar recetas teóricas de resultados reales de pesaje',
-                            'Contemplar trazabilidad de origen y dimensiones de costos',
-                            'Separar necesidades operativas de la visualización administrativa',
-                            'Trabajar codo a codo con los 2 desarrolladores hasta producción'
-                        ].map((item, idx) => (
-                            <div key={idx} style={{
-                                padding: '12px 16px',
-                                borderRadius: 'var(--radius-small)',
-                                backgroundColor: 'var(--surface-color)',
+                            {
+                                pilar: 'Descubrimiento & Dominio',
+                                icon: '🔍',
+                                tag: 'Pilar 01',
+                                items: [
+                                    'Comprender y descomponer la operación física real en carnicerías.',
+                                    'Identificar incertidumbres y límites de conocimiento del negocio.',
+                                    'Modelar la convergencia operativa de tropas e ingresos directos.'
+                                ]
+                            },
+                            {
+                                pilar: 'Lógica de Producto & Arquitectura',
+                                icon: '🏛️',
+                                tag: 'Pilar 02',
+                                items: [
+                                    'Reestructurar la arquitectura de información dentro de Inventario.',
+                                    'Definir estados del sistema (Pendiente, Borrador, Confirmado).',
+                                    'Desacoplar recetas teóricas del pesaje real en balanza.'
+                                ]
+                            },
+                            {
+                                pilar: 'Trazabilidad & Delivery Técnico',
+                                icon: '🚀',
+                                tag: 'Pilar 03',
+                                items: [
+                                    'Preservar el linaje de origen de cada corte y dimensiones de costo.',
+                                    'Separar necesidades operativas de la vista administrativa.',
+                                    'Trabajar codo a codo con 2 desarrolladores hasta producción.'
+                                ]
+                            }
+                        ].map((col, idx) => (
+                            <div key={idx} className="glass-card" style={{
+                                padding: 'var(--space-6)',
+                                borderRadius: '20px',
                                 border: '1.5px solid var(--border-inactive)',
-                                fontSize: '0.9rem',
-                                lineHeight: 1.5,
+                                backgroundColor: 'var(--surface-color)',
                                 display: 'flex',
-                                alignItems: 'flex-start',
-                                gap: '12px'
+                                flexDirection: 'column',
+                                gap: 'var(--space-4)'
                             }}>
-                                <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold', fontSize: '1rem', lineHeight: 1 }}>✓</span>
-                                <span>{item}</span>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <span style={{ 
+                                        fontSize: '0.65rem', 
+                                        padding: '4px 8px', 
+                                        borderRadius: 'var(--radius-pill)', 
+                                        background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', 
+                                        color: 'var(--accent-primary)', 
+                                        border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                        textTransform: 'uppercase', 
+                                        letterSpacing: '0.05em', 
+                                        fontWeight: 'var(--fw-bold)' 
+                                    }}>
+                                        {col.tag}
+                                    </span>
+                                    <span style={{ fontSize: '1.25rem' }}>{col.icon}</span>
+                                </div>
+                                <h5 style={{ fontSize: '1.1rem', fontWeight: 'var(--fw-bold)', margin: 0, color: 'var(--text-color)' }}>
+                                    {col.pilar}
+                                </h5>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                                    {col.items.map((it, itemIdx) => (
+                                        <div key={itemIdx} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                                            <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold', fontSize: '0.95rem', lineHeight: 1.2 }}>•</span>
+                                            <span style={{ opacity: 0.9 }}>{it}</span>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         ))}
                     </div>

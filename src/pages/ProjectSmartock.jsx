@@ -764,7 +764,10 @@ const ProjectSmartock = () => {
             </div>
             </>
             ) : (
-                <SmartockDespieceSection onSwitchToMain={() => handleTabChange('general')} />
+                <SmartockDespieceSection 
+                    onSwitchToMain={() => handleTabChange('general')} 
+                    openLightbox={openLightbox} 
+                />
             )}
 
             {/* ── Navegación al siguiente proyecto ── */}
