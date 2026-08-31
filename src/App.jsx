@@ -23,25 +23,26 @@ const ScrollToTop = () => {
 
 function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme) return savedTheme;
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    // 1. Ver si el usuario ya eligió manualmente un tema en una visita anterior
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    
+    // 2. Si no, consultar la preferencia del sistema operativo del usuario
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) {
         return 'light';
       }
     }
+    
+    // 3. Por defecto absoluto (si no se puede detectar o no tiene preferencia explícita)
     return 'dark';
   });
   const location = useLocation();
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.setAttribute('lang', 'es');
-      if (window.localStorage) {
-        localStorage.setItem('theme', theme);
-      }
-    }
+    document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('lang', 'es');
+    localStorage.setItem('theme', theme);
   }, [theme]);
 
   useEffect(() => {
