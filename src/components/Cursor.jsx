@@ -10,10 +10,13 @@ const Cursor = () => {
     const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
-        // No mostrar cursor en dispositivos táctiles, pantallas pequeñas o gama baja
+        // No mostrar cursor en dispositivos táctiles o pantallas pequeñas
+        // No chequeamos isLowEnd porque el CSS global ya oculta el cursor nativo en pointer:fine
+        // y si el custom cursor no aparece, el usuario queda sin cursor completamente
         const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        setIsVisible(!isTouch && !isMobilePerf && !isLowEnd);
-    }, [isMobilePerf, isLowEnd]);
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+        setIsVisible(!isTouch && isFinePointer && !isMobilePerf);
+    }, [isMobilePerf]);
 
     useEffect(() => {
 
