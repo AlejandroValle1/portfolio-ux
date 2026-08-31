@@ -62,7 +62,7 @@ function App() {
   return (
     <div className="App">
       <PerformanceProvider>
-        <MotionConfig reducedMotion="user">
+        <MotionConfig reducedMotion="user" isStatic={typeof window === 'undefined'}>
           <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
         <Cursor />
         <ScrollToTop />
