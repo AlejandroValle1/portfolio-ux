@@ -99,7 +99,7 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
     return (
         <motion.div
             ref={containerRef}
-            initial={typeof window === 'undefined' ? false : { clipPath: 'inset(0 100% 0 0)' }}
+            initial={{ clipPath: 'inset(0 100% 0 0)' }}
             whileInView={{ clipPath: 'inset(0 0% 0 0)' }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}

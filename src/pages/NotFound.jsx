@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const NotFound = () => {
     return (
         <motion.div
-            initial={false}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             className="container"

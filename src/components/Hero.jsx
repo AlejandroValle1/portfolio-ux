@@ -2,8 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { usePerformance } from '../context/PerformanceContext';
 
-const isServer = typeof window === 'undefined';
-
 const Hero = () => {
     const { isMobile } = usePerformance();
 
@@ -26,7 +24,7 @@ const Hero = () => {
             <div className="container hero-container" style={{ position: 'relative', zIndex: 2 }}>
 
                 <motion.h1
-                    initial={isServer ? false : { opacity: 0, y: 30 }}
+                    initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="brutalist-title"
@@ -42,7 +40,7 @@ const Hero = () => {
                 </motion.h1>
 
                 <motion.p
-                    initial={isServer ? false : { opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2, duration: 0.8 }}
                     className="editorial-paragraph"
@@ -55,7 +53,7 @@ const Hero = () => {
                 </motion.p>
 
                 <motion.div
-                    initial={isServer ? false : { opacity: 0 }}
+                    initial={{ opacity: 0 }}
                     animate={{
                         opacity: 1,
                         y: [0, 10, 0]
