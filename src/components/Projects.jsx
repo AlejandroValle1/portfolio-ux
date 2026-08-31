@@ -95,6 +95,8 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
 
     const baseScale = imgStyle.scale || 1;
     const hoverScaleValue = baseScale * 0.97;
+    // Extraer scale de imgStyle para no pasarlo como motion value a Framer Motion
+    const { scale: imgScale, ...restImgStyle } = imgStyle;
 
     return (
         <motion.div
@@ -117,6 +119,8 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
                 src={src}
                 alt={alt}
                 whileHover={{ scale: hoverScaleValue }}
+                initial={{ scale: baseScale }}
+                animate={{ scale: baseScale }}
                 style={{
                     width: '100%',
                     height: '100%',
@@ -126,7 +130,7 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
                     position: 'relative',
                     zIndex: 1,
                     y,
-                    ...imgStyle
+                    ...restImgStyle
                 }}
                 transition={{ scale: { duration: 0.5, ease: [0.33, 1, 0.68, 1] } }}
                 onLoad={() => setIsLoaded(true)}
