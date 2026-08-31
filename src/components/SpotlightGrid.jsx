@@ -3,7 +3,34 @@ import { motion } from 'framer-motion';
 import { usePerformance } from '../context/PerformanceContext';
 import { useScrollSpotlight } from '../hooks/useScrollSpotlight';
 
-const SpotlightGrid = ({ items, renderItem, columns = 'repeat(auto-fit, minmax(260px, 1fr))', showCelestial = false }) => {
+const defaultRenderItem = (item) => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+        {item.teoria && (
+            <div style={{ marginBottom: '4px' }}>
+                <span style={{ 
+                    fontSize: '0.65rem', 
+                    padding: '4px 8px', 
+                    borderRadius: 'var(--radius-pill)', 
+                    backgroundColor: 'rgba(255, 92, 40, 0.1)', 
+                    color: 'var(--accent-primary)',
+                    fontWeight: 'var(--fw-bold)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em'
+                }}>
+                    {item.teoria}
+                </span>
+            </div>
+        )}
+        <h4 style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: 0, color: 'var(--text-color)' }}>
+            {item.label}
+        </h4>
+        <p style={{ fontSize: '0.85rem', lineHeight: 1.5, opacity: 0.85, margin: 0 }}>
+            {item.desc || item.text}
+        </p>
+    </div>
+);
+
+const SpotlightGrid = ({ items, renderItem = defaultRenderItem, columns = 'repeat(auto-fit, minmax(260px, 1fr))', showCelestial = false }) => {
     const { isLowEnd, isMobile } = usePerformance();
     const isLowPerf = isLowEnd || isMobile;
     

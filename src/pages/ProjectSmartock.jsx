@@ -8,6 +8,8 @@ import ProjectSummary from '../components/ProjectSummary';
 import Lightbox from '../components/Lightbox';
 import SpotlightGrid from '../components/SpotlightGrid';
 import ComparisonSlider from '../components/ComparisonSlider';
+import ToolIcons from '../components/ToolIcons';
+import SmartockDespieceSection from '../components/SmartockDespieceSection';
 import { SMARTOCK_DATA } from '../data/projectsData';
 import { usePerformance } from '../context/PerformanceContext';
 
@@ -15,7 +17,32 @@ const ProjectSmartock = () => {
     const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [], index: 0 });
     const [activeScreenIdx, setActiveScreenIdx] = useState(0);
     const [activeVersionIdx, setActiveVersionIdx] = useState(-1);
+    const [activeTab, setActiveTab] = useState('general'); // 'general' | 'despiece'
     const { isMobile } = usePerformance();
+
+    const GENERAL_INDEX = [
+        { label: 'Introducción y Desafío', id: 'smartock-intro' },
+        { label: 'Auditoría y Diagnóstico', id: 'smartock-diagnostico' },
+        { label: 'El Factor Humano', id: 'smartock-humano' },
+        { label: 'Arquitectura de Información', id: 'smartock-arquitectura' },
+        { label: 'Sistema de Diseño', id: 'smartock-sistema' },
+        { label: 'Resultados e Iteración', id: 'smartock-resultados' },
+    ];
+
+    const DESPIECE_INDEX = [
+        { label: '1. El Problema', id: 'despiece-problema' },
+        { label: '2. Modelado de Dominio', id: 'despiece-dominio' },
+        { label: '3. Arquitectura y Reglas', id: 'despiece-arquitectura' },
+        { label: '4. Principios de Diseño', id: 'despiece-principios' },
+        { label: '5. Estado y Validación', id: 'despiece-impacto' },
+    ];
+
+    const DESPIECE_METADATA = [
+        { label: "Rol", value: "Product Designer" },
+        { label: "Módulo", value: "Despiece de Carnicerías" },
+        { label: "Estado", value: "Implementado" },
+        { label: "Herramientas", value: <ToolIcons tools={['Figma', 'Gemini']} /> }
+    ];
 
     const EVOLUTION_SCREENS = [
         {
@@ -89,21 +116,87 @@ const ProjectSmartock = () => {
 
             {/* ── Hero ── */}
             <ProjectHero 
-                title={SMARTOCK_DATA.title}
-                tagline={SMARTOCK_DATA.tagline}
-                metadata={SMARTOCK_DATA.metadata}
+                title={activeTab === 'general' ? SMARTOCK_DATA.title : 'SMARTOCK'}
+                tagline={activeTab === 'general' ? SMARTOCK_DATA.tagline : 'Módulo Despiece · Transformación de Inventario para Carnicerías'}
+                metadata={activeTab === 'general' ? SMARTOCK_DATA.metadata : DESPIECE_METADATA}
                 figmaLink={SMARTOCK_DATA.figmaLink}
                 mainImage={null}
-                indexItems={[
-                    { label: 'Introducción y Desafío', id: 'smartock-intro' },
-                    { label: 'Auditoría y Diagnóstico', id: 'smartock-diagnostico' },
-                    { label: 'El Factor Humano', id: 'smartock-humano' },
-                    { label: 'Arquitectura de Información', id: 'smartock-arquitectura' },
-                    { label: 'Sistema de Diseño', id: 'smartock-sistema' },
-                    { label: 'Resultados e Iteración', id: 'smartock-resultados' },
-                ]}
+                indexItems={activeTab === 'general' ? GENERAL_INDEX : DESPIECE_INDEX}
             />
 
+            {/* ── Tab Switcher: Rediseño General vs Módulo Despiece ── */}
+            <div className="container" id="smartock-tabs" style={{ paddingTop: 'var(--space-6)', paddingBottom: 'var(--space-4)' }}>
+                <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    padding: '6px',
+                    borderRadius: 'var(--radius-pill)',
+                    backgroundColor: 'var(--surface-color)',
+                    border: '1.5px solid var(--border-inactive)',
+                    maxWidth: '620px',
+                    margin: '0 auto',
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.06)'
+                }}>
+                    <button
+                        onClick={() => {
+                            setActiveTab('general');
+                            const el = document.getElementById('smartock-tabs');
+                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        style={{
+                            flex: 1,
+                            padding: '12px 20px',
+                            borderRadius: 'var(--radius-pill)',
+                            border: 'none',
+                            backgroundColor: activeTab === 'general' ? 'var(--accent-primary)' : 'transparent',
+                            color: activeTab === 'general' ? '#fff' : 'var(--text-color)',
+                            fontWeight: 'var(--fw-bold)',
+                            fontSize: 'clamp(0.82rem, 1.5vw, 0.95rem)',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px'
+                        }}
+                    >
+                        <span>🐙</span>
+                        <span>Rediseño General</span>
+                    </button>
+
+                    <button
+                        onClick={() => {
+                            setActiveTab('despiece');
+                            const el = document.getElementById('smartock-tabs');
+                            if (el) el.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        style={{
+                            flex: 1,
+                            padding: '12px 20px',
+                            borderRadius: 'var(--radius-pill)',
+                            border: 'none',
+                            backgroundColor: activeTab === 'despiece' ? 'var(--accent-primary)' : 'transparent',
+                            color: activeTab === 'despiece' ? '#fff' : 'var(--text-color)',
+                            fontWeight: 'var(--fw-bold)',
+                            fontSize: 'clamp(0.82rem, 1.5vw, 0.95rem)',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            gap: '8px'
+                        }}
+                    >
+                        <span>🥩</span>
+                        <span>Módulo Despiece</span>
+                    </button>
+                </div>
+            </div>
+
+            {activeTab === 'general' ? (
+                <>
             {/* ════════════════════════════════
                 GRUPO 1: Introducción y Desafío
             ════════════════════════════════ */}
@@ -615,6 +708,67 @@ const ProjectSmartock = () => {
                     </div>
                 }
             />
+
+            {/* ── Feature Highlight: Módulo Despiece ── */}
+            <div className="container" style={{ paddingTop: 'var(--space-12)' }}>
+                <div 
+                    onClick={() => {
+                        setActiveTab('despiece');
+                        const el = document.getElementById('smartock-tabs');
+                        if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="glass-card btn-elegant"
+                    style={{
+                        padding: 'clamp(var(--space-6), 4vw, var(--space-10))',
+                        borderRadius: 'var(--radius-card)',
+                        cursor: 'pointer',
+                        border: '2px solid var(--accent-primary)',
+                        backgroundColor: 'var(--surface-color)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: 'var(--space-4)',
+                        boxShadow: '0 12px 36px rgba(0,0,0,0.08)'
+                    }}
+                >
+                    <div style={{ maxWidth: '680px' }}>
+                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', display: 'block', marginBottom: '6px' }}>
+                            Feature Deep Dive · Operación de Carnicerías
+                        </span>
+                        <h4 style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2.2rem)', fontWeight: 'var(--fw-black)', margin: 0, color: 'var(--text-color)', letterSpacing: '-0.02em' }}>
+                            Módulo Despiece: Transformación de Inventario
+                        </h4>
+                        <p style={{ fontSize: '0.95rem', opacity: 0.85, margin: '8px 0 0 0', lineHeight: 1.5 }}>
+                            Descubrí cómo modelé la transformación de medias reses en cortes vendibles, reglas de pesaje, estados de borrador y trazabilidad integral.
+                        </p>
+                    </div>
+                    <div style={{
+                        padding: '12px 28px',
+                        borderRadius: 'var(--radius-pill)',
+                        backgroundColor: 'var(--accent-primary)',
+                        color: '#fff',
+                        fontWeight: 'var(--fw-bold)',
+                        fontSize: '0.95rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px'
+                    }}>
+                        <span>Ver Caso Despiece</span>
+                        <span>→</span>
+                    </div>
+                </div>
+            </div>
+            </>
+            ) : (
+                <SmartockDespieceSection onSwitchToMain={() => {
+                    setActiveTab('general');
+                    const el = document.getElementById('smartock-tabs');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }} />
+            )}
 
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>

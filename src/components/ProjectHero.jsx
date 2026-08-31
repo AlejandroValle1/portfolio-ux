@@ -227,8 +227,8 @@ const ProjectHero = ({ title, tagline, metadata, figmaLink, mainImage, indexItem
                     transition={{ delay: 0.3, duration: 0.7 }}
                     className="project-stats-grid"
                 >
-                    {metadata.map((item, i) => {
-                        const isTools = item.label.toLowerCase().includes('herramientas');
+                    {Array.isArray(metadata) && metadata.map((item, i) => {
+                        const isTools = item && item.label && item.label.toLowerCase().includes('herramientas');
                         
                         return (
                             <div key={i} className="project-stats-item">
