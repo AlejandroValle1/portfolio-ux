@@ -28,21 +28,55 @@ const WorkProcess = () => {
             className="container"
             style={{ paddingBottom: 'var(--space-24)', paddingTop: 'var(--space-12)' }}
         >
-            <motion.h2
-                className="brutalist-title"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                style={{
-                    fontSize:     'clamp(3rem, 8vw, 6rem)',
-                    marginBottom: 'var(--space-12)',
-                    color:        'var(--accent-primary)',
-                    textAlign:    'center',
-                }}
-            >
-                PROCESO DE TRABAJO
-            </motion.h2>
+            <div style={{ textAlign: 'center', marginBottom: 'var(--space-12)' }}>
+                <motion.span
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    style={{
+                        fontSize: '0.85rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.15em',
+                        fontWeight: 'var(--fw-bold)',
+                        color: 'var(--accent-primary)',
+                        display: 'block',
+                        marginBottom: '8px'
+                    }}
+                >
+                    Metodología & Entregables
+                </motion.span>
+                <motion.h2
+                    className="brutalist-title"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    style={{
+                        fontSize:     'clamp(2.5rem, 7vw, 5.5rem)',
+                        color:        'var(--text-color)',
+                        lineHeight:   1,
+                        margin:       '0 0 var(--space-3) 0',
+                    }}
+                >
+                    CÓMO TRABAJO
+                </motion.h2>
+                <motion.p
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.15, duration: 0.7 }}
+                    style={{
+                        maxWidth: '620px',
+                        margin: '0 auto',
+                        fontSize: '1.05rem',
+                        lineHeight: 1.5,
+                        opacity: 0.85,
+                        fontWeight: 'var(--fw-medium)'
+                    }}
+                >
+                    De la definición estratégica a la implementación en código: qué resuelvo en cada etapa y la evidencia tangible que entrego.
+                </motion.p>
+            </div>
 
             <div ref={containerRef} style={{ position: 'relative' }}>
 

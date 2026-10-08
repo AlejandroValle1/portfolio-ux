@@ -1,13 +1,14 @@
 import React from 'react';
 import StepCard from './StepCard';
+import ArtifactCard from './ArtifactCard';
 
 /**
  * DesktopStep — One step row in the desktop zigzag layout.
  *
  * Structure:
- *   [left slot]  ←  card lives here when isLeft === true,  empty div otherwise
- *   [center gap] ←  80px spacer; SVG draws through it
- *   [right slot] ←  card lives here when isLeft === false, empty div otherwise
+ *   [left slot]  ← StepCard when isLeft === true,  ArtifactCard otherwise
+ *   [center gap] ← 80px spacer; SVG draws through it
+ *   [right slot] ← ArtifactCard when isLeft === true, StepCard otherwise
  */
 const DesktopStep = ({
     step,
@@ -26,7 +27,7 @@ const DesktopStep = ({
             display:         'flex',
             alignItems:      'center',
             justifyContent:  'center',
-            marginBottom:    isLast ? 0 : 'var(--space-8)',
+            marginBottom:    isLast ? 0 : 'var(--space-12)',
             position:        'relative',
             zIndex:          2,
             scrollSnapAlign: 'center',
@@ -35,9 +36,20 @@ const DesktopStep = ({
     >
         {/* Left slot */}
         <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start', paddingRight: '40px' }}>
-            {isLeft && (
+            {isLeft ? (
                 <div ref={cardRef} style={{ width: '100%' }}>
                     <StepCard
+                        step={step}
+                        index={index}
+                        isActive={isActive}
+                        isLeft={true}
+                        isMobile={isMobile}
+                        isLowEnd={isLowEnd}
+                    />
+                </div>
+            ) : (
+                <div style={{ width: '100%' }}>
+                    <ArtifactCard
                         step={step}
                         index={index}
                         isActive={isActive}
@@ -54,7 +66,18 @@ const DesktopStep = ({
 
         {/* Right slot */}
         <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', paddingLeft: '40px' }}>
-            {!isLeft && (
+            {isLeft ? (
+                <div style={{ width: '100%' }}>
+                    <ArtifactCard
+                        step={step}
+                        index={index}
+                        isActive={isActive}
+                        isLeft={false}
+                        isMobile={isMobile}
+                        isLowEnd={isLowEnd}
+                    />
+                </div>
+            ) : (
                 <div ref={cardRef} style={{ width: '100%' }}>
                     <StepCard
                         step={step}
@@ -71,3 +94,4 @@ const DesktopStep = ({
 );
 
 export default DesktopStep;
+

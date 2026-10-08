@@ -1,15 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
 import ProjectSection from '../components/ProjectSection';
 import ProjectGroupLabel from '../components/ProjectGroupLabel';
 import ProjectSummary from '../components/ProjectSummary';
 import Lightbox from '../components/Lightbox';
 import SpotlightGrid from '../components/SpotlightGrid';
-import ComparisonSlider from '../components/ComparisonSlider';
-import ToolIcons from '../components/ToolIcons';
-import SmartockDespieceSection from '../components/SmartockDespieceSection';
 import { SMARTOCK_DATA } from '../data/projectsData';
 import { usePerformance } from '../context/PerformanceContext';
 
@@ -17,44 +14,17 @@ const ProjectSmartock = () => {
     const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [], index: 0 });
     const [activeScreenIdx, setActiveScreenIdx] = useState(0);
     const [activeVersionIdx, setActiveVersionIdx] = useState(-1);
-    const [searchParams, setSearchParams] = useSearchParams();
-    const activeTab = searchParams.get('tab') === 'despiece' ? 'despiece' : 'general';
     const { isMobile } = usePerformance();
 
-    const handleTabChange = (tab, scrollToTabs = true) => {
-        if (tab === 'despiece') {
-            setSearchParams({ tab: 'despiece' }, { replace: true });
-        } else {
-            setSearchParams({}, { replace: true });
-        }
-        if (scrollToTabs) {
-            const el = document.getElementById('smartock-tabs');
-            if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
-    const GENERAL_INDEX = [
-        { label: 'Introducción y Desafío', id: 'smartock-intro' },
-        { label: 'Auditoría y Diagnóstico', id: 'smartock-diagnostico' },
-        { label: 'El Factor Humano', id: 'smartock-humano' },
-        { label: 'Arquitectura de Información', id: 'smartock-arquitectura' },
-        { label: 'Sistema de Diseño', id: 'smartock-sistema' },
-        { label: 'Resultados e Iteración', id: 'smartock-resultados' },
-    ];
-
-    const DESPIECE_INDEX = [
-        { label: '1. El Problema', id: 'despiece-problema' },
-        { label: '2. Modelado de Dominio', id: 'despiece-dominio' },
-        { label: '3. Arquitectura y Reglas', id: 'despiece-arquitectura' },
-        { label: '4. Principios de Diseño', id: 'despiece-principios' },
-        { label: '5. Estado y Validación', id: 'despiece-impacto' },
-    ];
-
-    const DESPIECE_METADATA = [
-        { label: "Rol", value: "Product Designer" },
-        { label: "Módulo", value: "Despiece de Carnicerías" },
-        { label: "Estado", value: "Implementado" },
-        { label: "Herramientas", value: <ToolIcons tools={['Figma', 'Gemini']} /> }
+    const SMARTOCK_INDEX = [
+        { label: 'El Contexto', id: 'smartock-contexto' },
+        { label: 'Las Personas', id: 'smartock-personas' },
+        { label: 'Decisiones de Producto', id: 'smartock-decisiones' },
+        { label: 'Modelado de Despiece', id: 'smartock-despiece' },
+        { label: 'Sistema & Marca Blanca', id: 'smartock-sistema' },
+        { label: 'Landing & Posicionamiento', id: 'smartock-landing' },
+        { label: 'Evolución Visual', id: 'smartock-evolucion' },
+        { label: 'Estado y Reflexión', id: 'smartock-reflexion' },
     ];
 
     const EVOLUTION_SCREENS = [
@@ -129,139 +99,110 @@ const ProjectSmartock = () => {
 
             {/* ── Hero ── */}
             <ProjectHero 
-                title={activeTab === 'general' ? SMARTOCK_DATA.title : 'SMARTOCK'}
-                tagline={activeTab === 'general' ? SMARTOCK_DATA.tagline : 'Módulo Despiece · Transformación de Inventario para Carnicerías'}
-                metadata={activeTab === 'general' ? SMARTOCK_DATA.metadata : DESPIECE_METADATA}
+                title={SMARTOCK_DATA.title}
+                tagline={SMARTOCK_DATA.tagline}
+                metadata={SMARTOCK_DATA.metadata}
                 figmaLink={SMARTOCK_DATA.figmaLink}
                 mainImage={null}
-                indexItems={activeTab === 'general' ? GENERAL_INDEX : DESPIECE_INDEX}
+                indexItems={SMARTOCK_INDEX}
             />
 
-            {/* ── Tab Switcher: Rediseño General vs Módulo Despiece ── */}
-            <div className="container" id="smartock-tabs" style={{ paddingTop: 'var(--space-6)', paddingBottom: 'var(--space-4)' }}>
+            {/* ════════════════════════════════
+                GRUPO 1: El Contexto y el Desafío
+            ════════════════════════════════ */}
+            <ProjectGroupLabel label="01 / El Contexto y el Desafío" id="smartock-contexto" />
+
+            <ProjectSection
+                icon="⚡"
+                title="Smartock funcionaba, pero su interfaz había crecido más rápido que su diseño"
+                text="Smartock nació como una solución de gestión y punto de venta desarrollada por dos programadores. El motor técnico resolvía las transacciones comerciales de sus primeros clientes, pero con cada nueva función implementada, la interfaz acumulaba fricción: pantallas saturadas, flujos fragmentados y tecnicismos de base de datos que dificultaban la operación diaria de comercios reales."
+            />
+
+            <ProjectSection
+                icon="🤝"
+                title="De la lógica de código a la experiencia de producto"
+                text="Los desarrolladores creadores del producto me convocaron para asumir la dirección de diseño UX/UI. El desafío era estructurar la plataforma, eliminar la sobrecarga cognitiva y proyectar una arquitectura escalable —tanto para uso propio como para un modelo de negocio de Marca Blanca (White-Label)— manteniendo la esencia de marca del pulpo animado."
+            />
+
+            <ProjectSection
+                icon="⚠️"
+                title="La restricción metodológica: diseñar sin acceso directo a usuarios"
+                text="En el mundo real, los recursos ideales no siempre existen: durante el proyecto no tuvimos acceso a usuarios finales para entrevistas estructuradas ni pruebas de usabilidad guiadas en campo. No había canales para investigar con comerciantes reales."
+            >
                 <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    padding: '6px',
-                    borderRadius: 'var(--radius-pill)',
+                    padding: 'var(--space-4) var(--space-6)',
+                    borderLeft: '4px solid var(--accent-primary)',
                     backgroundColor: 'var(--surface-color)',
+                    borderRadius: 'var(--radius-card)',
                     border: '1.5px solid var(--border-inactive)',
-                    maxWidth: '620px',
-                    margin: '0 auto',
-                    boxShadow: '0 8px 24px rgba(0,0,0,0.06)'
+                    borderLeftWidth: '4px',
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
+                    marginTop: 'var(--space-4)'
                 }}>
-                    <button
-                        onClick={() => handleTabChange('general')}
-                        style={{
-                            flex: 1,
-                            padding: '12px 20px',
-                            borderRadius: 'var(--radius-pill)',
-                            border: 'none',
-                            backgroundColor: activeTab === 'general' ? 'var(--accent-primary)' : 'transparent',
-                            color: activeTab === 'general' ? '#fff' : 'var(--text-color)',
-                            fontWeight: 'var(--fw-bold)',
-                            fontSize: 'clamp(0.82rem, 1.5vw, 0.95rem)',
-                            cursor: 'pointer',
-                            transition: 'all 0.3s ease',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px'
-                        }}
-                    >
-                        <span>🐙</span>
-                        <span>Rediseño General</span>
-                    </button>
-
-                    <button
-                        onClick={() => handleTabChange('despiece')}
-                        style={{
-                            flex: 1,
-                            padding: '12px 20px',
-                            borderRadius: 'var(--radius-pill)',
-                            border: 'none',
-                            backgroundColor: activeTab === 'despiece' ? 'var(--accent-primary)' : 'transparent',
-                            color: activeTab === 'despiece' ? '#fff' : 'var(--text-color)',
-                            fontWeight: 'var(--fw-bold)',
-                            fontSize: 'clamp(0.82rem, 1.5vw, 0.95rem)',
-                            cursor: 'pointer',
-                            transition: 'all 0.3s ease',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            gap: '8px'
-                        }}
-                    >
-                        <span>🥩</span>
-                        <span>Módulo Despiece</span>
-                    </button>
+                    <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.7, color: 'var(--text-color)', fontWeight: 'var(--fw-medium)' }}>
+                        <strong>Cómo compensé la restricción:</strong> En lugar de asumir supuestos a ciegas, construí el entendimiento del sistema mediante <strong>investigación de escritorio exhaustiva (desktop research)</strong>, análisis heurístico riguroso y diálogo continuo con los desarrolladores para deconstruir la lógica del backend y traducirla a modelos mentales claros y comprensibles.
+                    </p>
                 </div>
-            </div>
-
-            {activeTab === 'general' ? (
-                <>
-            {/* ════════════════════════════════
-                GRUPO 1: Introducción y Desafío
-            ════════════════════════════════ */}
-            <ProjectGroupLabel label="Introducción y El Desafío" id="smartock-intro" />
-
-            <ProjectSection
-                icon="📑"
-                title="Transformando una interfaz compleja en gestión fluida"
-                text="El sistema original de Smartock presentaba una alta carga cognitiva, pantallas saturadas y flujos fragmentados que ralentizaban la operación diaria. La información crítica (como las ventas o el estado fiscal) estaba oculta bajo tecnicismos difíciles de digerir para el comercio real."
-            />
-
-            <ProjectSection
-                icon="🚀"
-                title="Impacto Real: En producción y escalando"
-                text="Este rediseño no fue un ejercicio conceptual. Trabajé en conjunto con el equipo de desarrollo (Devs) para asegurar la viabilidad técnica de cada componente. Hoy, la nueva plataforma se encuentra viva, en producción y es utilizada diariamente por aproximadamente 50 usuarios comerciales."
-            />
-
-            <ProjectSection
-                icon="○"
-                title="La meta: Cero fricción"
-                text="El objetivo fue rediseñar la plataforma construyendo una arquitectura de información clara y un sistema visual con altos estándares de accesibilidad, respetando la identidad del producto representada por su característico pulpo animado."
-            />
-
-            <ProjectSection
-                icon="⚙️"
-                title="Modelo de Negocio Escalable (SaaS & Marca Blanca)"
-                text="La plataforma no solo debía ser eficiente para el usuario final, sino que estructuralmente requería una arquitectura de Marca Blanca (White-Label). El desafío técnico de diseño consistió en armar un sistema lo suficientemente flexible para que cualquier empresa proveedora de software pueda adquirir el sistema, inyectar su propia paleta de colores y tipografías core, y revenderlo como un producto propio sin romper la experiencia ni la accesibilidad."
-            />
+            </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 2: Auditoría y Diagnóstico
+                GRUPO 2: Las Personas Detrás del Sistema
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="La Auditoría (El Diagnóstico)" id="smartock-diagnostico" />
+            <ProjectGroupLabel label="02 / Las Personas Detrás del Sistema" id="smartock-personas" />
+
+            <ProjectSection
+                icon="👥"
+                title="Tres roles, tres velocidades, un mismo producto"
+                text="A partir del relevamiento operativo con los desarrolladores y el análisis del comercio minorista argentino, definí tres arquetipos operativos. Diseñar para ellos significaba que el sistema no podía ser homogéneo: cada usuario opera con niveles de urgencia y atención completamente distintos."
+            >
+                <SpotlightGrid 
+                    showCelestial={true}
+                    items={[
+                        { name: 'Martín', type: 'El Dueño / El Estratega', desc: 'Prioridad: Control global de rentabilidad, costos y stock crítico. Dolor: Horas perdidas ingresando facturas y remitos de mercadería de manera manual.' },
+                        { name: 'Lucía', type: 'La Cajera / La Operativa', desc: 'Prioridad: Velocidad y cero margen de error en el Punto de Venta. Dolor: Flujos de cobro largos, botones ambiguos y demoras que generan colas en hora pico.' },
+                        { name: 'Nicolás', type: 'El Encargado / El Facilitador', desc: 'Prioridad: Resolución de incidencias logísticas y fiscales. Dolor: Errores crípticos de facturación (ARCA/AFIP) que paralizan ventas sin saber cómo destrabarlas.' }
+                    ]}
+                    renderItem={(persona) => (
+                        <>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{persona.type}</p>
+                            <p style={{ fontWeight: 'var(--fw-medium)', margin: '0 0 var(--space-2)', fontSize: '1.05rem', color: 'var(--accent-primary)' }}>{persona.name}</p>
+                            <p style={{ fontSize: '0.9rem', margin: 0, opacity: 0.8, lineHeight: 1.6 }}>{persona.desc}</p>
+                        </>
+                    )}
+                />
+            </ProjectSection>
+
+            {/* ════════════════════════════════
+                GRUPO 3: Decisiones de Producto
+            ════════════════════════════════ */}
+            <ProjectGroupLabel label="03 / Decisiones que Transformaron el Sistema" id="smartock-decisiones" />
 
             <ProjectSection
                 icon="🔍"
-                title="Metodología basada en Evaluación Heurística"
-                text="Realicé una auditoría profunda pantalla por pantalla de la V1, aplicando las Reglas de Nielsen y leyes de UX para diagnosticar fricciones y proyectar soluciones de alto impacto:"
+                title="Hallazgos de auditoría convertidos en decisiones de producto"
+                text="Audité cada flujo crítico de la versión original aplicando principios heurísticos para identificar fricciones operativas y transformarlas en soluciones concretas:"
             >
                 <SpotlightGrid 
                     items={[
                         { 
                             label: 'Inversión de la Pirámide Operativa', 
-                            teoria: 'Ley de Fitts',
-                            text: 'En el dashboard, las acciones rápidas (cobrar, vender) estaban ocultas debajo de métricas gigantes. Moverlas a la zona superior (Above the fold) redujo el tiempo de escaneo y disparó la productividad.' 
+                            teoria: 'Jerarquía y Eficiencia',
+                            text: 'En el dashboard original, las acciones primarias (cobrar, registrar venta) estaban enterradas bajo métricas secundarias. Invertí la jerarquía situando las Acciones Rápidas en la zona superior para acceso inmediato.' 
                         },
                         { 
-                            label: 'Atajos de Teclado Ocultos', 
-                            teoria: 'Heurística #7 (Eficiencia)',
-                            text: 'En el Punto de Venta, el cajero experto prefiere el teclado al mouse. Diseñé una "Barra de Atajos" visual en la base (ej: F2 para cobrar) que hace el proceso hasta 3 veces más rápido.' 
+                            label: 'Atajos de Teclado en el Punto de Venta', 
+                            teoria: 'Velocidad de Caja',
+                            text: 'En momentos de alta demanda, mover las manos al mouse ralentiza el cobro. Diseñé una barra inferior de atajos visuales accesibles (ej: F2 para liquidar) que permite operar la caja enteramente desde el teclado.' 
                         },
                         { 
-                            label: 'El "Efecto Caja Negra" en IA', 
+                            label: 'Desarmar el "Efecto Caja Negra" en IA', 
                             teoria: 'Transparencia del Sistema',
-                            text: 'Al subir una factura al lector automático, el usuario sentía que entregaba un documento valioso a ciegas. Implementé un "Mapeo en Espejo" (PDF a la izquierda, campos a la derecha) para generar confianza.' 
+                            text: 'Al subir una factura para escaneo automático, el usuario no sabía qué hacía el algoritmo. Diseñé un stepper transparente (Subir → Procesar → Confirmar) con previsualización en espejo y confirmación humana obligatoria.' 
                         },
                         { 
-                            label: 'Carga Cognitiva en Resoluciones', 
+                            label: 'Traducción de Errores Fiscales', 
                             teoria: 'Prevención de Errores',
-                            text: 'El área de errores fiscales de ARCA asustaba con textos técnicos largos. Se reemplazó por "Empty States" ilustrados de tranquilidad y diagnósticos clasificados en lenguaje humano (Ej: "Error de CUIT").' 
+                            text: 'Los rechazos de facturación electrónica mostraban códigos numéricos ininteligibles del fisco. Traduje cada error a lenguaje humano con diagnóstico claro y botón directo para corregir el dato (ej: CUIT inválido).' 
                         }
                     ]}
                     renderItem={(item) => (
@@ -290,485 +231,744 @@ const ProjectSmartock = () => {
                 />
             </ProjectSection>
 
+            <ProjectSection
+                icon="🗺️"
+                title="Reorganización del sitemap y flujos principales"
+                text="Reestructuré la arquitectura de navegación completa: delegué configuraciones y reportes complejos a planos secundarios, priorizando en la barra lateral el acceso directo a los dos motores del negocio: Caja e Inventario."
+            >
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr 1fr', gap: 'var(--space-6)', marginTop: 'var(--space-4)' }}>
+                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>Abastecimiento Inteligente</h4>
+                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Carga guiada de mercadería con OCR e IA para extracción de productos desde remitos PDF, con vista previa de campos editables.</p>
+                    </div>
+                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>La Venta Rápida</h4>
+                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Flujo de cobro en tres toques con soporte nativo para cobro dividido (efectivo, tarjeta, transferencia) sin recargar la pantalla.</p>
+                    </div>
+                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>Resolución Fiscal</h4>
+                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Centro de incidencias que convierte códigos técnicos de ARCA/AFIP en diagnósticos accionables para resolver facturas trabadas.</p>
+                    </div>
+                </div>
+            </ProjectSection>
+
             {/* ════════════════════════════════
-                GRUPO 3: El Factor Humano
+                GRUPO 4: Modelado de Despiece
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="El Factor Humano (Storytelling)" id="smartock-humano" />
+            <ProjectGroupLabel label="04 / El Núcleo Más Complejo: Modelado de Despiece" id="smartock-despiece" />
 
             <ProjectSection
-                icon="👥"
-                title="Diseñar para roles operativos reales"
-                text="Para humanizar el software, definí tres arquetipos clave basados en la realidad operativa diaria de una PyME argentina:"
+                icon="🥩"
+                title="Cuando un inventario tradicional no alcanza"
+                text="Al incorporar operaciones para carnicerías y frigoríficos minoristas, el modelo de stock tradicional colapsó: una media res no permanece en el sistema como un único producto, sino que se transforma físicamente en múltiples cortes vendibles, subproductos y merma."
             >
-                <SpotlightGrid 
-                    showCelestial={true}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'var(--space-6)' }}>
+                    {/* Modelo Convencional */}
+                    <div className="glass-card" style={{
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
+                        border: '1.5px solid var(--border-inactive)',
+                        backgroundColor: 'var(--surface-color)'
+                    }}>
+                        <div style={{ marginBottom: 'var(--space-3)' }}>
+                            <span style={{ 
+                                fontSize: '0.65rem', 
+                                padding: '4px 8px', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                textTransform: 'uppercase', 
+                                letterSpacing: '0.05em', 
+                                fontWeight: 'var(--fw-bold)',
+                                display: 'inline-block'
+                            }}>
+                                Modelo Convencional
+                            </span>
+                        </div>
+                        <p style={{ fontSize: '1.1rem', fontWeight: 'var(--fw-bold)', marginBottom: 'var(--space-3)', color: 'var(--accent-primary)' }}>
+                            Inventario Lineal
+                        </p>
+                        <div style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 'var(--space-1)',
+                            fontFamily: 'monospace',
+                            fontSize: '0.9rem',
+                            padding: 'var(--space-3)',
+                            backgroundColor: 'rgba(0,0,0,0.04)',
+                            borderRadius: 'var(--radius-small)',
+                            border: '1px solid var(--border-inactive)'
+                        }}>
+                            <div>📦 Producto ingresa</div>
+                            <div style={{ opacity: 0.4, paddingLeft: '14px' }}>↓</div>
+                            <div>📊 Stock unitario (+1)</div>
+                            <div style={{ opacity: 0.4, paddingLeft: '14px' }}>↓</div>
+                            <div>💳 Venta directa</div>
+                        </div>
+                        <p style={{ fontSize: '0.9rem', opacity: 0.85, marginTop: 'var(--space-3)', lineHeight: 1.6, margin: 'var(--space-3) 0 0 0' }}>
+                            El producto mantiene su identidad y unidad desde que entra hasta que se vende.
+                        </p>
+                    </div>
+
+                    {/* Modelo Carnicería */}
+                    <div className="glass-card" style={{
+                        padding: 'var(--space-4)',
+                        borderRadius: '20px',
+                        border: '1.5px solid var(--accent-primary)',
+                        backgroundColor: 'var(--surface-color)',
+                        boxShadow: '0 8px 30px rgba(0,0,0,0.06)'
+                    }}>
+                        <div style={{ marginBottom: 'var(--space-3)' }}>
+                            <span style={{ 
+                                fontSize: '0.65rem', 
+                                padding: '4px 8px', 
+                                borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                textTransform: 'uppercase', 
+                                letterSpacing: '0.05em', 
+                                fontWeight: 'var(--fw-bold)',
+                                display: 'inline-block'
+                            }}>
+                                Operación de Carnicería
+                            </span>
+                        </div>
+                        <p style={{ fontSize: '1.1rem', fontWeight: 'var(--fw-bold)', marginBottom: 'var(--space-3)', color: 'var(--accent-primary)' }}>
+                            Transformación Intermedia
+                        </p>
+                        <div style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 'var(--space-1)',
+                            fontFamily: 'monospace',
+                            fontSize: '0.9rem',
+                            padding: 'var(--space-3)',
+                            backgroundColor: 'color-mix(in srgb, var(--accent-primary) 6%, transparent)',
+                            borderRadius: 'var(--radius-small)',
+                            border: '1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent)'
+                        }}>
+                            <div>🚚 Ingreso de Media Res</div>
+                            <div style={{ opacity: 0.4, paddingLeft: '14px' }}>↓</div>
+                            <div style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}>✂️ Despiece / Desposte</div>
+                            <div style={{ opacity: 0.4, paddingLeft: '14px' }}>↓</div>
+                            <div>🥩 Cortes + Subproductos + Merma</div>
+                            <div style={{ opacity: 0.4, paddingLeft: '14px' }}>↓</div>
+                            <div>📊 Stock fraccionado para venta</div>
+                        </div>
+                        <p style={{ fontSize: '0.9rem', opacity: 0.9, marginTop: 'var(--space-3)', lineHeight: 1.6, margin: 'var(--space-3) 0 0 0' }}>
+                            La media deja de existir como stock unitario y da origen a múltiples productos con peso real variable.
+                        </p>
+                    </div>
+                </div>
+
+                {/* Pregunta Clave de Diseño */}
+                <div style={{
+                    marginTop: 'var(--space-8)',
+                    padding: 'var(--space-4) var(--space-6)',
+                    borderLeft: '4px solid var(--accent-primary)',
+                    backgroundColor: 'var(--surface-color)',
+                    borderRadius: 'var(--radius-card)',
+                    border: '1.5px solid var(--border-inactive)',
+                    borderLeftWidth: '4px',
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.04)'
+                }}>
+                    <p style={{ fontSize: '1.15rem', fontWeight: 'var(--fw-bold)', lineHeight: 1.5, margin: 0, color: 'var(--text-color)' }}>
+                        “El desafío no era: ¿Cómo agregamos una pantalla para despostar? Sino: ¿Cómo representamos una transformación de inventario manteniendo trazabilidad y utilizando conceptos reconocibles para quien realiza la operación física?”
+                    </p>
+                </div>
+            </ProjectSection>
+
+            <ProjectSection
+                icon="📐"
+                title="Entender el dominio antes de tocar la interfaz"
+                text="Sin acceso a usuarios en los locales, me sumergí en una investigación de dominio profunda para comprender cómo opera un desposte real: pesaje inicial, recetas de rendimiento teórico, balance de masa y destino de subproductos."
+            >
+                <SpotlightGrid
                     items={[
-                        { name: 'Martín', type: 'El Dueño / El Estratega', desc: 'Necesita controlar la rentabilidad, los costos y el stock crítico de forma rápida y sin perderse en la carga de datos manual.' },
-                        { name: 'Lucía', type: 'La Cajera / La Operativa', desc: 'Su prioridad es la velocidad y la precisión en la hora pico. Interfaz limpia, botones claros y nulo margen de error al cobrar.' },
-                        { name: 'Nicolás', type: 'El Encargado / El Facilitador', desc: 'El resolvedor de problemas. Necesita control logístico y autonomía para destrabar gestiones fiscales sin depender del contador.' }
+                        {
+                            label: 'Lo que el sistema debía resolver',
+                            teoria: 'Alcance Core',
+                            desc: 'El flujo de transformación física: descontar la media res, dar de alta cortes en stock y preservar la trazabilidad de origen.'
+                        },
+                        {
+                            label: 'Lo que requería validación de dominio',
+                            teoria: 'Reglas de Negocio',
+                            desc: 'Cómo tratar desviaciones de peso respecto a recetas teóricas, control estricto de masa y registro en vivo vs. diferido.'
+                        },
+                        {
+                            label: 'Lo que no debía asumir desde diseño',
+                            teoria: 'Fronteras de Producto',
+                            desc: 'Prorrateos contables automáticos complejos o asumir que una merma biológica normal constituye un error de operario.'
+                        }
                     ]}
-                    renderItem={(persona) => (
-                        <>
-                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{persona.type}</p>
-                            <p style={{ fontWeight: 'var(--fw-medium)', margin: '0 0 var(--space-2)', fontSize: '1.05rem', color: 'var(--accent-primary)' }}>{persona.name}</p>
-                            <p style={{ fontSize: '0.9rem', margin: 0, opacity: 0.8, lineHeight: 1.6 }}>{persona.desc}</p>
-                        </>
+                    renderItem={(item) => (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                            <div style={{ marginBottom: '8px' }}>
+                                <span style={{ 
+                                    fontSize: '0.65rem', 
+                                    padding: '4px 8px', 
+                                    borderRadius: 'var(--radius-pill)', background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)', color: 'var(--accent-primary)', border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)', 
+                                    textTransform: 'uppercase', 
+                                    letterSpacing: '0.05em', 
+                                    fontWeight: 'var(--fw-bold)' 
+                                }}>
+                                    {item.teoria}
+                                </span>
+                            </div>
+                            <p style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-bold)', margin: '0 0 8px', color: 'var(--accent-primary)' }}>
+                                {item.label}
+                            </p>
+                            <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.85 }}>{item.desc}</p>
+                        </div>
                     )}
                 />
             </ProjectSection>
 
             <ProjectSection
-                icon="→"
-                title="El valor de los minutos devueltos"
-                text="Humanizar el software significa medir el éxito en tiempo libre. Diseñé el sistema para que Martín pudiera automatizar el ingreso de stock mediante scanner e IA, ahorrando hasta 40 minutos diarios en tareas administrativas, y para que Lucía pudiera liquidar ventas multi-pago en segundos sin generar filas en el salón."
-            />
-
-            {/* ════════════════════════════════
-                GRUPO 4: Evolución Visual
-            ════════════════════════════════ */}
-            <ProjectGroupLabel label="Evolución Visual" id="smartock-evolucion" />
-
-            <ProjectSection
-                icon="⟳"
-                title="Evolución Visual: 3 iteraciones, 1 producto"
-                text="Cada pantalla del sistema atravesó tres etapas claras de evolución. A continuación se muestra el recorrido cronológico de las pantallas clave, desde la versión original hasta el resultado final refinado con asistencia de IA en Figma."
+                icon="⚖️"
+                title="Seis decisiones de lógica de producto para Despiece"
+                text="Para que el software acompañara el ritmo físico del negocio sin imponer restricciones arbitrarias, definí seis reglas estructurales:"
             >
-                <div style={{
-                    width: '100vw',
-                    position: 'relative',
-                    left: '50%',
-                    right: '50%',
-                    marginLeft: '-50vw',
-                    marginRight: '-50vw',
-                    padding: isMobile ? '0 var(--space-4)' : '0 var(--space-8)',
-                    boxSizing: 'border-box',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0px',
-                }}>
-                    {EVOLUTION_SCREENS.map((screen, screenIdx) => (
-                        <motion.div
-                            key={screenIdx}
-                            id={`smartock-screen-${screenIdx}`}
-                            className={isMobile ? '' : 'evolution-snap-item'}
-                            onViewportEnter={() => {
-                                setActiveScreenIdx(screenIdx);
-                                if (activeScreenIdx !== screenIdx) {
-                                    setActiveVersionIdx(0);
-                                }
-                            }}
-                            viewport={{ margin: '-40% 0px -40% 0px' }}
-                            initial={{ opacity: 0.3 }}
-                            whileInView={{ opacity: 1 }}
-                            transition={{ duration: 0.3 }}
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: 'var(--space-3)',
-                                height: isMobile ? 'auto' : 'calc(100vh - 80px)',
-                                justifyContent: 'flex-start',
-                                boxSizing: 'border-box',
-                                paddingTop: isMobile ? '40px' : '64px',
-                                paddingBottom: isMobile ? '40px' : '40px',
-                                maxWidth: '1600px',
-                                margin: '0 auto',
-                                width: '100%',
-                                scrollMarginTop: '80px',
-                                borderTop: screenIdx > 0 ? '1px solid var(--border-inactive)' : 'none',
-                            }}
-                        >
-                            {(() => {
-                                const currentVIdx = (activeScreenIdx === screenIdx && activeVersionIdx >= 0) ? activeVersionIdx : 0;
-                                const currentVersion = screen.versions[currentVIdx];
-
-                                return (
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', height: '100%', justifyContent: 'flex-start' }}>
-                                        
-                                        {/* 1. CABECERA 2 COLUMNAS CON JERARQUÍA MASIVA */}
-                                        <div style={{
-                                            display: 'grid',
-                                            gridTemplateColumns: isMobile ? '1fr' : '1.4fr 1fr',
-                                            gap: 'var(--space-8)',
-                                            alignItems: 'start',
-                                        }}>
-                                            {/* Columna Izquierda: Titular + Contexto */}
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                                                <span style={{
-                                                    fontSize: '0.85rem',
-                                                    textTransform: 'uppercase',
-                                                    letterSpacing: '0.2em',
-                                                    fontWeight: 'var(--fw-black)',
-                                                    color: 'var(--accent-primary)',
-                                                    display: 'block',
-                                                }}>
-                                                    PANTALLA {screenIdx + 1} DE {EVOLUTION_SCREENS.length}
-                                                </span>
-                                                <h2 style={{
-                                                    fontSize: 'clamp(1.6rem, 2.5vw, 2.4rem)',
-                                                    fontWeight: '900',
-                                                    lineHeight: 1.15,
-                                                    margin: 0,
-                                                    color: 'var(--text-color)',
-                                                    letterSpacing: '-0.02em',
-                                                }}>
-                                                    {screen.screen.split(' (')[0]}
-                                                </h2>
-                                                <p style={{ margin: 0, opacity: 0.7, fontSize: '0.85rem', lineHeight: 1.65 }}>
-                                                    {screen.context}
-                                                </p>
-                                            </div>
-
-                                            {/* Columna Derecha: Solo Decisión Clave (Legibilidad Mejorada) */}
-                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.9rem', lineHeight: 1.6, paddingTop: '4px' }}>
-                                                <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.14em', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)' }}>
-                                                    Decisión Clave
-                                                </span>
-                                                <p style={{ margin: 0, opacity: 0.95, color: 'var(--text-color)', fontWeight: 'var(--fw-medium)' }}>
-                                                    {screen.highlight}
-                                                </p>
-                                            </div>
-                                        </div>
-
-                                        {/* 2. BLOQUE DE TABS VERTICALES (IZQ) + COLUMNA DERECHA (DESCRIPCIÓN + IMAGEN) */}
-                                        <div style={{
-                                            display: 'grid',
-                                            gridTemplateColumns: isMobile ? '1fr' : '180px 1fr',
-                                            gap: 'var(--space-3)',
-                                            alignItems: 'stretch',
-                                            flex: 1,
-                                            minHeight: 0,
-                                            maxHeight: isMobile ? 'auto' : 'calc(100vh - 220px)',
-                                            overflow: 'hidden',
-                                        }}>
-                                            {/* Panel de Tabs Verticales (Alineado arriba) */}
-                                            <div className="glass-card" style={{
-                                                padding: '8px',
-                                                borderRadius: '12px',
-                                                border: '1px solid var(--border-inactive)',
-                                                display: 'flex',
-                                                flexDirection: 'column',
-                                                gap: '6px',
-                                                background: 'var(--surface-color)',
-                                                alignSelf: 'start',
-                                            }}>
-                                                {screen.versions.map((ver, vIdx) => {
-                                                    const isActive = currentVIdx === vIdx;
-                                                    return (
-                                                        <button
-                                                            key={vIdx}
-                                                            onClick={() => {
-                                                                setActiveScreenIdx(screenIdx);
-                                                                setActiveVersionIdx(vIdx);
-                                                            }}
-                                                            style={{
-                                                                padding: '10px 12px',
-                                                                borderRadius: '8px',
-                                                                border: 'none',
-                                                                backgroundColor: isActive ? 'var(--accent-primary)' : 'transparent',
-                                                                color: isActive ? '#fff' : 'var(--text-color)',
-                                                                opacity: isActive ? 1 : 0.6,
-                                                                fontSize: '0.8rem',
-                                                                fontWeight: isActive ? 'var(--fw-bold)' : 'var(--fw-medium)',
-                                                                cursor: 'pointer',
-                                                                transition: 'all 0.25s ease',
-                                                                textAlign: 'left',
-                                                                lineHeight: 1.35,
-                                                                boxShadow: isActive ? '0 3px 12px var(--accent-glow)' : 'none',
-                                                                width: '100%',
-                                                            }}
-                                                        >
-                                                            <span>V{vIdx + 1} — {ver.tag}</span>
-                                                        </button>
-                                                    );
-                                                })}
-                                             </div>
-
-                                             {/* Columna Derecha: Texto Explicativo + Image Preview */}
-                                             <div style={{
-                                                 display: 'flex',
-                                                 flexDirection: 'column',
-                                                 gap: 'var(--space-3)',
-                                                 height: '100%',
-                                                 minHeight: 0,
-                                                 overflow: 'hidden',
-                                             }}>
-                                                 {/* Tarjeta con Texto Explicativo de la Versión */}
-                                                 <motion.div
-                                                     key={`desc-card-${currentVIdx}`}
-                                                     initial={{ opacity: 0, y: -4 }}
-                                                     animate={{ opacity: 1, y: 0 }}
-                                                     transition={{ duration: 0.25 }}
-                                                     className="glass-card"
-                                                     style={{
-                                                         padding: '12px 18px',
-                                                         borderRadius: '12px',
-                                                         border: '1px solid var(--border-inactive)',
-                                                         background: 'var(--surface-color)',
-                                                         display: 'flex',
-                                                         alignItems: 'center',
-                                                         flexShrink: 0,
-                                                         boxShadow: '0 4px 24px rgba(0,0,0,0.12)',
-                                                     }}
-                                                 >
-                                                     <p style={{ fontSize: '0.92rem', lineHeight: 1.5, margin: 0, fontWeight: 'var(--fw-medium)', opacity: 0.95, color: 'var(--text-color)' }}>
-                                                         {currentVersion.desc}
-                                                     </p>
-                                                 </motion.div>
-
-                                                 {/* Preview de la Imagen HD */}
-                                                 <motion.div
-                                                     key={`img-box-${currentVIdx}`}
-                                                     initial={{ opacity: 0.5, scale: 0.99 }}
-                                                     animate={{ opacity: 1, scale: 1 }}
-                                                     transition={{ duration: 0.35 }}
-                                                     onClick={() => openLightbox(currentVersion.img)}
-                                                     style={{
-                                                         borderRadius: '14px',
-                                                         overflow: 'hidden',
-                                                         border: currentVIdx === 2 ? '2px solid var(--accent-primary)' : '1px solid var(--border-inactive)',
-                                                         boxShadow: currentVIdx === 2 ? '0 16px 48px var(--accent-glow)' : '0 8px 28px rgba(0,0,0,0.12)',
-                                                         cursor: 'zoom-in',
-                                                         position: 'relative',
-                                                         width: '100%',
-                                                         flex: 1,
-                                                         minHeight: 0,
-                                                     }}
-                                                 >
-                                                     <img
-                                                         src={currentVersion.img}
-                                                         alt={`V${currentVIdx + 1} — ${currentVersion.label}`}
-                                                         style={{
-                                                             width: '100%',
-                                                             height: '100%',
-                                                             objectFit: 'cover',
-                                                             objectPosition: 'top center',
-                                                             display: 'block',
-                                                             position: 'absolute',
-                                                             top: 0,
-                                                             left: 0,
-                                                         }}
-                                                     />
-
-                                                     {/* Hint de Zoom */}
-                                                     <div style={{
-                                                         position: 'absolute',
-                                                         bottom: '12px',
-                                                         right: '12px',
-                                                         padding: '5px 12px',
-                                                         borderRadius: '20px',
-                                                         backgroundColor: 'rgba(10,10,20,0.85)',
-                                                         backdropFilter: 'blur(8px)',
-                                                         border: '1px solid var(--border-inactive)',
-                                                         fontSize: '0.72rem',
-                                                         fontWeight: 'var(--fw-bold)',
-                                                         color: '#ffffff',
-                                                         display: 'flex',
-                                                         alignItems: 'center',
-                                                         gap: '6px',
-                                                         boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-                                                         pointerEvents: 'none',
-                                                     }}>
-                                                         🔍 Zoom HD
-                                                     </div>
-                                                 </motion.div>
-                                             </div>
-                                        </div>
-                                    </div>
-                                );
-                            })()}
-                        </motion.div>
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(320px, 1fr))', gap: 'var(--space-4)' }}>
+                    {[
+                        { num: '01', title: 'Pendientes como estado', desc: 'Una media puede ingresar y permanecer pendiente hasta que el corte ocurra. El software acompaña el trabajo asincrónico sin forzar a cargar todo en una sesión.' },
+                        { num: '02', title: 'Carga en vivo vs. Diferida', desc: 'Soporta registrar pesos en balanza conectada o volcar una planilla anotada en papel al final de la jornada. No asume conectividad física permanente.' },
+                        { num: '03', title: 'Receta orienta, la realidad manda', desc: 'La receta propone la distribución esperada, pero el peso de la balanza es la verdad. Desviaciones biológicas nunca se bloquean como error de software.' },
+                        { num: '04', title: 'Balance de Peso Estricto', desc: 'Peso Inicial = Cortes + Subproductos + Merma. Se bloquean inconsistencias físicas imposibles (ej. generar más kilos de los ingresados).' },
+                        { num: '05', title: 'Borrador vs. Confirmación', desc: 'Guardar Borrador preserva el trabajo sin alterar el stock. Confirmar Desposte descuenta la media, da de alta los cortes y guarda el linaje de origen.' },
+                        { num: '06', title: 'Información según el Rol', desc: 'El carnicero solo ve campos necesarios para cargar pesos ágilmente. Métricas financieras y desvíos de costos quedan para la vista administrativa.' }
+                    ].map((item, idx) => (
+                        <div key={idx} className="glass-card" style={{
+                            padding: 'var(--space-4)',
+                            borderRadius: '16px',
+                            border: '1.5px solid var(--border-inactive)',
+                            backgroundColor: 'var(--surface-color)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '8px'
+                        }}>
+                            <span style={{ fontSize: '0.8rem', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)', opacity: 0.9 }}>
+                                {item.num} · {item.title}
+                            </span>
+                            <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.9 }}>
+                                {item.desc}
+                            </p>
+                        </div>
                     ))}
                 </div>
-            </ProjectSection>
 
-
-            {/* ════════════════════════════════
-                GRUPO 4: Arquitectura de Información
-            ════════════════════════════════ */}
-            <ProjectGroupLabel label="Arquitectura de Información (El Cambio)" id="smartock-arquitectura" />
-
-            <ProjectSection
-                icon="🗺️"
-                title="Reorganización estructural del sistema"
-                text="Reestructuré el sitemap completo, delegando las configuraciones pesadas y fiscales a un plano secundario y priorizando en la barra lateral las dos acciones de uso constante: Caja e Inventario."
-            />
-
-            <ProjectSection
-                icon="→"
-                title="Optimización de las trayectorias clave (User Journeys)"
-                text="Mapeé y pulí tres trayectorias críticas del sistema:"
-            >
-                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr 1fr', gap: 'var(--space-6)', marginTop: 'var(--space-4)' }}>
-                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border-inactive)' }}>
-                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>Abastecimiento Inteligente</h4>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Carga rápida de mercadería utilizando asistencia de Inteligencia Artificial para el escaneo y procesamiento automático de remitos y facturas PDF.</p>
+                {/* Bento Grid de Evidencias Técnicas de Despiece */}
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
+                    gap: 'var(--space-4)',
+                    marginTop: 'var(--space-8)'
+                }}>
+                    <div 
+                        onClick={() => openLightbox('/pendientes-con-medias.webp')}
+                        className="glass-card"
+                        style={{ cursor: 'zoom-in', borderRadius: '16px', overflow: 'hidden', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column' }}
+                    >
+                        <img src="/pendientes-con-medias.webp" alt="Cola de Medias Reses Pendientes" style={{ width: '100%', height: '200px', objectFit: 'cover', objectPosition: 'top' }} />
+                        <p style={{ padding: '12px 14px', margin: 0, fontSize: '0.82rem', opacity: 0.9, fontWeight: 'var(--fw-medium)', lineHeight: 1.5 }}>
+                            <strong>01 / Cola de Pendientes:</strong> Ingreso de medias reses por tropa con pesaje inicial y trazabilidad de origen.
+                        </p>
                     </div>
-                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border-inactive)' }}>
-                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>La Venta Rápida</h4>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Un viaje sin fricciones para Lucía en la hora pico, resolviendo el cobro dividido (efectivo + tarjeta + billeteras digitales) en apenas tres taps.</p>
+
+                    <div 
+                        onClick={() => openLightbox('/registrar-desposte-parcial-dark.webp')}
+                        className="glass-card"
+                        style={{ cursor: 'zoom-in', borderRadius: '16px', overflow: 'hidden', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column' }}
+                    >
+                        <img src="/registrar-desposte-parcial-dark.webp" alt="Modal de Registro de Desposte" style={{ width: '100%', height: '200px', objectFit: 'cover', objectPosition: 'top' }} />
+                        <p style={{ padding: '12px 14px', margin: 0, fontSize: '0.82rem', opacity: 0.9, fontWeight: 'var(--fw-medium)', lineHeight: 1.5 }}>
+                            <strong>02 / Modal de Desposte:</strong> Carga de pesaje real en balanza con guardado asincrónico y borrador.
+                        </p>
                     </div>
-                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border-inactive)' }}>
-                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.1rem', margin: '0 0 var(--space-2)' }}>Resolución Fiscal</h4>
-                        <p style={{ fontSize: '0.9rem', opacity: 0.85, lineHeight: 1.6, margin: 0 }}>Traducción de errores del servidor de facturación facturas rechazadas a lenguaje humano claro con guías accionables inmediatas para destrabarlas.</p>
+
+                    <div 
+                        onClick={() => openLightbox('/recetas-listado.webp')}
+                        className="glass-card"
+                        style={{ cursor: 'zoom-in', borderRadius: '16px', overflow: 'hidden', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column' }}
+                    >
+                        <img src="/recetas-listado.webp" alt="Catálogo de Recetas" style={{ width: '100%', height: '200px', objectFit: 'cover', objectPosition: 'top' }} />
+                        <p style={{ padding: '12px 14px', margin: 0, fontSize: '0.82rem', opacity: 0.9, fontWeight: 'var(--fw-medium)', lineHeight: 1.5 }}>
+                            <strong>03 / Catálogo de Recetas:</strong> Proporciones orientativas de rendimiento teórico sin forzar la realidad física.
+                        </p>
+                    </div>
+
+                    <div 
+                        onClick={() => openLightbox('/Balancepesos-despiece.webp')}
+                        className="glass-card"
+                        style={{ cursor: 'zoom-in', borderRadius: '16px', overflow: 'hidden', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)', display: 'flex', flexDirection: 'column' }}
+                    >
+                        <img src="/Balancepesos-despiece.webp" alt="Control de Masa" style={{ width: '100%', height: '200px', objectFit: 'cover', objectPosition: 'top' }} />
+                        <p style={{ padding: '12px 14px', margin: 0, fontSize: '0.82rem', opacity: 0.9, fontWeight: 'var(--fw-medium)', lineHeight: 1.5 }}>
+                            <strong>04 / Control de Masa:</strong> Validación en tiempo real de la regla física `Peso Inicial = Cortes + Subproductos + Merma`.
+                        </p>
                     </div>
                 </div>
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 5: Sistema de Diseño
+                GRUPO 5: Sistema de Diseño y Marca Blanca
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="El Sistema de Diseño (Design System)" id="smartock-sistema" />
+            <ProjectGroupLabel label="05 / El Sistema de Diseño y Marca Blanca" id="smartock-sistema" />
 
             <ProjectSection
                 icon="🎨"
-                title="Estética 'Zen' equilibrada con la identidad de marca"
-                text="Tomé la esencia lúdica del pulpo animado (los púrpuras y violetas identitarios) y los equilibré con espacios en blanco generosos y tipografía legible para no sobrecargar ni fatigar la vista de los trabajadores en turnos largos de 8 horas."
-            />
-
-            <ProjectSection
-                icon="💡"
-                title="Estructuración en dos grandes pilares lógicos"
-                text="Para garantizar la escalabilidad y el modelo de Marca Blanca, el Design System se dividió estratégicamente:"
+                title="Un Design System que permite cambiar la marca sin romper la accesibilidad"
+                text="Para que Smartock pudiera comercializarse tanto como producto directo como plataforma de Marca Blanca (White-Label), desacoplé la estructura de la identidad en dos capas independientes:"
             >
                 <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: 'var(--space-6)', marginTop: 'var(--space-4)' }}>
-                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border-inactive)' }}>
-                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.15rem', margin: '0 0 var(--space-3)' }}>A. Smartock Core System (La Base)</h4>
+                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.15rem', margin: '0 0 var(--space-3)' }}>A. Smartock Core System (La Base Inmutable)</h4>
                         <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.9, margin: '0 0 var(--space-3)' }}>
-                            <strong>Estructura y Componentes Atómicos:</strong> Definición de la grilla, espaciados de 8px, formas de botones, inputs y contenedores. Esta lógica estructural es fija y garantiza consistencia y accesibilidad (AA/AAA) sin importar los colores.
+                            <strong>Estructura Atómica y Grilla de 8px:</strong> Dimensionamiento uniforme de botones, inputs y contenedores. Garantiza consistencia espacial y contraste WCAG AA/AAA sin importar los colores inyectados.
                         </p>
                         <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.9, margin: 0 }}>
-                            <strong>Multitono Nativo:</strong> Paralelismo estricto entre Light Mode y Dark Mode para mitigar la fatiga visual según el entorno de trabajo.
+                            <strong>Paralelismo Multitono:</strong> Paridad exacta entre Light Mode y Dark Mode para evitar fatiga en comercios con turnos de más de 8 horas.
                         </p>
                     </div>
-                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1px solid var(--border-inactive)' }}>
-                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.15rem', margin: '0 0 var(--space-3)' }}>B. Marcas Blancas System (La Capa de Personalización)</h4>
+                    <div className="glass-card" style={{ padding: 'var(--space-6)', borderRadius: 'var(--radius-card)', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <h4 style={{ color: 'var(--accent-primary)', fontSize: '1.15rem', margin: '0 0 var(--space-3)' }}>B. Marcas Blancas System (La Capa de Tokens)</h4>
                         <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.9, margin: '0 0 var(--space-3)' }}>
-                            <strong>Tokens Intercambiables:</strong> En lugar de hardcodear los colores, el sistema utiliza Design Tokens de Marca que permiten cambiar a Azules, Verdes o Grises Corporativos en segundos inyectando identidad.
+                            <strong>Tokens Intercambiables:</strong> Colores parametrizados en variables CSS. Una empresa compradora puede inyectar sus azules, verdes o tonos corporativos modificando una sola hoja de estilos.
                         </p>
                         <p style={{ fontSize: '0.9rem', lineHeight: 1.6, opacity: 0.9, margin: 0 }}>
-                            <strong>Consistencia Semántica:</strong> Los estados críticos (Éxito, Error, Alerta) se mantienen universales, pero las acciones primarias mutan adaptándose al ADN de la marca cliente.
+                            <strong>Consistencia Semántica:</strong> Los estados críticos (Éxito, Error, Alerta) permanecen universales, mientras que los llamados a la acción adoptan la identidad del cliente.
                         </p>
+                    </div>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', marginTop: 'var(--space-6)' }}>
+                    <div className="glass-card" style={{ 
+                        padding: 'var(--space-4) var(--space-6)', 
+                        borderLeft: '4px solid var(--accent-primary)',
+                        border: '1.5px solid var(--border-inactive)',
+                        borderLeftWidth: '4px',
+                        backgroundColor: 'var(--surface-color)',
+                        color: 'var(--text-color)',
+                        fontSize: '0.95rem',
+                        fontWeight: 'var(--fw-medium)',
+                        lineHeight: 1.6,
+                        boxShadow: '0 4px 20px rgba(0,0,0,0.06)'
+                    }}>
+                        🚀 <strong>El valor de negocio del desacople:</strong> El diseño UX/UI apalancó directamente el modelo comercial de la startup, permitiendo que Smartock se licencie como producto llave en mano para distribuidores corporativos sin necesidad de reescribir la interfaz.
                     </div>
                 </div>
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 6: Iteración Visual y Resultados
+                GRUPO 6: De la Herramienta al Mercado (Landing Page)
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Iteración Visual y Resultados" id="smartock-resultados" />
+            <ProjectGroupLabel label="06 / De la Herramienta al Mercado: La Landing Page" id="smartock-landing" />
 
             <ProjectSection
                 icon="🚀"
-                title="Acciones rápidas orientadas a la conversión y la usabilidad"
-                text="En el dashboard final, las tarjetas de acciones rápidas (Punto de venta, Caja y Reportes) aplican un código de color semántico muy específico: Púrpura de Marca, Verde Éxito y Coral Control. De este modo, guiamos el ojo del usuario de manera inmediata y le ahorramos la necesidad de escanear o leer bloques densos de pantalla."
+                title="Tu negocio puede ser complejo. Tu sistema no debería serlo"
+                text="Diseñar un producto digital no termina en la interfaz de uso diario: también exige definir cómo ese producto se presenta, se posiciona y convence al mercado. Para la Landing Page v3 de Smartock, el objetivo no fue construir un catálogo aburrido de funcionalidades ni prometer un ERP corporativo genérico, sino articular un argumento comercial honesto: demostrar que Smartock absorbe la complejidad operativa para que el comerciante pueda concentrarse en vender."
             >
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', marginTop: 'var(--space-4)' }}>
-                    <div className="glass-card" style={{ 
-                        padding: 'var(--space-4) var(--space-6)', 
-                        borderLeft: '4px solid var(--accent-primary)',
-                        border: '1px solid var(--border-inactive)',
-                        borderLeftWidth: '4px',
+                {/* Showcase de la Landing Page */}
+                <div 
+                    onClick={() => openLightbox('/smartock-landing-v3.png')}
+                    className="glass-card"
+                    style={{
+                        cursor: 'zoom-in',
+                        borderRadius: '20px',
+                        overflow: 'hidden',
+                        border: '1.5px solid var(--border-inactive)',
                         backgroundColor: 'var(--surface-color)',
-                        color: 'var(--text-color)',
-                        fontSize: '0.95rem',
-                        fontWeight: 'var(--fw-medium)',
-                        lineHeight: 1.6,
-                        boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
+                        boxShadow: '0 16px 40px rgba(0,0,0,0.08)',
+                        marginTop: 'var(--space-6)',
+                        position: 'relative'
+                    }}
+                >
+                    <div style={{
+                        padding: '12px 18px',
+                        borderBottom: '1px solid var(--border-inactive)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        backgroundColor: 'rgba(0,0,0,0.02)'
                     }}>
-                        💡 <strong>Diseñado con lógica de contraste AAA:</strong> El púrpura noche reduce la fatiga visual en comercios con pantallas activas durante más de 10 horas diarias.
+                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)' }}>
+                            Landing Page v3 · Diseño, Copywriting & Conversión
+                        </span>
+                        <span style={{ fontSize: '0.72rem', opacity: 0.65, fontWeight: 'var(--fw-medium)' }}>
+                            🔍 Click para ver en alta resolución
+                        </span>
                     </div>
-                    
-                    <div className="glass-card" style={{ 
-                        padding: 'var(--space-4) var(--space-6)', 
-                        borderLeft: '4px solid var(--accent-primary)',
-                        border: '1px solid var(--border-inactive)',
-                        borderLeftWidth: '4px',
-                        backgroundColor: 'var(--surface-color)',
-                        color: 'var(--text-color)',
-                        fontSize: '0.95rem',
-                        fontWeight: 'var(--fw-medium)',
-                        lineHeight: 1.6,
-                        boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
-                    }}>
-                        🚀 <strong>El verdadero poder de este Design System</strong> es su capacidad de desacoplar la estructura visual de la identidad de marca. Al diseñar una arquitectura white-label, demostramos cómo el diseño UX/UI puede apalancar directamente el modelo de negocio de una startup, permitiendo que Smartock se transforme visualmente en el producto de cualquier cliente corporativo con solo cambiar un archivo de tokens CSS.
+                    <img 
+                        src="/smartock-landing-v3.png" 
+                        alt="Smartock Landing Page v3" 
+                        style={{ width: '100%', height: isMobile ? '320px' : '520px', objectFit: 'cover', objectPosition: 'top', display: 'block' }} 
+                    />
+                </div>
+
+                {/* CTA: Ver Landing en vivo */}
+                <div style={{ display: 'flex', justifyContent: 'center', marginTop: 'var(--space-4)' }}>
+                    <a
+                        href="https://www.smartock.net/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '8px',
+                            padding: '12px 28px',
+                            borderRadius: '100px',
+                            backgroundColor: 'var(--accent-primary)',
+                            color: '#fff',
+                            fontSize: '0.88rem',
+                            fontWeight: 'var(--fw-bold)',
+                            textDecoration: 'none',
+                            letterSpacing: '0.02em',
+                            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                            boxShadow: '0 4px 16px rgba(0,0,0,0.12)',
+                            cursor: 'pointer'
+                        }}
+                        onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.18)'; }}
+                        onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,0.12)'; }}
+                    >
+                        Ver Landing en vivo
+                        <span style={{ fontSize: '1.05rem', lineHeight: 1 }}>↗</span>
+                    </a>
+                </div>
+
+                {/* Tríptico de Segmentación por Rol */}
+                <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: 'var(--space-4)', marginTop: 'var(--space-6)' }}>
+                    <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '16px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 'var(--fw-bold)', color: 'var(--accent-primary)' }}>
+                            Dueño / Administración
+                        </span>
+                        <h4 style={{ margin: '8px 0', fontSize: '1rem', color: 'var(--text-color)' }}>
+                            "Tu negocio, claro de un vistazo"
+                        </h4>
+                        <p style={{ margin: 0, fontSize: '0.86rem', opacity: 0.85, lineHeight: 1.6 }}>
+                            Visibilidad centralizada de caja, ventas y rentabilidad sin tener que recorrer módulos densos ni depender de planillas de Excel.
+                        </p>
                     </div>
+
+                    <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '16px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 'var(--fw-bold)', color: 'var(--accent-primary)' }}>
+                            Punto de Venta
+                        </span>
+                        <h4 style={{ margin: '8px 0', fontSize: '1rem', color: 'var(--text-color)' }}>
+                            "Menos sistema. Más venta"
+                        </h4>
+                        <p style={{ margin: 0, fontSize: '0.86rem', opacity: 0.85, lineHeight: 1.6 }}>
+                            Cobros en 3 toques, soporte ágil de billeteras digitales y atajos de teclado para no generar filas durante la hora pico.
+                        </p>
+                    </div>
+
+                    <div className="glass-card" style={{ padding: 'var(--space-4)', borderRadius: '16px', border: '1.5px solid var(--border-inactive)', backgroundColor: 'var(--surface-color)' }}>
+                        <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 'var(--fw-bold)', color: 'var(--accent-primary)' }}>
+                            Responsable de Stock
+                        </span>
+                        <h4 style={{ margin: '8px 0', fontSize: '1rem', color: 'var(--text-color)' }}>
+                            "Cada movimiento, bajo control"
+                        </h4>
+                        <p style={{ margin: 0, fontSize: '0.86rem', opacity: 0.85, lineHeight: 1.6 }}>
+                            Ingresos por escaneo inteligente de facturas y workflows complejos como Despiece para no perder trazabilidad de inventario.
+                        </p>
+                    </div>
+                </div>
+
+                <div className="glass-card" style={{ 
+                    padding: 'var(--space-4) var(--space-6)', 
+                    borderLeft: '4px solid var(--accent-primary)',
+                    border: '1.5px solid var(--border-inactive)',
+                    borderLeftWidth: '4px',
+                    backgroundColor: 'var(--surface-color)',
+                    color: 'var(--text-color)',
+                    fontSize: '0.94rem',
+                    fontWeight: 'var(--fw-medium)',
+                    lineHeight: 1.6,
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+                    marginTop: 'var(--space-6)'
+                }}>
+                    💡 <strong>Mostrar antes que declarar:</strong> En lugar de llenar la landing con clichés como <em>"potenciado por inteligencia artificial"</em> o <em>"el sistema más completo"</em>, la propuesta comunica utilidad tangible: <em>"Sacale una foto a una factura y Smartock carga los datos"</em> y utiliza el módulo de Despiece como prueba irrefutable de que el software se amolda al negocio real.
+                </div>
+            </ProjectSection>
+
+            {/* ════════════════════════════════
+                GRUPO 7: Evolución Visual
+            ════════════════════════════════ */}
+            <ProjectGroupLabel label="07 / Evolución Visual Pantalla por Pantalla" id="smartock-evolucion" />
+
+            <ProjectSection
+                icon="⟳"
+                title="Evolución Visual: Del problema al refinamiento final"
+                text="Cada módulo crítico atravesó un proceso iterativo de tres etapas: auditoría heurística del diseño heredado (V1), reestructuración de la jerarquía operativa (V2), y aplicación de tokens escalables de Marca Blanca en producción (V3). A continuación, el desglose secuencial de cada pantalla:"
+            >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-12)', marginTop: 'var(--space-8)' }}>
+                    {EVOLUTION_SCREENS.map((screen, sIdx) => {
+                        const icons = ['📊', '💳', '🤖', '📄'];
+                        return (
+                            <motion.article
+                                key={sIdx}
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.5 }}
+                                className="glass-card"
+                                style={{
+                                    padding: isMobile ? 'var(--space-4)' : 'var(--space-8)',
+                                    borderRadius: '24px',
+                                    border: '1.5px solid var(--border-inactive)',
+                                    backgroundColor: 'var(--surface-color)',
+                                    boxShadow: '0 16px 40px rgba(0,0,0,0.06)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: 'var(--space-6)'
+                                }}
+                            >
+                                {/* Cabecera contextual de la pantalla */}
+                                <div style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: isMobile ? '1fr' : '1.3fr 1fr',
+                                    gap: 'var(--space-6)',
+                                    alignItems: 'start',
+                                    borderBottom: '1px solid var(--border-inactive)',
+                                    paddingBottom: 'var(--space-6)'
+                                }}>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                            <span style={{ fontSize: '1.1rem' }}>{icons[sIdx]}</span>
+                                            <span style={{
+                                                fontSize: '0.75rem',
+                                                textTransform: 'uppercase',
+                                                letterSpacing: '0.12em',
+                                                fontWeight: 'var(--fw-black)',
+                                                color: 'var(--accent-primary)',
+                                                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                                                padding: '3px 10px',
+                                                borderRadius: 'var(--radius-pill)',
+                                                border: '1px solid var(--accent-primary)'
+                                            }}>
+                                                Módulo 0{sIdx + 1} de 04
+                                            </span>
+                                        </div>
+                                        <h3 style={{
+                                            fontSize: 'clamp(1.5rem, 2.5vw, 2.2rem)',
+                                            fontWeight: 'var(--fw-black)',
+                                            margin: '4px 0 0',
+                                            color: 'var(--text-color)',
+                                            letterSpacing: '-0.02em',
+                                            lineHeight: 1.15
+                                        }}>
+                                            {screen.screen.split(' (')[0]}
+                                        </h3>
+                                        <p style={{ margin: 0, opacity: 0.88, fontSize: '0.94rem', lineHeight: 1.6 }}>
+                                            {screen.context}
+                                        </p>
+                                    </div>
+
+                                    <div style={{
+                                        padding: '14px 18px',
+                                        borderRadius: '16px',
+                                        backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)',
+                                        border: '1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '6px'
+                                    }}>
+                                        <span style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)' }}>
+                                            Decisión de Producto Clave
+                                        </span>
+                                        <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.55, color: 'var(--text-color)', fontWeight: 'var(--fw-medium)' }}>
+                                            {screen.highlight}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Desglose visual de las 3 versiones (V1, V2, V3) */}
+                                <div>
+                                    <div style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'space-between',
+                                        marginBottom: 'var(--space-3)'
+                                    }}>
+                                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 'var(--fw-bold)', opacity: 0.7 }}>
+                                            Evolución de Versiones
+                                        </span>
+                                        <span style={{ fontSize: '0.72rem', opacity: 0.6, fontWeight: 'var(--fw-medium)' }}>
+                                            🔍 Tocá cualquier pantalla para ampliar en HD
+                                        </span>
+                                    </div>
+
+                                    <div style={{
+                                        display: 'grid',
+                                        gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
+                                        gap: 'var(--space-4)'
+                                    }}>
+                                        {screen.versions.map((ver, vIdx) => {
+                                            const isFinal = vIdx === 2;
+                                            return (
+                                                <div
+                                                    key={vIdx}
+                                                    onClick={() => openLightbox(ver.img)}
+                                                    style={{
+                                                        display: 'flex',
+                                                        flexDirection: 'column',
+                                                        borderRadius: '16px',
+                                                        overflow: 'hidden',
+                                                        border: isFinal ? '2px solid var(--accent-primary)' : '1px solid var(--border-inactive)',
+                                                        backgroundColor: 'var(--surface-color)',
+                                                        boxShadow: isFinal ? '0 12px 30px var(--accent-glow)' : '0 4px 16px rgba(0,0,0,0.04)',
+                                                        cursor: 'zoom-in',
+                                                        transition: 'transform 0.2s ease, box-shadow 0.2s ease'
+                                                    }}
+                                                >
+                                                    {/* Header de la versión */}
+                                                    <div style={{
+                                                        padding: '10px 14px',
+                                                        borderBottom: '1px solid var(--border-inactive)',
+                                                        display: 'flex',
+                                                        justifyContent: 'space-between',
+                                                        alignItems: 'center',
+                                                        backgroundColor: isFinal ? 'color-mix(in srgb, var(--accent-primary) 12%, transparent)' : 'rgba(0,0,0,0.02)'
+                                                    }}>
+                                                        <span style={{
+                                                            fontSize: '0.8rem',
+                                                            fontWeight: 'var(--fw-black)',
+                                                            color: isFinal ? 'var(--accent-primary)' : 'var(--text-color)'
+                                                        }}>
+                                                            V{vIdx + 1}
+                                                        </span>
+                                                        <span style={{
+                                                            fontSize: '0.7rem',
+                                                            textTransform: 'uppercase',
+                                                            letterSpacing: '0.06em',
+                                                            fontWeight: 'var(--fw-bold)',
+                                                            opacity: 0.8
+                                                        }}>
+                                                            {ver.tag}
+                                                        </span>
+                                                    </div>
+
+                                                    {/* Screenshot */}
+                                                    <div style={{
+                                                        height: isMobile ? '220px' : '220px',
+                                                        width: '100%',
+                                                        backgroundColor: '#0a0a0f',
+                                                        overflow: 'hidden',
+                                                        position: 'relative'
+                                                    }}>
+                                                        <img
+                                                            src={ver.img}
+                                                            alt={`${screen.screen} — V${vIdx + 1}`}
+                                                            loading="lazy"
+                                                            style={{
+                                                                width: '100%',
+                                                                height: '100%',
+                                                                objectFit: 'cover',
+                                                                objectPosition: 'top center',
+                                                                display: 'block'
+                                                            }}
+                                                        />
+                                                    </div>
+
+                                                    {/* Rationale de la versión */}
+                                                    <div style={{
+                                                        padding: '12px 14px',
+                                                        fontSize: '0.82rem',
+                                                        lineHeight: 1.5,
+                                                        opacity: 0.9,
+                                                        fontWeight: 'var(--fw-medium)',
+                                                        color: 'var(--text-color)',
+                                                        flex: 1
+                                                    }}>
+                                                        {ver.desc}
+                                                    </div>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </motion.article>
+                        );
+                    })}
+                </div>
+            </ProjectSection>
+
+            {/* ════════════════════════════════
+                GRUPO 8: Estado y Reflexión
+            ════════════════════════════════ */}
+            <ProjectGroupLabel label="08 / Estado y Reflexión" id="smartock-reflexion" />
+
+            <ProjectSection
+                icon="⚖️"
+                title="Implementado no significa automáticamente validado"
+                text="Smartock se encuentra actualmente vivo, en producción y es utilizado diariamente por aproximadamente 50 comercios. Cada pantalla y flujo fue implementado técnicamente junto al equipo de desarrollo."
+            >
+                <div style={{
+                    padding: 'var(--space-6)',
+                    borderRadius: 'var(--radius-card)',
+                    border: '1.5px solid var(--border-inactive)',
+                    backgroundColor: 'var(--surface-color)',
+                    boxShadow: '0 8px 30px rgba(0,0,0,0.06)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 'var(--space-4)'
+                }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 'var(--fw-bold)', color: 'var(--accent-primary)' }}>
+                            Transparencia y Criterio Metodológico
+                        </span>
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.7, opacity: 0.95 }}>
+                        La implementación demuestra que el modelo pudo integrarse con éxito a la arquitectura del producto. Sin embargo, el nivel definitivo de evidencia proviene del uso continuado en campo (tasas reales de error en balanza, tiempos de carga, frecuencia de uso de borradores). Hasta contar con esa telemetría consolidada, <strong>la honestidad profesional exige no atribuir mejoras cuantitativas prematuras o métricas inventadas al diseño</strong>.
+                    </p>
                 </div>
             </ProjectSection>
 
             <ProjectSummary
-                title="Diseño estratégico como aliado del negocio"
+                title="Mi aporte integral como Product Designer"
+                type="learning"
                 content={
-                    <>
-                        El rediseño de Smartock demuestra que un sistema administrativo no tiene por qué ser aburrido ni difícil de operar. Integrando el diseño estratégico de experiencia centrado en las personas, transformamos una herramienta de software fría en un aliado intuitivo, ágil y clave para el crecimiento de cualquier PyME en Argentina.
-                    </>
+                    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: 'var(--space-4)', textAlign: 'left', marginTop: 'var(--space-2)' }}>
+                        <div>
+                            <p style={{ color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', fontSize: '0.95rem', margin: '0 0 6px 0' }}>
+                                01 / Descubrimiento & Dominio
+                            </p>
+                            <p style={{ fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.9, margin: 0 }}>
+                                Investigación autónoma de un rubro comercial complejo (despiece cárnico) sin manuales previos ni acceso directo a usuarios.
+                            </p>
+                        </div>
+                        <div>
+                            <p style={{ color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', fontSize: '0.95rem', margin: '0 0 6px 0' }}>
+                                02 / Lógica & Arquitectura
+                            </p>
+                            <p style={{ fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.9, margin: 0 }}>
+                                Modelado de flujos no lineales, estados asincrónicos de pesaje, balance de masa estricto y trazabilidad de origen.
+                            </p>
+                        </div>
+                        <div>
+                            <p style={{ color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', fontSize: '0.95rem', margin: '0 0 6px 0' }}>
+                                03 / Escalabilidad & Negocio
+                            </p>
+                            <p style={{ fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.9, margin: 0 }}>
+                                Diseño de arquitectura White-Label con Design Tokens intercambiables, apalancando el modelo de comercialización del SaaS.
+                            </p>
+                        </div>
+                    </div>
                 }
             />
 
             <ProjectSummary
-                title="Foco en el Código"
+                title="¿Qué haría distinto hoy?"
                 type="epilogue"
                 content={
-                    <div style={{ fontSize: '1rem', opacity: 0.85, fontStyle: 'italic', lineHeight: 1.6 }}>
-                        Nota técnica: El prototipo interactivo está vivo, programado en alta fidelidad y responde a interacciones reales del usuario en tiempo real, validando la solidez de la experiencia planteada.
+                    <div style={{ fontSize: '1.05rem', lineHeight: 1.75 }}>
+                        Si pudiera volver atrás en el proyecto, <strong>lo primero que haría es ir al local</strong>. 
+                        Observar el flujo de trabajo físico real: cómo se mueve el operario entre el mostrador y la cámara de frío, cuándo usa la balanza, cuándo anota en papel y cuándo mira la pantalla. 
+                        Entender en persona cómo el sistema acompaña —o interrumpe— ese proceso en la realidad diaria.
+                        <br /><br />
+                        <span style={{ fontSize: '0.95rem', opacity: 0.85, fontStyle: 'italic' }}>
+                            Diseñé el módulo de despiece con investigación de dominio rigurosa y las decisiones de producto tienen coherencia lógica — pero la validación definitiva siempre nace de la fricción del mundo real, y ese es el paso que buscaré completar en la siguiente etapa.
+                        </span>
                     </div>
                 }
             />
-
-            {/* ── Feature Highlight: Módulo Despiece ── */}
-            <div className="container" style={{ paddingTop: 'var(--space-12)' }}>
-                <div 
-                    onClick={() => handleTabChange('despiece')}
-                    className="glass-card btn-elegant"
-                    style={{
-                        padding: 'clamp(var(--space-6), 4vw, var(--space-10))',
-                        borderRadius: 'var(--radius-card)',
-                        cursor: 'pointer',
-                        border: '2px solid var(--accent-primary)',
-                        backgroundColor: 'var(--surface-color)',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        flexWrap: 'wrap',
-                        gap: 'var(--space-4)',
-                        boxShadow: '0 12px 36px rgba(0,0,0,0.08)'
-                    }}
-                >
-                    <div style={{ maxWidth: '680px' }}>
-                        <span style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.2em', color: 'var(--accent-primary)', fontWeight: 'var(--fw-bold)', display: 'block', marginBottom: '8px' }}>
-                            Feature Deep Dive · Operación de Carnicerías
-                        </span>
-                        <h4 style={{ fontSize: 'clamp(1.4rem, 3.5vw, 2.2rem)', fontWeight: 'var(--fw-black)', margin: 0, color: 'var(--text-color)', letterSpacing: '-0.02em' }}>
-                            Módulo Despiece: Transformación de Inventario
-                        </h4>
-                        <p style={{ fontSize: '0.95rem', opacity: 0.85, margin: '8px 0 0 0', lineHeight: 1.5 }}>
-                            Descubrí cómo modelé la transformación de medias reses en cortes vendibles, reglas de pesaje, estados de borrador y trazabilidad integral.
-                        </p>
-                    </div>
-                    <div style={{
-                        padding: '12px 28px',
-                        borderRadius: 'var(--radius-pill)',
-                        backgroundColor: 'var(--accent-primary)',
-                        color: '#fff',
-                        fontWeight: 'var(--fw-bold)',
-                        fontSize: '0.95rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.05em',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '8px'
-                    }}>
-                        <span>Ver Caso Despiece</span>
-                        <span>→</span>
-                    </div>
-                </div>
-            </div>
-            </>
-            ) : (
-                <SmartockDespieceSection 
-                    onSwitchToMain={() => handleTabChange('general')} 
-                    openLightbox={openLightbox} 
-                />
-            )}
 
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>
@@ -787,5 +987,3 @@ const ProjectSmartock = () => {
 };
 
 export default ProjectSmartock;
-
-

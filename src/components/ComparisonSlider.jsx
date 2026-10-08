@@ -1,217 +1,182 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { usePerformance } from '../context/PerformanceContext';
 
-const ComparisonSlider = ({ itemOne, itemTwo, mobileFrame, desktopFrame }) => {
-    const { isLowEnd, isMobile } = usePerformance();
-    const [sliderPosition, setSliderPosition] = useState(50);
-    const [isDragging, setIsDragging] = useState(false);
-    const containerRef = useRef(null);
-    const imageRef = useRef(null);
-
-    const handleMove = (event) => {
-        if (!isDragging && event.type !== 'mousemove' && event.type !== 'touchmove') return;
-        
-        const containerRect = containerRef.current.getBoundingClientRect();
-        const img = imageRef.current;
-        const x = 'touches' in event ? event.touches[0].clientX : event.clientX;
-        
-        if (img) {
-            const containerWidth = containerRect.width;
-            const containerHeight = containerRect.height;
-            const imageRatio = img.naturalWidth / img.naturalHeight;
-            const containerRatio = containerWidth / containerHeight;
-
-            // Calculamos el grosor del borde (12px cada lado en mobile, 16px en desktop)
-            const borderWidth = mobileFrame ? 24 : (desktopFrame ? 32 : 0);
-
-            let renderWidth;
-            if (containerRatio > imageRatio) {
-                // Limitado por altura
-                renderWidth = (containerHeight * imageRatio) + borderWidth;
-            } else {
-                // Limitado por ancho
-                renderWidth = containerWidth;
-            }
-
-            const leftOffset = (containerWidth - renderWidth) / 2;
-            const rightOffset = leftOffset + renderWidth;
-
-            // Añadimos 20px de "aire" después de cada borde
-            const padding = 20;
-            const leftLimit = Math.max(0, leftOffset - padding);
-            const rightLimit = Math.min(containerWidth, rightOffset + padding);
-
-            const relativeX = x - containerRect.left;
-            const position = Math.max(
-                (leftLimit / containerWidth) * 100, 
-                Math.min((rightLimit / containerWidth) * 100, (relativeX / containerWidth) * 100)
-            );
-            
-            setSliderPosition(position);
-        }
-    };
-
-    const handleMouseDown = () => setIsDragging(true);
-    const handleMouseUp = () => setIsDragging(false);
-
-    useEffect(() => {
-        window.addEventListener('mouseup', handleMouseUp);
-        window.addEventListener('touchend', handleMouseUp);
-        return () => {
-            window.removeEventListener('mouseup', handleMouseUp);
-            window.removeEventListener('touchend', handleMouseUp);
-        };
-    }, []);
-
+const ComparisonSlider = ({
+    itemOne,
+    itemTwo,
+    altOne = "Versión anterior (Wireframe / Antes)",
+    altTwo = "Versión actualizada (Diseño final / Después)",
+    labelBefore = "Antes",
+    labelAfter = "Después",
+    caption,
+    description,
+    mobileFrame = false,
+    desktopFrame = false
+}) => {
     return (
-        <div 
-            ref={containerRef}
-            onMouseMove={handleMove}
-            onTouchMove={handleMove}
-            onMouseDown={handleMouseDown}
-            onTouchStart={handleMouseDown}
+        <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
             style={{
-                position: 'relative',
                 width: '100%',
-                height: '100%',
-                overflow: 'hidden',
-                cursor: isDragging ? 'grabbing' : 'grab',
-                userSelect: 'none',
                 display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: 'rgba(0,0,0,0.03)',
-                borderRadius: mobileFrame ? '32px' : (desktopFrame ? '12px' : '4px'),
-                border: mobileFrame ? '12px solid #111' : (desktopFrame ? '16px solid #222' : 'none'),
-                boxShadow: '0 20px 60px rgba(0,0,0,0.12)',
+                flexDirection: 'column',
+                gap: '12px'
             }}
         >
-            {/* Item Two (High Fidelity - Bottom) */}
-            <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                clipPath: `inset(0 0 0 ${sliderPosition}%)`, // Muestra solo la parte derecha
-                zIndex: 1
-            }}>
-                <img 
-                    ref={imageRef}
-                    src={itemTwo} 
-                    alt="High Fidelity"
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                        pointerEvents: 'none'
-                    }}
-                />
-            </div>
-
-            {/* Item One (Low Fidelity - Top Overlay) */}
-            <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-                clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`, // Muestra solo la parte izquierda
-                zIndex: 1
-            }}>
-                <img 
-                    src={itemOne} 
-                    alt="Low Fidelity"
-                    style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'contain',
-                        pointerEvents: 'none'
-                    }}
-                />
-            </div>
-
-            {/* Slider Line & Handle */}
-            <div style={{
-                position: 'absolute',
-                top: 0,
-                bottom: 0,
-                left: `calc(${sliderPosition}% - 1px)`,
-                width: '2px',
-                background: 'var(--accent-primary)',
-                zIndex: 2
-            }}>
-                <div style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    width: isMobile ? '32px' : '44px',
-                    height: isMobile ? '32px' : '44px',
+            {/* Contenedor comparativo editorial */}
+            <div
+                className="before-after-container"
+                style={{
+                    width: '100%',
+                    overflow: 'hidden',
+                    borderRadius: '20px',
                     backgroundColor: 'var(--surface-color)',
-                    backdropFilter: (isLowEnd || isMobile) ? 'none' : 'blur(10px)',
-                    border: '2px solid var(--accent-primary)',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 4px 20px rgba(0,0,0,0.3)',
-                    cursor: 'inherit'
-                }}>
-                    <div style={{
+                    border: '1px solid var(--border-inactive)',
+                    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.08)',
+                    display: 'grid',
+                    alignItems: 'stretch'
+                }}
+            >
+                {/* Panel 1: ANTES */}
+                <div
+                    className="before-after-panel before-panel"
+                    style={{
+                        position: 'relative',
                         display: 'flex',
-                        gap: '2px',
-                        color: 'var(--accent-primary)',
-                        fontSize: isMobile ? '10px' : '12px',
-                        fontWeight: 'var(--fw-bold)'
-                    }}>
-                        <span>◀</span>
-                        <span>▶</span>
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'rgba(0, 0, 0, 0.02)',
+                        padding: '24px 16px',
+                        minHeight: '340px'
+                    }}
+                >
+                    {/* Badge editorial superior izquierdo */}
+                    <div
+                        style={{
+                            position: 'absolute',
+                            top: '16px',
+                            left: '16px',
+                            background: 'rgba(0, 0, 0, 0.55)',
+                            backdropFilter: 'blur(10px)',
+                            WebkitBackdropFilter: 'blur(10px)',
+                            border: '1px solid rgba(255, 255, 255, 0.15)',
+                            color: '#ffffff',
+                            padding: '5px 12px',
+                            borderRadius: '999px',
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            zIndex: 2,
+                            pointerEvents: 'none',
+                            lineHeight: 1
+                        }}
+                    >
+                        {labelBefore}
                     </div>
+
+                    <img
+                        src={itemOne}
+                        alt={altOne}
+                        loading="lazy"
+                        style={{
+                            width: mobileFrame ? 'auto' : '100%',
+                            maxWidth: mobileFrame ? '240px' : '100%',
+                            height: 'auto',
+                            maxHeight: mobileFrame ? '420px' : '440px',
+                            objectFit: 'contain',
+                            display: 'block',
+                            borderRadius: mobileFrame ? '28px' : (desktopFrame ? '12px' : '0'),
+                            border: mobileFrame ? '10px solid #111111' : (desktopFrame ? '12px solid #222222' : 'none'),
+                            boxShadow: mobileFrame || desktopFrame ? '0 16px 36px rgba(0, 0, 0, 0.22)' : 'none'
+                        }}
+                    />
+                </div>
+
+                {/* Panel 2: DESPUÉS */}
+                <div
+                    className="before-after-panel after-panel"
+                    style={{
+                        position: 'relative',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                        padding: '24px 16px',
+                        minHeight: '340px'
+                    }}
+                >
+                    {/* Badge editorial superior izquierdo (mismo peso y estilo) */}
+                    <div
+                        style={{
+                            position: 'absolute',
+                            top: '16px',
+                            left: '16px',
+                            background: 'rgba(0, 0, 0, 0.55)',
+                            backdropFilter: 'blur(10px)',
+                            WebkitBackdropFilter: 'blur(10px)',
+                            border: '1px solid rgba(255, 255, 255, 0.15)',
+                            color: '#ffffff',
+                            padding: '5px 12px',
+                            borderRadius: '999px',
+                            fontSize: '10px',
+                            fontWeight: 600,
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            zIndex: 2,
+                            pointerEvents: 'none',
+                            lineHeight: 1
+                        }}
+                    >
+                        {labelAfter}
+                    </div>
+
+                    <img
+                        src={itemTwo}
+                        alt={altTwo}
+                        loading="lazy"
+                        style={{
+                            width: mobileFrame ? 'auto' : '100%',
+                            maxWidth: mobileFrame ? '240px' : '100%',
+                            height: 'auto',
+                            maxHeight: mobileFrame ? '420px' : '440px',
+                            objectFit: 'contain',
+                            display: 'block',
+                            borderRadius: mobileFrame ? '28px' : (desktopFrame ? '12px' : '0'),
+                            border: mobileFrame ? '10px solid #111111' : (desktopFrame ? '12px solid #222222' : 'none'),
+                            boxShadow: mobileFrame || desktopFrame ? '0 16px 36px rgba(0, 0, 0, 0.22)' : 'none'
+                        }}
+                    />
                 </div>
             </div>
 
-            {/* Floating Labels */}
-            <div style={{
-                position: 'absolute',
-                top: '20px',
-                left: '20px',
-                background: 'rgba(0,0,0,0.5)',
-                color: 'white',
-                padding: '6px 14px',
-                borderRadius: '20px',
-                fontSize: '10px',
-                fontWeight: 'var(--fw-medium)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                zIndex: 10,
-                pointerEvents: 'none',
-                opacity: sliderPosition > 15 ? 1 : 0,
-                transition: 'opacity 0.3s'
-            }}>
-                UX / Wireframe
-            </div>
-            <div style={{
-                position: 'absolute',
-                top: '20px',
-                right: '20px',
-                background: 'var(--accent-primary)',
-                color: 'white',
-                padding: '6px 14px',
-                borderRadius: '20px',
-                fontSize: '10px',
-                fontWeight: 'var(--fw-medium)',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                zIndex: 10,
-                pointerEvents: 'none',
-                opacity: sliderPosition < 85 ? 1 : 0,
-                transition: 'opacity 0.3s'
-            }}>
-                UI / Final
-            </div>
-        </div>
+            {/* Texto de contexto opcional */}
+            {(caption || description) && (
+                <div
+                    style={{
+                        padding: '8px 4px 0',
+                        fontSize: '0.88rem',
+                        lineHeight: 1.55,
+                        color: 'var(--text-color)',
+                        opacity: 0.85
+                    }}
+                >
+                    {caption && (
+                        <div style={{ fontWeight: 'var(--fw-bold)', marginBottom: '4px', textTransform: 'uppercase', fontSize: '0.75rem', letterSpacing: '0.06em', color: 'var(--accent-primary)' }}>
+                            {caption}
+                        </div>
+                    )}
+                    {description && (
+                        <div>{description}</div>
+                    )}
+                </div>
+            )}
+        </motion.div>
     );
 };
 

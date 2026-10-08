@@ -62,10 +62,10 @@ const ProjectTienda = () => {
                 figmaLink={TIENDA_DATA.figmaLink}
                 mainImage={null}
                 indexItems={[
-                    { label: 'Contexto y Desafío',      id: 'tienda-contexto' },
-                    { label: 'Investigación y Usuarios', id: 'tienda-investigacion' },
-                    { label: 'Proceso de Diseño',       id: 'tienda-proceso' },
-                    { label: 'Impacto y Resultados',     id: 'tienda-impacto' },
+                    { label: '01 / El Problema & Contexto',      id: 'tienda-contexto' },
+                    { label: '02 / Investigación & Enfoque',     id: 'tienda-investigacion' },
+                    { label: '03 / Decisiones de Diseño',        id: 'tienda-proceso' },
+                    { label: '04 / Conclusiones & Aprendizajes', id: 'tienda-impacto' },
                 ]}
             />
 
@@ -79,31 +79,31 @@ const ProjectTienda = () => {
             />
 
             {/* ════════════════════════════════
-                GRUPO 1: Contexto
+                GRUPO 1: El Problema & Contexto
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Contexto y Desafío" id="tienda-contexto" />
+            <ProjectGroupLabel label="01 / El Problema & Contexto" id="tienda-contexto" />
 
             <ProjectSection
                 icon="○"
-                title="El desafío"
-                text="Para expandir sus locales físicos al entorno digital, la meta fue diseñar un e-commerce accesible y funcional que no solo presentara el catálogo, sino que estructurara un flujo de compra claro y confiable que acompañara al usuario en cada paso."
+                title="Trasladar la confianza del mostrador físico al canal digital"
+                text="Comprar hardware de computación implica decisiones de alto costo y dudas técnicas complejas sobre compatibilidad (sockets, consumo, fuentes). En el local físico, el vendedor disipa esas dudas en el acto; en la web, la mayoría de las tiendas se limitan a listar especificaciones áridas, generando abandono por inseguridad. El reto fue diseñar un e-commerce que actúe como asesor visual, guiando al usuario sin importar su nivel técnico."
             />
 
             {/* ════════════════════════════════
-                GRUPO 2: Investigación
+                GRUPO 2: Investigación & Enfoque
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Investigación y Usuarios" id="tienda-investigacion" />
+            <ProjectGroupLabel label="02 / Investigación & Enfoque" id="tienda-investigacion" />
 
             <ProjectSection
                 icon="◎"
-                title="Análisis de la competencia"
-                text="Analicé competidores directos como Maximus, Gaming City y ArmyTech para identificar dónde el mercado fallaba y dónde Tienda Tecno podía diferenciarse."
+                title="Auditoría de competidores y brechas en la experiencia"
+                text="Analicé plataformas referentes del sector local (Maximus, Gaming City, ArmyTech). Si bien contaban con variedad de stock, presentaban barreras críticas: flujos de checkout saturados, nula asistencia sobre compatibilidad de partes y un lenguaje excesivamente críptico para el comprador no especializado."
             >
                 <SpotlightGrid 
                     items={[
-                        { label: 'Fortaleza del mercado', text: 'Alta variedad de hardware y asesoramiento técnico presencial' },
-                        { label: 'Debilidad detectada', text: 'Fricción en el checkout, mala atención postventa y escasa presencia digital' },
-                        { label: 'Nuestra oportunidad', text: 'Experiencia cercana donde el asesoramiento acompañe todo el proceso de compra' }
+                        { label: 'Fortaleza del mercado', text: 'Variedad de componentes y precios competitivos en hardware.' },
+                        { label: 'Fricción recurrente', text: 'Checkout confuso, sobrecarga de siglas técnicas y ausencia de guía.' },
+                        { label: 'Oportunidad de Producto', text: 'Diseñar un sistema de fichas modulares y filtros con traducción a lenguaje comprensible.' }
                     ]}
                     renderItem={(item, i) => (
                         <>
@@ -118,15 +118,15 @@ const ProjectTienda = () => {
 
             <ProjectSection
                 icon="◉"
-                title="Quiénes son los usuarios"
-                text="Definí tres perfiles de usuario que representan los distintos tipos de compradores: Franco (usuario avanzado que busca detalles técnicos), Camila (principiante que necesita orientación) y Leonardo (práctico, que solo quiere que funcione). Sus objetivos y dudas guiaron cada decisión de diseño."
+                title="Modelado de tres intenciones de compra distintas"
+                text="Para asegurar que la interfaz responda tanto a expertos como a principiantes sin abrumar a ninguno, definí tres proto-personas con modelos mentales divergentes. Cada decisión de layout se testeó contra sus necesidades:"
             >
                 <SpotlightGrid 
                     showCelestial={true}
                     items={[
-                        { name: 'Franco', type: 'Modo Avanzado', desc: 'Busca especificaciones técnicas precisas y rendimiento extremo para gaming o trabajo pesado.' },
-                        { name: 'Camila', type: 'Modo Principiante', desc: 'Necesita orientación, explicaciones claras y recomendaciones armadas para su uso diario.' },
-                        { name: 'Leonardo', type: 'Modo Práctico', desc: 'Prioriza que el producto funcione y resuelva su necesidad rápido y sin complicaciones.' }
+                        { name: 'Franco', type: 'Perfil Avanzado', desc: 'Prioriza filtros por frecuencia, latencias y benchmarks. Requiere especificaciones exhaustivas accesibles sin scroll excesivo.' },
+                        { name: 'Camila', type: 'Perfil Principiante', desc: 'Necesita lenguaje claro, garantías visibles y saber si un producto sirve para su objetivo (estudiar, diseño o trabajo diario).' },
+                        { name: 'Leonardo', type: 'Perfil Práctico', desc: 'Busca resolución rápida, stock certero, cálculo de envío transparente y un checkout sin fricciones ni pasos redundantes.' }
                     ]}
                     renderItem={(persona) => (
                         <>
@@ -139,14 +139,14 @@ const ProjectTienda = () => {
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 3: Proceso de Diseño
+                GRUPO 3: Decisiones de Diseño & Arquitectura
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Proceso de Diseño" id="tienda-proceso" />
+            <ProjectGroupLabel label="03 / Decisiones de Diseño & Arquitectura" id="tienda-proceso" />
 
             <ProjectSection
                 icon="→"
-                title="El camino del usuario"
-                text="A partir de la investigación, diseñé un recorrido de compra limpio y guiado, reduciendo la fricción cognitiva en la búsqueda y asegurando un proceso fluido desde el onboarding hasta el checkout."
+                title="Arquitectura de información orientada a la reducción de fricción"
+                text="Estructuré un embudo de compra con visibilidad de estado permanente: breadcrumbs en todo momento, desglose de costos en el carrito sin sorpresas de último momento y selección clara de método de entrega."
             >
                 <motion.div 
                     variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.15 } } }}
@@ -193,8 +193,8 @@ const ProjectTienda = () => {
 
             <ProjectSection
                 icon="⟳"
-                title="Evolución: de bocetos a diseño final"
-                text="El proceso pasó de esquemas básicos a diseños de alta definición, integrando colores y reforzando las guías de navegación (breadcrumbs) para dar más control y seguridad durante la compra."
+                title="De wireframes exploratorios a un diseño de alta jerarquía visual"
+                text="En baja fidelidad validé el espacio para especificaciones y llamados a la acción sin distracciones. En la versión final reforcé el contraste de precios y cuotas, incorporé sellos de confianza y optimicé el stepper de checkout para evitar la sensación de proceso interminable."
             >
                 <div style={{ marginTop: 'var(--space-4)', width: '100%' }}>
                     <CompareCarousel
@@ -218,21 +218,21 @@ const ProjectTienda = () => {
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 4: Impacto y Resultados
+                GRUPO 4: Conclusiones & Aprendizajes
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Impacto y Resultados" id="tienda-impacto" />
+            <ProjectGroupLabel label="04 / Conclusiones & Aprendizajes" id="tienda-impacto" />
 
             <ProjectSummary
-                title="Impacto del Diseño"
+                title="Diseño Modular & Arquitectura para E-commerce"
                 content={
                     <>
-                        Se diseñó una tienda que adapta su experiencia a <strong>3 perfiles distintos de comprador</strong>. El resultado: navegación fluida, breadcrumbs para orientación en tiempo real y un checkout que elimina las barreras más frecuentes del e-commerce argentino. <strong>De cero presencia digital a experiencia de compra guiada.</strong>
+                        Tienda Tecno demostró que el diseño de un e-commerce técnico no debe elegir entre simpleza o profundidad: a través de <strong>divulgación progresiva</strong>, la pantalla ofrece primero lo esencial (compatibilidad, precio y entrega) y permite profundizar a demanda. Estructurar la experiencia pensando en perfiles opuestos enriqueció la arquitectura de todo el sistema.
                     </>
                 }
             />
 
             <ProjectSummary
-                title="Contexto del Proyecto"
+                title="Contexto del Proyecto & Bootcamp"
                 type="epilogue"
                 content={
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-8)', alignItems: 'center' }}>
@@ -242,7 +242,7 @@ const ProjectTienda = () => {
                             lineHeight: 1.75, 
                             maxWidth: isMobile ? '100%' : '72ch' 
                         }}>
-                            Tienda Tecno fue desarrollado como proyecto final para el bootcamp intensivo <strong>Digitalers (Telecom)</strong>, donde fui becado. Fue un desafío clave para consolidar metodologías de investigación y diseño orientado a conversión (e-commerce).
+                            Este proyecto fue desarrollado y defendido como trabajo final del bootcamp <strong>Digitalers (Telecom)</strong>, donde fui becado tras un proceso selectivo. Fue la oportunidad de aplicar metodologías de investigación, diseño iterativo y principios de conversión a un producto digital completo.
                         </div>
                             <motion.div
                                 whileHover={!isMobile ? { rotate: 1, scale: 1.03 } : {}}
@@ -271,13 +271,13 @@ const ProjectTienda = () => {
 
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>
-                <Link to="/separa" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <Link to="/azafran" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                     <motion.div
                         className="glass-card btn-elegant"
                         style={{ padding: 'var(--space-12)', borderRadius: 'var(--radius-card)', textAlign: 'center', cursor: 'pointer' }}
                     >
                         <span style={{ fontSize: '0.75rem', opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.25em' }}>Siguiente Proyecto</span>
-                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>SE-PA-RÁ →</h4>
+                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>AZAFRÁN MENDOZA →</h4>
                     </motion.div>
                 </Link>
             </div>

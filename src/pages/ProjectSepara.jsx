@@ -62,10 +62,10 @@ const ProjectSepara = () => {
                 figmaLink={SEPARA_DATA.figmaLink}
                 mainImage={null}
                 indexItems={[
-                    { label: 'Contexto y Desafío',      id: 'separa-contexto' },
-                    { label: 'Investigación y Usuarios', id: 'separa-investigacion' },
-                    { label: 'Proceso de Diseño',       id: 'separa-proceso' },
-                    { label: 'Impacto y Resultados',     id: 'separa-impacto' },
+                    { label: '01 / El Problema & Contexto',      id: 'separa-contexto' },
+                    { label: '02 / Investigación & Enfoque',     id: 'separa-investigacion' },
+                    { label: '03 / Decisiones de Diseño',        id: 'separa-proceso' },
+                    { label: '04 / Conclusiones & Aprendizajes', id: 'separa-impacto' },
                 ]}
             />
 
@@ -77,48 +77,48 @@ const ProjectSepara = () => {
             />
 
             {/* ════════════════════════════════
-                GRUPO 1: Contexto
+                GRUPO 1: El Problema & Contexto
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Contexto y Desafío" id="separa-contexto" />
+            <ProjectGroupLabel label="01 / El Problema & Contexto" id="separa-contexto" />
 
             <ProjectSection
                 icon="○"
-                title="El punto de partida"
-                text="El proyecto surgió al identificar que la baja participación en el reciclaje municipal se debía a la complejidad y dispersión de la información. El objetivo fue diseñar una solución digital que centralizara los datos de manera clara y estructurada, simplificando la carga cognitiva para motivar la participación ciudadana."
+                title="La brecha entre la intención ciudadana y la acción real"
+                text="Muchas personas tienen la intención genuina de reciclar, pero abandonan el hábito ante la primera fricción operativa: no saber qué materiales se aceptan limpios y secos, cuándo pasa el camión diferenciado o dónde queda el contenedor más cercano. El problema no era la falta de voluntad, sino la sobrecarga cognitiva y la dispersión informativa generada por canales municipales estáticos."
             />
 
             {/* ════════════════════════════════
-                GRUPO 2: Investigación
+                GRUPO 2: Investigación & Enfoque
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Investigación y Usuarios" id="separa-investigacion" />
+            <ProjectGroupLabel label="02 / Investigación & Enfoque" id="separa-investigacion" />
 
             <ProjectSection
                 icon="◎"
-                title="Mapear el viaje del usuario"
+                title="Mapeo de fricciones en el viaje del reciclador urbano"
                 text={
                     <>
-                        Para entender mejor a los usuarios, analicé su recorrido diario y descubrí que en cada etapa (informarse, separar, llevar al punto de reciclaje) aparecían dudas. Transformé estos problemas en soluciones necesarias:
+                        Analicé el ciclo de reciclaje cotidiano (informarse en el hogar, clasificar en origen, trasladar al punto de acopio) para detectar los momentos exactos de abandono y convertirlos en soluciones de interfaz directas:
                     </>
                 }
             >
                 <SpotlightGrid 
                     showCelestial={true}
                     items={[
-                        { problem: 'Información dispersa y confusa', opportunity: 'Módulo de educación centralizado (Talleres)' },
-                        { problem: 'Poco incentivo y escasez de bolsas verdes', opportunity: 'Programa de Recompensas por comprometerse' },
-                        { problem: 'Desconocimiento de puntos de recolección', opportunity: 'Mapa interactivo con la red de EcoPuntos' }
+                        { problem: 'Duda constante sobre materiales reciclables', opportunity: 'Módulo de Guías Rápidas con búsqueda visual de residuos' },
+                        { problem: 'Falta de incentivo inmediato ante el esfuerzo', opportunity: 'Sistema de Recompensas y EcoPuntos por compromiso' },
+                        { problem: 'Incertidumbre sobre puntos y horarios de retiro', opportunity: 'Mapa geolocalizado con estado de EcoPuntos y cronograma' }
                     ]}
                     renderItem={(item) => (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
                             <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: 0, fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                Problema
+                                Fricción Detectada
                             </p>
                             <p style={{ fontWeight: 'var(--fw-medium)', margin: 0, fontSize: '0.95rem' }}>
                                 {item.problem}
                             </p>
                             <div style={{ height: '1px', background: 'var(--border-inactive)', margin: 'var(--space-1) 0' }} />
                             <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: 0, fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-primary)' }}>
-                                Oportunidad ↳
+                                Respuesta de Diseño ↳
                             </p>
                             <p style={{ fontWeight: 'var(--fw-medium)', margin: 0, fontSize: '0.95rem' }}>
                                 {item.opportunity}
@@ -129,14 +129,14 @@ const ProjectSepara = () => {
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 2: Proceso de Diseño
+                GRUPO 3: Decisiones de Diseño & Arquitectura
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Proceso de Diseño" id="separa-proceso" />
+            <ProjectGroupLabel label="03 / Decisiones de Diseño & Arquitectura" id="separa-proceso" />
 
             <ProjectSection
                 icon="→"
-                title="El camino del usuario"
-                text="Con esos hallazgos, estructuré un flujo intuitivo enfocado en la claridad de las acciones principales, permitiendo al usuario decidir fácilmente si desea aprender a reciclar o ubicar su EcoPunto más cercano."
+                title="Arquitectura de interacción: de la duda a la acción en 2 toques"
+                text="Estructuré el flujo para que un usuario parado frente a su tacho de basura o saliendo de casa resuelva su necesidad sin navegar menús complejos: acceso directo a la clasificación de residuos o al mapa de centros cercanos desde la pantalla de inicio."
             >
                 <motion.div 
                     variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.15 } } }}
@@ -183,8 +183,8 @@ const ProjectSepara = () => {
 
             <ProjectSection
                 icon="⟳"
-                title="Evolución: de bocetos a diseño final"
-                text="El proceso pasó de esquemas básicos, donde definí la estructura inicial, a diseños de alta definición donde integré colores, iconos y un lenguaje más cercano para motivar al usuario."
+                title="Iteración de pantallas: de wireframe a interfaz accesible"
+                text="La evolución de baja a alta fidelidad se centró en depurar la densidad de información: pasé de listas textuales a componentes con códigos de color reconocibles, mayor área de toque y contraste tipográfico para uso en exteriores a la luz del día."
             >
                 <div style={{ margin: 'var(--space-4) auto 0', width: '100%', maxWidth: '900px' }}>
                     <CompareCarousel
@@ -210,26 +210,26 @@ const ProjectSepara = () => {
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 4: Impacto y Resultados
+                GRUPO 4: Conclusiones & Aprendizajes
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Impacto y Resultados" id="separa-impacto" />
+            <ProjectGroupLabel label="04 / Conclusiones & Aprendizajes" id="separa-impacto" />
 
             <ProjectSummary
-                title="Impacto del Diseño"
+                title="Criterio de Diseño & Hábitos"
                 content={
                     <>
-                        El resultado es una interfaz que transforma el reciclaje en una rutina motivadora: <strong>módulo educativo centralizado</strong>, mapa de EcoPuntos en tiempo real y un sistema de recompensas que convierte cada acción en un logro. <strong>Diseño que cambia comportamientos, no solo pantallas.</strong>
+                        SE-PA-RÁ validó una premisa clave: en iniciativas ciudadanas, la interfaz debe funcionar como facilitador de hábitos, no como enciclopedia. Al estructurar la información en respuestas accionables (dónde dejar, cómo limpiar, qué ganar), la experiencia de usuario reduce la fricción y fomenta la constancia cotidiana.
                     </>
                 }
             />
 
             <ProjectSummary
-                title="Contexto del Proyecto"
+                title="Contexto del Proyecto & Alcance"
                 type="epilogue"
                 content={
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-8)', alignItems: 'center' }}>
                         <div style={{ flex: isMobile ? '1 1 100%' : '1 1 400px', fontSize: '1rem', lineHeight: 1.75 }}>
-                            SE-PA-RÁ fue mi primer desafío integral de UX/UI. Nació a partir de la curiosidad y la investigación empírica sobre cómo los ciudadanos interactúan con el reciclaje en la ciudad, demostrando cómo una correcta arquitectura de información puede transformar un <strong>problema ambiental complejo en una solución digital accesible</strong>.
+                            Este proyecto fue mi primer ejercicio integral de diseño de producto UX/UI, desarrollado durante mi formación especializada en diseño de experiencias. Me permitió experimentar el ciclo completo de diseño: desde la investigación inicial y arquitectura de información hasta el diseño visual y prototipado interactivo en Figma.
                         </div>
                             <motion.div
                                 whileHover={!isMobile ? { rotate: 1, scale: 1.03 } : {}}
@@ -246,7 +246,7 @@ const ProjectSepara = () => {
                                 }}
                             onClick={() => openLightbox("/Certificado-Udemy.webp")}
                         >
-                            <img src="/Certificado-Udemy.webp" alt="Certificado Udemy" style={{ width: '100%', display: 'block' }} />
+                            <img src="/Certificado-Udemy.webp" alt="Certificado de Formación" style={{ width: '100%', display: 'block' }} />
                         </motion.div>
                     </div>
                 }

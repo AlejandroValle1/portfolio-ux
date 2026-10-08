@@ -170,9 +170,50 @@ const StepCard = ({ step, index, isActive, isLeft, isMobile, isLowEnd }) => {
                     {step.title}
                 </h3>
 
-                <p style={{ fontSize: '1rem', lineHeight: 1.6, opacity: 0.8 }}>
+                <p style={{ fontSize: '1rem', lineHeight: 1.6, opacity: 0.8, margin: '0 0 var(--space-3) 0' }}>
                     {step.description}
                 </p>
+
+                {/* ── Deliverable outcome badge ── */}
+                <div style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 12px',
+                    borderRadius: 'var(--radius-pill)',
+                    backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                    border: '1px solid var(--accent-primary)',
+                    fontSize: '0.74rem',
+                    fontWeight: 'var(--fw-bold)',
+                    color: 'var(--accent-primary)',
+                    marginTop: '4px'
+                }}>
+                    <span>🎯 Lo que consigo:</span>
+                    <span style={{ color: 'var(--text-color)', fontWeight: 'var(--fw-medium)' }}>{step.deliverable}</span>
+                </div>
+
+                {/* ── Mobile artifact preview inline ── */}
+                {isMobile && step.artifactImage && (
+                    <div style={{
+                        marginTop: 'var(--space-4)',
+                        borderRadius: '14px',
+                        overflow: 'hidden',
+                        backgroundColor: '#ffffff',
+                        border: '1px solid var(--border-inactive)',
+                        height: '160px',
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '6px'
+                    }}>
+                        <img
+                            src={step.artifactImage}
+                            alt={step.artifactCaption}
+                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                        />
+                    </div>
+                )}
             </div>
         </motion.div>
     );

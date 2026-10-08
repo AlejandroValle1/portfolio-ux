@@ -5,46 +5,49 @@ import { usePerformance } from '../context/PerformanceContext';
 
 import { useScrollSpotlight } from '../hooks/useScrollSpotlight';
 
-const projectsSummary = [
-    {
-        id: 'smartock',
-        title: "SMARTOCK",
-        intro: <>Plataforma de gestión de inventario inteligente en tiempo real. <strong>Optimizando tiempos para comercios</strong> minoristas.</>,
-        type: "Product Design / SaaS",
-        tags: ["UX/UI", "B2B SaaS", "Figma", "IA"],
-        link: "/smartock",
-        image: "/Mockup-home-smartock.webp",
-        imgStyle: { objectFit: 'contain', scale: 1.2, backgroundColor: '#fff' }
-    },
+const featuredProject = {
+    id: 'smartock',
+    title: "SMARTOCK",
+    badge: "CASO DESTACADO · B2B SAAS EN PRODUCCIÓN",
+    intro: "Cómo transformé un sistema de gestión saturado en una plataforma ágil para comercios y PyMEs que están pasando del papel al digital.",
+    bullets: [
+        "Modelado de Despiece para carnicerías y distribución",
+        "Sistema de diseño white-label con arquitectura de tokens",
+        "Landing Page v3 de conversión y posicionamiento"
+    ],
+    tags: ["B2B SaaS", "Product Design", "Design System", "IA"],
+    link: "/smartock",
+    image: "/Mockup-home-smartock.webp",
+    imgStyle: { objectFit: 'contain', scale: 1.15, backgroundColor: '#fff' }
+};
+
+const secondaryProjects = [
     {
         id: 'separa',
         title: "SE-PA-RÁ",
-        intro: <>Diseñé una app que convierte el reciclaje urbano en un hábito. <strong>Investigación de usuarios, arquitectura de información y sistema de incentivos</strong> desde cero.</>,
-        type: "App Mobile design",
-        tags: ["Mobile App", "UX Research", "Sistema de incentivos"],
+        badge: "MOBILE APP",
+        intro: "App que convierte el reciclaje urbano en un hábito mediante gamificación y un sistema de incentivos.",
+        tags: ["Gamificación", "UX Research", "Hábitos"],
         link: "/separa",
         image: "/Mockup-home-separa.webp",
-        imgStyle: { objectFit: 'contain', backgroundColor: '#fff' }
-    },
-    {
-        id: 'tienda-tecno',
-        title: "TIENDA TECNO",
-        intro: <>E-commerce de hardware diseñado para <strong>3 perfiles de usuario distintos</strong>. Del wireframe al prototipo final en 4 meses.</>,
-        type: "Web Design / UX Research",
-        tags: ["E-commerce", "Web Design", "UX Research"],
-        link: "/tienda-tecno",
-        image: "/Mockup-home-tienda_tecno.webp",
-        imgStyle: { objectFit: 'cover', objectPosition: 'center top', backgroundColor: '#fff' }
     },
     {
         id: 'azafran',
         title: "AZAFRÁN MENDOZA",
-        intro: <>Rediseño de la experiencia digital de un restaurante estrella Michelin. Creación de un <strong>sistema de reservas nativo, asimétrico y elástico</strong>.</>,
-        type: "Product Redesign / UX/UI",
-        tags: ["Redesign", "UX/UI", "Gastronomía"],
+        badge: "REDESIGN",
+        intro: "Rediseño de la experiencia digital y sistema de reservas nativo, asimétrico y elástico para restaurante de alta gama.",
+        tags: ["Gastronomía Michelin", "Sistema Reservas", "UI/UX"],
         link: "/azafran",
         image: "/Mockup-home-azafran.webp",
-        imgStyle: { objectFit: 'contain', scale: 1.1, backgroundColor: '#fff' }
+    },
+    {
+        id: 'tienda-tecno',
+        title: "TIENDA TECNO",
+        badge: "E-COMMERCE",
+        intro: "E-commerce de hardware diseñado para 3 perfiles de usuario distintos, desde wireframe en baja fidelidad hasta prototipo final.",
+        tags: ["UX Architecture", "Wireframing", "User Flow"],
+        link: "/tienda-tecno",
+        image: "/Mockup-home-tienda_tecno.webp",
     }
 ];
 
@@ -55,12 +58,10 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
     const containerRef = useRef(null);
     const imgRef = useRef(null);
 
-    // Hooks siempre declarados
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start end", "end start"]
     });
-    // Inmovilizamos el parallax en movil o gama baja
     const y = useTransform(scrollYProgress, [0, 1], (isMobile || isLowPerformance) ? [0, 0] : [10, -10]);
 
     useEffect(() => {
@@ -75,7 +76,6 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
         }
     }, [src]);
 
-    // MOBILE o Low Performance: imagen plana
     if (isMobile || isLowPerformance) {
         return (
             <img
@@ -95,7 +95,6 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
 
     const baseScale = imgStyle.scale || 1;
     const hoverScaleValue = baseScale * 0.97;
-    // Extraer scale de imgStyle para no pasarlo como motion value a Framer Motion
     const { scale: imgScale, ...restImgStyle } = imgStyle;
 
     return (
@@ -142,242 +141,424 @@ const ParallaxImage = ({ src, alt, imgStyle = {}, isMobile = false, isLowPerform
 const Projects = () => {
     const { isLowEnd, isMobile } = usePerformance();
 
-    const cardRefs = React.useMemo(() => projectsSummary.map(() => React.createRef()), []);
-    const activeIndex = useScrollSpotlight(cardRefs, isLowEnd || isMobile);
-
-    const getCardStyle = () => ({
-        display: 'flex',
-        flexDirection: isMobile ? 'column' : 'row',
-        alignItems: 'stretch',
-        cursor: 'pointer',
-        width: '100%',
-        minHeight: isMobile ? 'auto' : '520px', 
-        height: isMobile ? 'auto' : 'auto', 
-        borderRadius: 'var(--radius-card)',
-        overflow: 'hidden',
-        willChange: 'transform',
-        transform: 'translateZ(0)',
-        WebkitTransform: 'translateZ(0)',
-        transition: 'all 0.4s ease',
-        backgroundColor: 'var(--surface-color)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        border: 'none',
-        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.05), 0 0 0 1.5px var(--border-inactive)', // Use outset shadow instead of border to prevent child bleed
-    });
-
-    // Preload images
-    React.useEffect(() => {
-        projectsSummary.forEach((project) => {
-            const img = new Image();
-            img.src = project.image;
-        });
-    }, []);
-
     return (
         <section
             id="projects"
             className="container"
-            style={{ paddingBottom: 'var(--space-24)' }}
+            style={{ paddingBottom: 'var(--space-24)', paddingTop: 'var(--space-8)' }}
         >
-            <motion.h2
-                className="brutalist-title"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                style={{
-                    fontSize: 'clamp(3rem, 8vw, 6rem)',
-                    marginBottom: 'var(--space-12)',
-                    color: 'var(--accent-primary)',
-                    textAlign: 'center'
-                }}
-            >
-                PROYECTOS
-            </motion.h2>
+            <div style={{ textAlign: 'center', marginBottom: 'var(--space-12)' }}>
+                <motion.span
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    style={{
+                        fontSize: '0.85rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.15em',
+                        fontWeight: 'var(--fw-bold)',
+                        color: 'var(--accent-primary)',
+                        display: 'block',
+                        marginBottom: '8px'
+                    }}
+                >
+                    Portfolio Seleccionado
+                </motion.span>
+                <motion.h2
+                    className="brutalist-title"
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8 }}
+                    style={{
+                        fontSize: 'clamp(2.5rem, 7vw, 5.5rem)',
+                        color: 'var(--text-color)',
+                        lineHeight: 1,
+                        margin: 0
+                    }}
+                >
+                    PROYECTOS
+                </motion.h2>
+            </div>
 
-            <div style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: isMobile ? 'var(--space-12)' : 'var(--space-12)' // Más espacio en móvil para evitar pisado
-            }}>
-                {projectsSummary.map((project, index) => (
-                    <Link
-                        key={project.id}
-                        to={project.link}
-                        aria-label={`Ver caso de estudio del proyecto ${project.title}`}
-                        style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+            {/* 1. CASO DESTACADO (FEATURED): SMARTOCK */}
+            <div style={{ marginBottom: 'var(--space-16)' }}>
+                <Link
+                    to={featuredProject.link}
+                    aria-label={`Ver caso de estudio destacado: ${featuredProject.title}`}
+                    style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                >
+                    <motion.article
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-60px" }}
+                        transition={{ duration: 0.6 }}
+                        whileHover={!isMobile ? { y: -4, boxShadow: '0 25px 60px rgba(0,0,0,0.12), 0 0 0 2px var(--accent-primary)' } : undefined}
+                        whileTap={{ scale: 0.99 }}
+                        className="glass-card"
+                        style={{
+                            display: 'flex',
+                            flexDirection: isMobile ? 'column' : 'row',
+                            alignItems: 'stretch',
+                            cursor: 'pointer',
+                            borderRadius: 'var(--radius-card)',
+                            overflow: 'hidden',
+                            backgroundColor: 'var(--surface-color)',
+                            border: '1.5px solid var(--border-inactive)',
+                            boxShadow: '0 16px 40px rgba(0,0,0,0.06)',
+                            transition: 'all 0.35s ease'
+                        }}
                     >
-                        <motion.article
-                            ref={cardRefs[index]}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-80px" }}
-                            transition={{ duration: 0.6, delay: index * 0.1 }}
-                            whileHover={!isMobile ? "cardHover" : undefined}
-                            whileTap={{ scale: 0.98 }}
-                            className="project-card"
-                            style={{
-                                ...getCardStyle(),
-                                ...((isLowEnd || isMobile) && activeIndex !== null ? {
-                                    boxShadow: activeIndex === index
-                                        ? '0 20px 60px var(--accent-glow), 0 0 0 1.5px var(--accent-primary)'
-                                        : '0 10px 30px rgba(0,0,0,0.05), 0 0 0 1.5px var(--border-inactive)',
-                                    opacity: activeIndex === index ? 1 : 0.45,
-                                } : {})
-                            }}
-                            variants={{
-                                cardHover: {
-                                    boxShadow: '0 15px 50px rgba(0,0,0,0.1), 0 0 0 1.5px var(--accent-primary), 0 0 30px var(--accent-glow)',
-                                    transition: { duration: 0.3 }
-                                }
-                            }}
-                        >
-                            {/* Imagen — izquierda en desktop, arriba en mobile */}
-                            <div style={{
-                                flex: '0 0 55%',
-                                width: isMobile ? '100%' : '55%',
-                                height: isMobile ? '240px' : 'auto',
-                                minHeight: isMobile ? '240px' : 'auto',
-                                overflow: 'hidden',
-                                position: 'relative',
-                                // Flex centering en mobile para centrar la imagen content
-                                display: isMobile ? 'flex' : 'block',
-                                alignItems: isMobile ? 'center' : undefined,
-                                justifyContent: isMobile ? 'center' : undefined,
-                                backgroundColor: '#fff', // Fondo blanco puro para ocultar bordes de imagen
-                                borderBottom: isMobile ? '1px solid var(--border-inactive)' : 'none',
-                                borderRight: isMobile ? 'none' : '1px solid var(--border-inactive)',
-                            }}>
+                        {/* Featured Image */}
+                        <div style={{
+                            flex: isMobile ? 'none' : '0 0 54%',
+                            width: isMobile ? '100%' : '54%',
+                            height: isMobile ? '260px' : 'auto',
+                            minHeight: isMobile ? '260px' : '480px',
+                            backgroundColor: '#fff',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            position: 'relative',
+                            overflow: 'hidden',
+                            borderBottom: isMobile ? '1px solid var(--border-inactive)' : 'none',
+                            borderRight: isMobile ? 'none' : '1px solid var(--border-inactive)',
+                        }}>
                             <ParallaxImage
-                                src={project.image}
-                                alt={`Mockup del proyecto ${project.title}`}
-                                imgStyle={project.imgStyle}
+                                src={featuredProject.image}
+                                alt={`Mockup de ${featuredProject.title}`}
+                                imgStyle={featuredProject.imgStyle}
                                 isMobile={isMobile}
                                 isLowPerformance={isLowEnd}
                             />
-                            </div>
+                        </div>
 
-                            {/* Contenido — derecha en desktop, abajo en mobile */}
-                            <div style={{
-                                flex: '1 1 45%',
-                                width: isMobile ? '100%' : '45%',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                padding: isMobile ? 'var(--space-4)' : 'var(--space-8)',
-                                gap: isMobile ? 'var(--space-2)' : 'var(--space-3)',
-                            }}>
-                                {/* TAGS */}
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                    {project.tags.map((tag, i) => (
-                                        <span
-                                            key={i}
-                                            style={{
-                                                fontSize: isMobile ? '0.68rem' : '0.75rem',
-                                                textTransform: 'uppercase',
-                                                letterSpacing: '0.1em',
-                                                fontWeight: 'var(--fw-bold)',
-                                                color: 'var(--accent-primary)',
-                                                background: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
-                                                border: '1px solid color-mix(in srgb, var(--accent-primary) 35%, transparent)',
-                                                padding: isMobile ? '4px 10px' : '5px 12px',
-                                                borderRadius: 'var(--radius-pill)',
-                                                display: 'inline-block',
-                                                whiteSpace: 'nowrap',
-                                            }}
-                                        >
-                                            {tag}
-                                        </span>
-                                    ))}
+                        {/* Featured Content */}
+                        <div style={{
+                            flex: '1',
+                            padding: isMobile ? 'var(--space-6)' : 'var(--space-8)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            gap: 'var(--space-3)'
+                        }}>
+                            <div>
+                                {/* Single Badge at top */}
+                                <div style={{ marginBottom: 'var(--space-2)' }}>
+                                    <span style={{
+                                        fontSize: '0.72rem',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.12em',
+                                        fontWeight: 'var(--fw-black)',
+                                        color: 'var(--accent-primary)',
+                                        backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                                        padding: '4px 10px',
+                                        borderRadius: 'var(--radius-pill)',
+                                        border: '1px solid var(--accent-primary)',
+                                        display: 'inline-block'
+                                    }}>
+                                        {featuredProject.badge}
+                                    </span>
                                 </div>
 
-                                {/* TÍTULO */}
                                 <h3 style={{
-                                    fontSize: isMobile ? 'clamp(1.5rem, 8vw, 2.25rem)' : 'clamp(2.5rem, 5vw, 4.5rem)',
-                                    lineHeight: 1.0,
-                                    margin: '0',
+                                    fontSize: isMobile ? '2.2rem' : 'clamp(2.5rem, 5vw, 4rem)',
                                     fontWeight: 'var(--fw-black)',
-                                    textTransform: 'uppercase',
-                                    fontFamily: 'Inter, sans-serif',
-                                    letterSpacing: '-0.04em'
+                                    lineHeight: 1.0,
+                                    letterSpacing: '-0.04em',
+                                    margin: '0 0 var(--space-3) 0',
+                                    color: 'var(--text-color)'
                                 }}>
-                                    {project.title}
+                                    {featuredProject.title}
                                 </h3>
 
-                                {/* DESCRIPCIÓN */}
                                 <p style={{
-                                    fontSize: isMobile ? '0.95rem' : '1.1rem',
+                                    fontSize: isMobile ? '1rem' : '1.18rem',
                                     lineHeight: 1.6,
                                     opacity: 0.9,
+                                    margin: '0 0 var(--space-4) 0',
                                     fontWeight: 'var(--fw-medium)',
-                                    margin: '0',
-                                    maxWidth: isMobile ? 'none' : '38ch'
+                                    maxWidth: '48ch'
                                 }}>
-                                    {project.intro}
+                                    {featuredProject.intro}
                                 </p>
 
-                                {/* CTA — Alineación consistente a la derecha con margen de seguridad */}
-                                <div style={{ flex: 1, minHeight: isMobile ? 'var(--space-3)' : 'var(--space-2)' }} />
-                                <div style={{ 
-                                    display: 'flex', 
-                                    justifyContent: isMobile ? 'stretch' : 'flex-end',
-                                    width: '100%',
-                                    paddingBottom: 'var(--space-2)',
-                                    paddingRight: isMobile ? 0 : 'var(--space-2)'
+                                {/* Tags as clean editorial text, not badges */}
+                                <div style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    alignItems: 'center',
+                                    gap: '8px',
+                                    fontSize: '0.8rem',
+                                    fontWeight: 'var(--fw-bold)',
+                                    letterSpacing: '0.06em',
+                                    textTransform: 'uppercase',
+                                    color: 'var(--text-color)',
+                                    opacity: 0.72
                                 }}>
-                                    <motion.div
-                                        className="btn-elegant"
-                                        initial="initial"
-                                        whileHover="hover"
-                                        style={isMobile ? {
-                                            display: 'flex',
-                                            alignItems: 'center',
-                                            justifyContent: 'center',
-                                            gap: '10px',
-                                            width: '100%',
-                                            padding: '14px 16px',
-                                            borderRadius: 'var(--radius-small)',
-                                            border: '2px solid var(--accent-primary)',
-                                            color: 'var(--text-color)',
-                                            fontSize: '0.85rem',
-                                            fontWeight: 'var(--fw-bold)',
-                                            background: 'transparent',
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '0.05em',
-                                            whiteSpace: 'nowrap'
-                                        } : {
-                                            display: 'inline-flex',
-                                            alignItems: 'center',
-                                            gap: '10px',
-                                            padding: '14px 36px',
-                                            borderRadius: 'var(--radius-pill)',
-                                            border: '1.5px solid var(--accent-primary)',
-                                            color: 'var(--text-color)',
-                                            fontSize: '1rem',
-                                            fontWeight: 'var(--fw-bold)',
-                                            background: 'transparent',
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '0.06em',
-                                            whiteSpace: 'nowrap'
-                                        }}
-                                    >
-                                        Ver caso de estudio
-                                        <motion.span 
-                                            variants={{ 
-                                                initial: { x: 0, y: 0 },
-                                                hover: { x: 3, y: -3 } 
-                                            }}
-                                            transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                                            style={{ display: 'inline-block', fontSize: isMobile ? '1.1rem' : '1.2rem' }}
-                                        >
-                                            ↗
-                                        </motion.span>
-                                    </motion.div>
+                                    {featuredProject.tags.map((tag, i) => (
+                                        <React.Fragment key={i}>
+                                            <span>{tag}</span>
+                                            {i < featuredProject.tags.length - 1 && (
+                                                <span style={{ color: 'var(--accent-primary)', opacity: 0.9 }}>·</span>
+                                            )}
+                                        </React.Fragment>
+                                    ))}
                                 </div>
                             </div>
-                        </motion.article>
-                    </Link>
-                ))}
+
+                            {/* CTA on its own dedicated row */}
+                            <div style={{ flex: 1, minHeight: 'var(--space-4)' }} />
+                            <div style={{
+                                display: 'flex',
+                                justifyContent: isMobile ? 'stretch' : 'flex-end',
+                                width: '100%',
+                                paddingTop: 'var(--space-2)'
+                            }}>
+                                <motion.div
+                                    className="btn-elegant"
+                                    initial="initial"
+                                    whileHover="hover"
+                                    style={isMobile ? {
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '10px',
+                                        width: '100%',
+                                        padding: '14px 16px',
+                                        borderRadius: 'var(--radius-small)',
+                                        border: '2px solid var(--accent-primary)',
+                                        color: 'var(--text-color)',
+                                        fontSize: '0.85rem',
+                                        fontWeight: 'var(--fw-bold)',
+                                        background: 'transparent',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.05em',
+                                        whiteSpace: 'nowrap'
+                                    } : {
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '10px',
+                                        padding: '14px 36px',
+                                        borderRadius: 'var(--radius-pill)',
+                                        border: '1.5px solid var(--accent-primary)',
+                                        color: 'var(--text-color)',
+                                        fontSize: '1rem',
+                                        fontWeight: 'var(--fw-bold)',
+                                        background: 'transparent',
+                                        textTransform: 'uppercase',
+                                        letterSpacing: '0.06em',
+                                        whiteSpace: 'nowrap',
+                                        flexShrink: 0
+                                    }}
+                                >
+                                    Ver caso de estudio
+                                    <motion.span 
+                                        variants={{ 
+                                            initial: { x: 0, y: 0 },
+                                            hover: { x: 3, y: -3 } 
+                                        }}
+                                        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                        style={{ display: 'inline-block', fontSize: isMobile ? '1.1rem' : '1.2rem' }}
+                                    >
+                                        ↗
+                                    </motion.span>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </motion.article>
+                </Link>
+            </div>
+
+            {/* 2. GRID DE PROYECTOS SECUNDARIOS */}
+            <div>
+                <div style={{ marginBottom: 'var(--space-6)' }}>
+                    <h4 style={{
+                        fontSize: '0.9rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.12em',
+                        fontWeight: 'var(--fw-bold)',
+                        opacity: 0.7,
+                        margin: 0
+                    }}>
+                        Otros Proyectos Seleccionados
+                    </h4>
+                </div>
+
+                <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
+                    gap: isMobile ? 'var(--space-6)' : 'var(--space-6)'
+                }}>
+                    {secondaryProjects.map((project, index) => (
+                        <Link
+                            key={project.id}
+                            to={project.link}
+                            aria-label={`Ver caso ${project.title}`}
+                            style={{ textDecoration: 'none', color: 'inherit', display: 'flex' }}
+                        >
+                            <motion.article
+                                initial={{ opacity: 0, y: 25 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                                whileHover={!isMobile ? { y: -6, boxShadow: '0 20px 40px rgba(0,0,0,0.1), 0 0 0 1.5px var(--accent-primary)' } : undefined}
+                                whileTap={{ scale: 0.98 }}
+                                className="glass-card"
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    width: '100%',
+                                    borderRadius: '24px',
+                                    overflow: 'hidden',
+                                    backgroundColor: 'var(--surface-color)',
+                                    border: '1.5px solid var(--border-inactive)',
+                                    boxShadow: '0 10px 30px rgba(0,0,0,0.04)',
+                                    transition: 'all 0.3s ease'
+                                }}
+                            >
+                                {/* Thumbnail with breathing room */}
+                                <div style={{
+                                    height: '210px',
+                                    width: '100%',
+                                    backgroundColor: '#fff',
+                                    position: 'relative',
+                                    overflow: 'hidden',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    padding: '16px',
+                                    borderBottom: '1px solid var(--border-inactive)'
+                                }}>
+                                    <img
+                                        src={project.image}
+                                        alt={`Mockup ${project.title}`}
+                                        style={{
+                                            maxWidth: '100%',
+                                            maxHeight: '100%',
+                                            width: 'auto',
+                                            height: 'auto',
+                                            objectFit: 'contain'
+                                        }}
+                                    />
+                                </div>
+
+                                {/* Body with generous padding */}
+                                <div style={{
+                                    padding: 'var(--space-4)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                    flex: 1,
+                                    gap: 'var(--space-4)'
+                                }}>
+                                    <div>
+                                        {/* Pill Badge at top */}
+                                        <div style={{ marginBottom: '8px' }}>
+                                            <span style={{
+                                                fontSize: '0.72rem',
+                                                textTransform: 'uppercase',
+                                                letterSpacing: '0.12em',
+                                                fontWeight: 'var(--fw-black)',
+                                                color: 'var(--accent-primary)',
+                                                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 12%, transparent)',
+                                                padding: '4px 10px',
+                                                borderRadius: 'var(--radius-pill)',
+                                                border: '1px solid var(--accent-primary)',
+                                                display: 'inline-block'
+                                            }}>
+                                                {project.badge}
+                                            </span>
+                                        </div>
+
+                                        <h4 style={{
+                                            fontSize: '1.5rem',
+                                            fontWeight: 'var(--fw-black)',
+                                            margin: '0 0 10px 0',
+                                            lineHeight: 1.1,
+                                            letterSpacing: '-0.02em',
+                                            color: 'var(--text-color)'
+                                        }}>
+                                            {project.title}
+                                        </h4>
+                                        <p style={{
+                                            fontSize: '0.92rem',
+                                            lineHeight: 1.6,
+                                            opacity: 0.85,
+                                            margin: '0 0 var(--space-3) 0'
+                                        }}>
+                                            {project.intro}
+                                        </p>
+
+                                        {/* Tags as clean editorial text, not badges */}
+                                        <div style={{
+                                            display: 'flex',
+                                            flexWrap: 'wrap',
+                                            alignItems: 'center',
+                                            gap: '6px',
+                                            fontSize: '0.75rem',
+                                            fontWeight: 'var(--fw-bold)',
+                                            letterSpacing: '0.05em',
+                                            textTransform: 'uppercase',
+                                            color: 'var(--text-color)',
+                                            opacity: 0.7
+                                        }}>
+                                            {project.tags.map((tag, i) => (
+                                                <React.Fragment key={i}>
+                                                    <span>{tag}</span>
+                                                    {i < project.tags.length - 1 && (
+                                                        <span style={{ color: 'var(--accent-primary)', opacity: 0.8 }}>·</span>
+                                                    )}
+                                                </React.Fragment>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div style={{
+                                        display: 'flex',
+                                        justifyContent: 'flex-end',
+                                        alignItems: 'center',
+                                        paddingTop: 'var(--space-3)',
+                                        borderTop: '1px solid var(--border-inactive)',
+                                        marginTop: 'auto'
+                                    }}>
+                                        <motion.div
+                                            className="btn-elegant"
+                                            initial="initial"
+                                            whileHover="hover"
+                                            style={{
+                                                display: 'inline-flex',
+                                                alignItems: 'center',
+                                                gap: '8px',
+                                                padding: '10px 22px',
+                                                borderRadius: 'var(--radius-pill)',
+                                                border: '1.5px solid var(--accent-primary)',
+                                                color: 'var(--text-color)',
+                                                fontSize: '0.82rem',
+                                                fontWeight: 'var(--fw-bold)',
+                                                background: 'transparent',
+                                                textTransform: 'uppercase',
+                                                letterSpacing: '0.05em'
+                                            }}
+                                        >
+                                            Ver caso
+                                            <motion.span
+                                                variants={{
+                                                    initial: { x: 0, y: 0 },
+                                                    hover: { x: 3, y: -3 }
+                                                }}
+                                                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                                                style={{ display: 'inline-block', fontSize: '0.95rem' }}
+                                            >
+                                                ↗
+                                            </motion.span>
+                                        </motion.div>
+                                    </div>
+                                </div>
+                            </motion.article>
+                        </Link>
+                    ))}
+                </div>
             </div>
         </section>
     );

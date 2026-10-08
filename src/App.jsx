@@ -14,6 +14,7 @@ import Cursor from './components/Cursor';
 import ScrollUpButton from './components/ScrollToTop';
 import { PerformanceProvider } from './context/PerformanceContext';
 import NotFound from './pages/NotFound';
+import AboutPage from './pages/AboutPage';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -79,6 +80,7 @@ function App() {
               <Route path="/tienda-tecno" element={<ProjectTienda />} />
               <Route path="/azafran" element={<ProjectAzafran />} />
               <Route path="/smartock" element={<ProjectSmartock />} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </AnimatePresence>

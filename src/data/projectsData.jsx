@@ -39,12 +39,12 @@ export const AZAFRAN_DATA = {
 
 export const SMARTOCK_DATA = {
     title: "SMARTOCK",
-    tagline: <>Optimizando la gestión de inventario inteligente. Un producto digital en desarrollo para el <span className="editorial-highlight">control de stock</span> en tiempo real.</>,
+    tagline: <>Cómo transformé un sistema de gestión saturado en una plataforma clara para <span className="editorial-highlight">comercios que están pasando del papel al digital</span>.</>,
     figmaLink: "https://www.figma.com/design/A9KfW3BHOCaqBsTmKqzJEa/Smartock-Original?node-id=0-1&t=ENi9VSmvRBqclzMT-1",
     metadata: [
         { label: "Rol", value: "Product Designer" },
-        { label: "Alcance", value: "Producto en uso" },
-        { label: "Enfoque", value: "UX/UI" },
+        { label: "Producto", value: "SaaS B2B en producción" },
+        { label: "Equipo", value: "Designer + 2 Developers" },
         { label: "Herramientas", value: <ToolIcons tools={['Figma', 'Gemini']} /> }
     ]
 };

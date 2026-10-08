@@ -7,7 +7,6 @@ import ProjectGroupLabel from '../components/ProjectGroupLabel';
 import ProjectSummary from '../components/ProjectSummary';
 import Lightbox from '../components/Lightbox';
 import SpotlightGrid from '../components/SpotlightGrid';
-import ComparisonSlider from '../components/ComparisonSlider';
 import { AZAFRAN_DATA } from '../data/projectsData';
 
 const ProjectAzafran = () => {
@@ -40,45 +39,39 @@ const ProjectAzafran = () => {
                 figmaLink={AZAFRAN_DATA.figmaLink}
                 mainImage={null}
                 indexItems={[
-                    { label: 'El Disparador', id: 'azafran-disparador' },
-                    { label: 'El Diagnóstico', id: 'azafran-diagnostico' },
-                    { label: 'La Solución', id: 'azafran-solucion' },
-                    { label: 'Impacto y Viabilidad', id: 'azafran-impacto' },
+                    { label: '01 / El Problema & Contexto',      id: 'azafran-disparador' },
+                    { label: '02 / Investigación & Enfoque',     id: 'azafran-diagnostico' },
+                    { label: '03 / Decisiones de Diseño',        id: 'azafran-solucion' },
+                    { label: '04 / Conclusiones & Aprendizajes', id: 'azafran-impacto' },
                 ]}
             />
 
             {/* ════════════════════════════════
-                GRUPO 1: El Disparador
+                GRUPO 1: El Problema & Contexto
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="El Disparador (The Spark)" id="azafran-disparador" />
+            <ProjectGroupLabel label="01 / El Problema & Contexto" id="azafran-disparador" />
 
             <ProjectSection
                 icon="⚡"
-                title="¿Puede una interfaz digital transmitir el silencio, el aire y el ritmo de un menú de degustación con estrella Michelin?"
-                text="Todo comenzó de manera orgánica. Estaba viendo un video en YouTube del creador de contenido Ramitagram experimentando el ritual de pasos en Azafrán (Mendoza, Argentina). Mientras observaba la obsesión por el detalle, la vajilla artesanal y la coreografía de los mozos y el sommelier en el salón, me surgió una duda de diseño: ¿Cómo es la antesala digital de este lugar? ¿Su web prepara al comensal para esta experiencia?"
-            />
-
-            <ProjectSection
-                icon="→"
-                title="La brecha entre lo físico y lo digital"
-                text="Al ingresar al sitio web, la realidad era otra. Encontré una interfaz rígida y despojada que delegaba la fricción en el usuario: el menú de pasos vivía atrapado en un PDF estático y el flujo de reservas te expulsaba a OpenTable, una plataforma de terceros completamente ajena a la atmósfera y sofisticación del restaurante. Ahí nació el desafío: acortar la brecha entre la excelencia física del salón y su experiencia digital."
+                title="¿Puede una interfaz digital transmitir el silencio, el aire y el ritmo de un menú con estrella Michelin?"
+                text="Todo comenzó de manera orgánica. Observando el ritual de pasos en Azafrán (Mendoza, Argentina) —la vajilla artesanal, la coreografía de sala y la curaduría enológica—, surgió una pregunta de diseño: ¿cómo es la antesala digital de este espacio? Al auditar el sitio web real, la experiencia se rompía: el menú vivía atrapado en un archivo PDF estático y el flujo de reservas expulsaba al comensal a OpenTable, una plataforma genérica de terceros ajena a la identidad del restaurante. El reto fue acortar la brecha entre la excelencia física del salón y su presencia digital."
             />
 
             {/* ════════════════════════════════
-                GRUPO 2: El Diagnóstico
+                GRUPO 2: Investigación & Enfoque
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="El Diagnóstico (The Friction)" id="azafran-diagnostico" />
+            <ProjectGroupLabel label="02 / Investigación & Enfoque" id="azafran-diagnostico" />
 
             <ProjectSection
                 icon="🔍"
-                title="Identificando la desconexión entre la marca y la interfaz"
-                text="Para resolver este problema, no bastaba con cambiar tipografías; había que analizar los casos borde de negocio en la gestión de reservas de alta gama:"
+                title="Diagnóstico de fricción: desconexión entre hospitalidad e interfaz"
+                text="Para abordar el rediseño conceptual no alcanzaba con un lavado de cara estético; analicé los casos borde de servicio y las asimetrías reales que ocurren al reservar en alta gastronomía:"
             >
                 <SpotlightGrid 
                     items={[
-                        { label: 'Carga cognitiva innecesaria', text: 'Obligar al usuario a descargar un archivo PDF externo para conocer la propuesta rompe el flujo de navegación y arruina la accesibilidad.' },
-                        { label: 'Pérdida de control del flujo', text: 'Derivar al usuario a un tercero (OpenTable) diluye la identidad de la marca justo en el momento más crítico: la conversión y el pago.' },
-                        { label: 'El Falso Supuesto de mesas grupales', text: 'Las interfaces estándar asumen que toda la mesa se comporta de forma homogénea, ignorando restricciones alimentarias individuales o preferencias de maridaje.' }
+                        { label: 'Ruptura de la experiencia', text: 'Obligar al comensal a descargar un PDF externo para conocer la propuesta gastronómica rompe la navegación y destruye la accesibilidad.' },
+                        { label: 'Pérdida de identidad y control', text: 'Derivar la reserva a un intermediario genérico diluye el tono de la marca en el momento crítico de confirmación y cobro.' },
+                        { label: 'El supuesto de mesas homogéneas', text: 'Las plataformas estándar asumen que toda la mesa comparte las mismas preferencias, ignorando maridajes individuales, conductores designados o celiaquía.' }
                     ]}
                     renderItem={(item) => (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
@@ -93,14 +86,14 @@ const ProjectAzafran = () => {
 
             <ProjectSection
                 icon="🎥"
-                title="El contraste visual: Antes vs. Después"
-                text="Mira la comparativa en video que muestra el comportamiento rígido y fragmentado del sitio original frente a las transiciones fluidas y el flujo nativo de la propuesta de rediseño."
+                title="El contraste de interacción: Sitio Original vs. Rediseño Nativo"
+                text="Comparativa en video que evidencia el comportamiento fragmentado del sitio previo frente a las transiciones continuas y la retención del flujo en la propuesta nativa."
             >
                 <div style={{ 
                     margin: 'var(--space-4) auto 0', 
                     width: '100%', 
                     maxWidth: '900px', 
-                    borderRadius: '12px',
+                    borderRadius: '12px', 
                     overflow: 'hidden',
                     border: '1.5px solid var(--border-inactive)',
                     boxShadow: '0 20px 60px rgba(0,0,0,0.15)',
@@ -118,21 +111,21 @@ const ProjectAzafran = () => {
             </ProjectSection>
 
             {/* ════════════════════════════════
-                GRUPO 3: La Solución
+                GRUPO 3: Decisiones de Diseño & Arquitectura
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="La Solución (The Product Concept)" id="azafran-solucion" />
+            <ProjectGroupLabel label="03 / Decisiones de Diseño & Arquitectura" id="azafran-solucion" />
 
             <ProjectSection
                 icon="💡"
-                title="Un sistema de hospitalidad nativo, asimétrico y elástico"
-                text="Diseñé y programé un prototipo interactivo modelo basado en tres pilares de Calm Technology y diseño editorial:"
+                title="Un sistema de hospitalidad digital nativo, asimétrico y elástico"
+                text="Estructuré la propuesta sobre tres pilares de tecnología calma y diseño editorial orientados a la experiencia del comensal:"
             >
                 <SpotlightGrid 
                     showCelestial={true}
                     items={[
-                        { name: '01 / Identidad Inmersiva', type: 'One Page Editorial', desc: 'Rediseñé la interfaz utilizando el aire, la luz y una paleta cromática limpia que evoca la sofisticación de la arquitectura del restaurante. El menú de pasos ahora vive nativamente en la web.' },
-                        { name: '02 / Checkout Nativo', type: 'Inteligente e Integrado', desc: 'Eliminé los intermediarios creando un flujo de reserva integrado que retiene al usuario y le permite al negocio administrar sus transacciones directamente, aumentando la confianza.' },
-                        { name: '03 / Personalización Asimétrica', type: 'Por Comensal (Paso 03/04)', desc: 'La interfaz permite desglosar de forma individual qué comensal prefiere un maridaje de exploración, quién maneja y opta por mocktails, o quién presenta celiaquía.' }
+                        { name: '01 / Identidad Inmersiva', type: 'Formato Editorial Nativo', desc: 'Uso del espacio en blanco, tipografía cuidada y un menú de pasos que vive dentro de la web sin descargas externas.' },
+                        { name: '02 / Checkout & Reserva Integrada', type: 'Flujo sin Intermediarios', desc: 'Reserva y confirmación dentro del mismo ecosistema digital, conservando la narrativa de hospitalidad en cada paso.' },
+                        { name: '03 / Personalización Asimétrica', type: 'Configuración por Comensal', desc: 'Permite desglosar mesa por mesa: quién elige maridaje de autor, quién opta por mocktails y quién posee restricciones de salud.' }
                     ]}
                     renderItem={(pilar) => (
                         <>
@@ -146,38 +139,34 @@ const ProjectAzafran = () => {
 
             <ProjectSection
                 icon="⟳"
-                title="Principio de Diseño: Divulgación Progresiva"
-                text="El flujo se comporta de manera elástica. Si una mesa no presenta requerimientos especiales, la reserva se completa en menos de un minuto. Si se activan necesidades específicas, la interfaz se expande orgánicamente para capturar la información sin abrumar al usuario, incluyendo campos opcionales de cortesía (como registrar los nombres de los acompañantes para una recepción personalizada)."
+                title="Criterio de Interacción: Divulgación Progresiva"
+                text="La interfaz responde de forma elástica: una reserva estándar para dos personas sin requerimientos especiales se resuelve en segundos. Si se indican alergias o preferencias particulares, el formulario expande únicamente los campos pertinentes sin sobrecargar al usuario."
             />
 
             {/* ════════════════════════════════
-                GRUPO 4: Impacto y Viabilidad
+                GRUPO 4: Conclusiones & Aprendizajes
             ════════════════════════════════ */}
-            <ProjectGroupLabel label="Impacto y Viabilidad (The Value)" id="azafran-impacto" />
+            <ProjectGroupLabel label="04 / Conclusiones & Aprendizajes" id="azafran-impacto" />
 
             <ProjectSummary
-                title="Diseño con impacto en el negocio y la operación"
+                title="Valor de Diseño en Servicios de Alta Gama"
                 content={
                     <>
-                        Este rediseño demuestra cómo la UX/UI se convierte en una herramienta de optimización operativa en la alta gastronomía: 
+                        El proyecto demostró cómo el diseño digital impacta tanto en la percepción de marca como en la logística interna:
                         <br /><br />
-                        • <strong>Para el Comensal:</strong> Transforma el trámite de la reserva en el primer paso del ritual gastronómico, eliminando la frustración y la fricción de las redirecciones.
+                        • <strong>Para el Comensal:</strong> La reserva deja de ser un trámite burocrático y pasa a ser la apertura del ritual gastronómico.
                         <br />
-                        • <strong>Para el Restaurante (Negocio):</strong> Reduce el margen de error en la preparación del servicio de pasos, permitiendo a la cocina conocer de antemano el mapa exacto de alergias y maridajes de cada mesa. Al centralizar los pagos de manera nativa, se optimiza la conversión.
+                        • <strong>Para la Operación:</strong> La cocina y el equipo de salón reciben la información estructurada de antemano (mapa de alergias y preferencias), reduciendo el margen de error durante el servicio.
                     </>
                 }
             />
 
             <ProjectSummary
-                title="De la Idea al Código"
+                title="Naturaleza del Proyecto & Prototipado"
                 type="epilogue"
                 content={
                     <div style={{ fontSize: '1.1rem', lineHeight: 1.75 }}>
-                        Para validar la usabilidad y la fluidez visual del proyecto, el prototipo interactivo fue programado con lógicas de animación fluidas (cubic-bezier), demostrando que no se trata de una maqueta estática, sino de un producto digital viable y ejecutable que respeta los estándares del desarrollo moderno.
-                        <br /><br />
-                        <span style={{ fontSize: '0.95rem', opacity: 0.85, fontStyle: 'italic' }}>
-                            Nota técnica: El prototipo interactivo está vivo, programado en alta fidelidad y responde a interacciones reales del comensal.
-                        </span>
+                        Este trabajo nació como un <strong>rediseño conceptual independiente</strong> guiado por el deseo de explorar cómo una interfaz puede transmitir atmósferas sensoriales. Para asegurar su viabilidad técnica y validar la fluidez del ritmo visual, el prototipo fue desarrollado con microinteracciones y curvas de animación fluidas (cubic-bezier), comprobando que la sofisticación visual es plenamente realizable en el navegador.
                     </div>
                 }
             />

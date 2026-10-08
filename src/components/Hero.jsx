@@ -45,71 +45,78 @@ const Hero = () => {
                     transition={{ delay: 0.2, duration: 0.8 }}
                     className="editorial-paragraph"
                     style={{
-                        maxWidth: '700px', 
-                        marginBottom: isMobile ? 'var(--space-12)' : 'var(--space-6)'
+                        maxWidth: '720px', 
+                        marginBottom: isMobile ? 'var(--space-12)' : 'var(--space-8)',
+                        fontSize: isMobile ? '1.1rem' : '1.35rem',
+                        lineHeight: 1.5,
+                        fontWeight: 'var(--fw-medium)'
                     }}
                 >
-                    Diseño productos digitales estructurando flujos de comunicación claros que conectan las necesidades del usuario con los objetivos de negocio, reduciendo la fricción y la carga cognitiva en cada interacción.
+                    Diseño productos digitales donde cada flujo tiene una intención y cada pantalla explica su función sin manuales de usuario. Si un sistema es complejo, el diseño tiene que absorber esa complejidad, no trasladársela a la persona.
                 </motion.p>
 
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{
-                        opacity: 1,
-                        y: [0, 10, 0]
-                    }}
-                    transition={{
-                        opacity: { delay: 0.6, duration: 0.8 },
-                        y: {
-                            duration: 4,
-                            repeat: Infinity,
-                            ease: "easeInOut"
-                        }
-                    }}
-                    style={{
-                        margin: '0 auto', 
-                        width: 'fit-content',
-                        zIndex: 10
-                    }}
-                    className="hero-cta-wrapper"
-                >
-                    <motion.button
-                        onClick={scrollToProjects}
-                        className="hero-cta btn-elegant"
-                        whileTap={{ scale: 0.98 }}
-                        style={{
-                            padding: isMobile ? '1rem 2.5rem' : '1.2rem 3.5rem',
-                            fontSize: isMobile ? '0.9rem' : '1rem',
-                            backgroundColor: 'rgba(255, 255, 255, 0.03)',
-                            color: 'var(--text-color)',
-                            border: '1.5px solid var(--accent-primary)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '12px',
-                            borderRadius: 'var(--radius-pill)',
-                            fontWeight: 'var(--fw-bold)',
-                            letterSpacing: '0.05em'
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    width: '100%',
+                    position: 'relative',
+                    zIndex: 10
+                }}>
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{
+                            opacity: 1,
+                            y: [0, 10, 0]
                         }}
+                        transition={{
+                            opacity: { delay: 0.5, duration: 0.8 },
+                            y: {
+                                duration: 4,
+                                repeat: Infinity,
+                                ease: "easeInOut"
+                            }
+                        }}
+                        className="hero-cta-wrapper"
                     >
-                        EXPLORÁ MI TRABAJO
-                        <motion.span 
-                            animate={{ y: [-3, 3, -3] }}
-                            transition={{ 
-                                duration: 2, 
-                                repeat: Infinity, 
-                                ease: "easeInOut" 
-                            }}
-                            style={{ 
-                                display: 'inline-flex', 
+                        <motion.button
+                            onClick={scrollToProjects}
+                            className="hero-cta btn-elegant"
+                            whileTap={{ scale: 0.98 }}
+                            style={{
+                                padding: isMobile ? '1rem 2.5rem' : '1.2rem 3.5rem',
+                                fontSize: isMobile ? '0.9rem' : '1rem',
+                                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                                color: 'var(--text-color)',
+                                border: '1.5px solid var(--accent-primary)',
+                                display: 'inline-flex',
                                 alignItems: 'center',
-                                fontSize: '1.2rem',
-                                lineHeight: 1
+                                gap: '12px',
+                                borderRadius: 'var(--radius-pill)',
+                                fontWeight: 'var(--fw-bold)',
+                                letterSpacing: '0.05em',
+                                cursor: 'pointer'
                             }}
                         >
-                            ↓
-                        </motion.span>
-                    </motion.button>
-                </motion.div>
+                            EXPLORÁ MI TRABAJO
+                            <motion.span 
+                                animate={{ y: [-3, 3, -3] }}
+                                transition={{ 
+                                    duration: 2, 
+                                    repeat: Infinity, 
+                                    ease: "easeInOut" 
+                                }}
+                                style={{ 
+                                    display: 'inline-flex', 
+                                    alignItems: 'center',
+                                    fontSize: '1.2rem',
+                                    lineHeight: 1
+                                }}
+                            >
+                                ↓
+                            </motion.span>
+                        </motion.button>
+                    </motion.div>
+                </div>
 
             </div>
 
