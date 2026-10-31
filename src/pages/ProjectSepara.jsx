@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
@@ -128,6 +129,28 @@ const ProjectSepara = () => {
                 />
             </ProjectSection>
 
+                        <ProjectSection
+                icon="👥"
+                title="Modelado de tres arquetipos de usuario ciudadano"
+                text="Para que la aplicación no fuera una enciclopedia técnica sino una herramienta de adopción masiva, definí tres arquetipos con distintos niveles de compromiso y disponibilidad de tiempo:"
+            >
+                <SpotlightGrid 
+                    showCelestial={true}
+                    items={[
+                        { name: 'Sofía (26)', type: 'Compromiso Activo', desc: 'Separa todos los residuos en su hogar. Necesita un mapa exacto de EcoPuntos que certifique días y horarios de apertura para no hacer viajes en vano.' },
+                        { name: 'Matías (34)', type: 'Pragmático con poco tiempo', desc: 'Quiere colaborar pero abandona si el proceso le exige más de 2 minutos. Requiere un buscador rápido que le diga en segundos qué va limpio y seco.' },
+                        { name: 'Elena (58)', type: 'Vecina Barrial', desc: 'Interesada en talleres comunitarios y reciclaje barrial. Prioriza botones grandes, contraste tipográfico alto y un flujo sin términos técnicos complejos.' }
+                    ]}
+                    renderItem={(persona) => (
+                        <>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{persona.type}</p>
+                            <p style={{ fontWeight: 'var(--fw-medium)', margin: '0 0 var(--space-2)', fontSize: '1.05rem', color: 'var(--accent-primary)' }}>{persona.name}</p>
+                            <p style={{ fontSize: '0.9rem', margin: 0, opacity: 0.8, lineHeight: 1.6 }}>{persona.desc}</p>
+                        </>
+                    )}
+                />
+            </ProjectSection>
+
             {/* ════════════════════════════════
                 GRUPO 3: Decisiones de Diseño & Arquitectura
             ════════════════════════════════ */}
@@ -252,15 +275,31 @@ const ProjectSepara = () => {
                 }
             />
 
+                        <ProjectSummary
+                title="¿Qué haría distinto hoy?"
+                type="epilogue"
+                content={
+                    <div style={{ fontSize: '1.05rem', lineHeight: 1.75 }}>
+                        Con la experiencia actual en diseño de producto, <strong>testearía el flujo del módulo de clasificación directamente en la cocina de los usuarios</strong>, en el momento exacto en que dudan si un envase es reciclable o no.
+                        <br /><br />
+                        Además, en lugar de un sistema de puntos amplio, comenzaría con un MVP centrado en una sola acción de alto impacto (por ejemplo, recolección de plásticos limpios) para medir la tasa de recurrencia antes de expandir el sistema a múltiples categorías.
+                        <br /><br />
+                        <span style={{ fontSize: '0.95rem', opacity: 0.85, fontStyle: 'italic' }}>
+                            El diseño para cambio de hábitos requiere fricción cero: la interfaz más efectiva no es la que tiene más funciones, sino la que logra que la acción correcta sea la más sencilla de realizar.
+                        </span>
+                    </div>
+                }
+            />
+
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>
-                <Link to="/tienda-tecno" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <Link to="/azafran" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                     <motion.div
                         className="glass-card btn-elegant"
                         style={{ padding: 'var(--space-12)', borderRadius: 'var(--radius-card)', textAlign: 'center', cursor: 'pointer' }}
                     >
                         <span style={{ fontSize: '0.75rem', opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.25em' }}>Siguiente Proyecto</span>
-                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>TIENDA TECNO →</h4>
+                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>AZAFRÁN MENDOZA →</h4>
                     </motion.div>
                 </Link>
             </div>

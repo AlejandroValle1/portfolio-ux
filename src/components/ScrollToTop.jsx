@@ -25,20 +25,20 @@ const ScrollToTop = () => {
                     aria-label="Volver al inicio"
                     style={{
                         position: 'fixed',
-                        bottom: '24px',
-                        right: '20px',
+                        bottom: '84px',
+                        right: '24px',
                         width: '48px',
                         height: '48px',
                         borderRadius: '50%',
                         background: 'var(--accent-primary)',
                         border: 'none',
-                        color: '#fff',
+                        color: 'var(--accent-contrast)',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
                         zIndex: 500,
-                        boxShadow: '0 4px 20px rgba(230,90,43,0.45)',
+                        boxShadow: '0 4px 20px var(--accent-glow)',
                     }}
                 >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

@@ -12,7 +12,9 @@ import ProjectAzafran from './pages/ProjectAzafran';
 import ProjectSmartock from './pages/ProjectSmartock';
 import Cursor from './components/Cursor';
 import ScrollUpButton from './components/ScrollToTop';
+import CompanionChat from './components/CompanionChat';
 import { PerformanceProvider } from './context/PerformanceContext';
+import { VisitorProvider } from './context/VisitorContext';
 import NotFound from './pages/NotFound';
 import AboutPage from './pages/AboutPage';
 
@@ -66,29 +68,32 @@ function App() {
   return (
     <div className="App">
       <PerformanceProvider>
-        <MotionConfig reducedMotion="user">
+        <VisitorProvider>
+          <MotionConfig reducedMotion="user">
           <a href="#main-content" className="skip-link">Saltar al contenido principal</a>
-        <Cursor />
-        <ScrollToTop />
-        <ScrollUpButton />
-        <Header theme={theme} toggleTheme={toggleTheme} />
-        <main id="main-content">
-          <AnimatePresence mode="wait">
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<Home />} />
-              <Route path="/separa" element={<ProjectSepara />} />
-              <Route path="/tienda-tecno" element={<ProjectTienda />} />
-              <Route path="/azafran" element={<ProjectAzafran />} />
-              <Route path="/smartock" element={<ProjectSmartock />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </AnimatePresence>
-        </main>
-        <Footer />
-        <Analytics />
-        <SpeedInsights />
-        </MotionConfig>
+          <Cursor />
+          <ScrollToTop />
+          <ScrollUpButton />
+          <CompanionChat />
+          <Header theme={theme} toggleTheme={toggleTheme} />
+          <main id="main-content">
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route path="/" element={<Home />} />
+                <Route path="/separa" element={<ProjectSepara />} />
+                <Route path="/tienda-tecno" element={<ProjectTienda />} />
+                <Route path="/azafran" element={<ProjectAzafran />} />
+                <Route path="/smartock" element={<ProjectSmartock />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </AnimatePresence>
+          </main>
+          <Footer />
+          <Analytics />
+          <SpeedInsights />
+          </MotionConfig>
+        </VisitorProvider>
       </PerformanceProvider>
     </div>
   );

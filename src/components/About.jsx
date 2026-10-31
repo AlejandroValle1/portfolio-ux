@@ -1,11 +1,38 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import { usePerformance } from '../context/PerformanceContext';
+import { useVisitor } from '../context/VisitorContext';
 import ImageWithSkeleton from './ImageWithSkeleton';
+import SectionVoiceNote from './SectionVoiceNote';
+
+const getAboutPillars = (currentIntent) => {
+    if (currentIntent === 'job') {
+        return [
+            { tag: 'Enfoque', title: 'Design Systems & Tokens', sub: 'Variables en Figma, Atomic Design y sincronía con código.' },
+            { tag: 'Fundamento', title: 'Handoff & Colaboración', sub: 'Especificación de estados, grilla de 8px y reducción de deuda UI.' },
+            { tag: 'Cultura', title: 'Agilidad & Feedback', sub: 'Iteración basada en métricas, tests de usabilidad y trabajo sin egos.' }
+        ];
+    }
+    if (currentIntent === 'freelance') {
+        return [
+            { tag: 'Enfoque', title: 'Producto End-to-End', sub: 'De modelo de negocio y prototipo a interfaz lista para vender.' },
+            { tag: 'Fundamento', title: 'Enfoque en ROI', sub: 'Diseño pensado para convertir visitas en clientes y retener.' },
+            { tag: 'Cultura', title: 'Entregas Transparentes', sub: 'Roadmap claro, comunicación constante y sin desvíos de presupuesto.' }
+        ];
+    }
+    return [
+        { tag: 'Enfoque', title: 'SaaS & Sistemas Complejos', sub: 'Simplificación de flujos densos y arquitectura sólida.' },
+        { tag: 'Fundamento', title: 'Comunicación & Usabilidad', sub: 'Puente entre psicología cognitiva, negocio e interfaz funcional.' },
+        { tag: 'Cultura', title: 'Feedback sin egos & Equipo', sub: 'Pasión por la precisión de diseño y colaboración abierta.' }
+    ];
+};
 
 const About = () => {
     const { isMobile } = usePerformance();
+    const { intent } = useVisitor();
+    const pillars = getAboutPillars(intent);
 
     return (
         <section id="about" className="container" style={{ paddingBottom: 'var(--space-24)', paddingTop: 'var(--space-8)' }}>
@@ -42,6 +69,9 @@ const About = () => {
                     SOBRE MÍ
                 </motion.h2>
             </div>
+
+            {/* Nota de voz interactiva de Ale para Sobre Mí */}
+            <SectionVoiceNote sectionId="about" />
 
             <motion.div
                 initial={{ opacity: 0, y: 25 }}
@@ -107,7 +137,7 @@ const About = () => {
                                 border: '1px solid var(--accent-primary)',
                                 display: 'inline-block'
                             }}>
-                                Product Designer · UX/UI
+                                Diseñador UX/UI
                             </span>
                         </div>
 
@@ -138,47 +168,27 @@ const About = () => {
                             gap: 'var(--space-3)',
                             paddingTop: 'var(--space-2)'
                         }}>
-                            <div style={{
-                                padding: '12px 14px',
-                                borderRadius: 'var(--radius-inner)',
-                                backgroundColor: 'rgba(255,255,255,0.03)',
-                                border: '1px solid var(--border-inactive)'
-                            }}>
-                                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.7, fontWeight: 'var(--fw-bold)', marginBottom: '4px' }}>
-                                    Enfoque
+                            {pillars.map((pillar) => (
+                                <div
+                                    key={pillar.tag}
+                                    style={{
+                                        padding: '12px 14px',
+                                        borderRadius: 'var(--radius-inner)',
+                                        backgroundColor: 'rgba(255,255,255,0.03)',
+                                        border: '1px solid var(--border-inactive)'
+                                    }}
+                                >
+                                    <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.7, fontWeight: 'var(--fw-bold)', marginBottom: '4px' }}>
+                                        {pillar.tag}
+                                    </div>
+                                    <div style={{ fontSize: '0.92rem', fontWeight: 'var(--fw-bold)', color: 'var(--text-color)', marginBottom: '3px' }}>
+                                        {pillar.title}
+                                    </div>
+                                    <div style={{ fontSize: '0.78rem', opacity: 0.75, lineHeight: 1.4 }}>
+                                        {pillar.sub}
+                                    </div>
                                 </div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 'var(--fw-bold)', color: 'var(--text-color)' }}>
-                                    SaaS & Sistemas Complejos
-                                </div>
-                            </div>
-
-                            <div style={{
-                                padding: '12px 14px',
-                                borderRadius: 'var(--radius-inner)',
-                                backgroundColor: 'rgba(255,255,255,0.03)',
-                                border: '1px solid var(--border-inactive)'
-                            }}>
-                                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.7, fontWeight: 'var(--fw-bold)', marginBottom: '4px' }}>
-                                    Fundamento
-                                </div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 'var(--fw-bold)', color: 'var(--text-color)' }}>
-                                    Comunicación & Arquitectura
-                                </div>
-                            </div>
-
-                            <div style={{
-                                padding: '12px 14px',
-                                borderRadius: 'var(--radius-inner)',
-                                backgroundColor: 'rgba(255,255,255,0.03)',
-                                border: '1px solid var(--border-inactive)'
-                            }}>
-                                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', opacity: 0.7, fontWeight: 'var(--fw-bold)', marginBottom: '4px' }}>
-                                    Cultura
-                                </div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 'var(--fw-bold)', color: 'var(--text-color)' }}>
-                                    Feedback sin egos & Equipo
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
 

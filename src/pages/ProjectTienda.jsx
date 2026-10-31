@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
@@ -271,13 +272,13 @@ const ProjectTienda = () => {
 
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>
-                <Link to="/azafran" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <Link to="/smartock" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                     <motion.div
                         className="glass-card btn-elegant"
                         style={{ padding: 'var(--space-12)', borderRadius: 'var(--radius-card)', textAlign: 'center', cursor: 'pointer' }}
                     >
                         <span style={{ fontSize: '0.75rem', opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.25em' }}>Siguiente Proyecto</span>
-                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>AZAFRÁN MENDOZA →</h4>
+                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>SMARTOCK →</h4>
                     </motion.div>
                 </Link>
             </div>

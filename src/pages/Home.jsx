@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 import Hero from '../components/Hero';
+import Projects from '../components/Projects';
 import About from '../components/About';
 import WorkProcess from '../components/WorkProcess';
-import Projects from '../components/Projects';
 
 const Home = () => {
     const location = useLocation();
@@ -20,15 +21,15 @@ const Home = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
         >
             <Hero />
             <Projects />
-            <WorkProcess />
             <About />
+            <WorkProcess />
         </motion.div>
     );
 };

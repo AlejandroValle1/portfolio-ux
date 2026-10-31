@@ -1,4 +1,5 @@
 import React from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion } from 'framer-motion';
 
 import { usePerformance }         from '../context/PerformanceContext';
@@ -8,6 +9,7 @@ import { useWorkProcessScroll }   from '../hooks/useWorkProcessScroll';
 import ProgressSVG  from './WorkProcess/ProgressSVG';
 import MobileStep   from './WorkProcess/MobileStep';
 import DesktopStep  from './WorkProcess/DesktopStep';
+import SectionVoiceNote from './SectionVoiceNote';
 
 /* ─── WorkProcess ────────────────────────────────────────── */
 const WorkProcess = () => {
@@ -28,6 +30,9 @@ const WorkProcess = () => {
             className="container"
             style={{ paddingBottom: 'var(--space-24)', paddingTop: 'var(--space-12)' }}
         >
+            {/* Nota de voz interactiva de Ale para Metodología */}
+            <SectionVoiceNote sectionId="process" />
+
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-12)' }}>
                 <motion.span
                     initial={{ opacity: 0, y: 15 }}

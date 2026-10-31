@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
@@ -12,8 +13,6 @@ import { usePerformance } from '../context/PerformanceContext';
 
 const ProjectSmartock = () => {
     const [lightboxState, setLightboxState] = useState({ isOpen: false, images: [], index: 0 });
-    const [activeScreenIdx, setActiveScreenIdx] = useState(0);
-    const [activeVersionIdx, setActiveVersionIdx] = useState(-1);
     const { isMobile } = usePerformance();
 
     const SMARTOCK_INDEX = [
@@ -959,12 +958,12 @@ const ProjectSmartock = () => {
                 type="epilogue"
                 content={
                     <div style={{ fontSize: '1.05rem', lineHeight: 1.75 }}>
-                        Si pudiera volver atrás en el proyecto, <strong>lo primero que haría es ir al local</strong>. 
-                        Observar el flujo de trabajo físico real: cómo se mueve el operario entre el mostrador y la cámara de frío, cuándo usa la balanza, cuándo anota en papel y cuándo mira la pantalla. 
-                        Entender en persona cómo el sistema acompaña —o interrumpe— ese proceso en la realidad diaria.
+                        Si pudiera volver atrás en el proyecto general, <strong>lo primero que haría es implementar un sistema de analítica y métricas de uso continuo</strong> para medir qué impacto real tuvieron mis decisiones de diseño en el día a día de los usuarios.
+                        <br /><br />
+                        Tener visibilidad directa sobre tasas de finalización en el punto de venta (POS), tiempos de resolución de errores fiscales y adopción de la importación asistida por IA me permitiría validar hipótesis con datos concretos y, a partir de esa evidencia, <strong>iterar con fundamentos, ajustar flujos críticos y validar o rediseñar features específicos</strong>.
                         <br /><br />
                         <span style={{ fontSize: '0.95rem', opacity: 0.85, fontStyle: 'italic' }}>
-                            Diseñé el módulo de despiece con investigación de dominio rigurosa y las decisiones de producto tienen coherencia lógica — pero la validación definitiva siempre nace de la fricción del mundo real, y ese es el paso que buscaré completar en la siguiente etapa.
+                            Un producto en producción no termina en el handoff a desarrollo: la madurez del diseño radica en medir continuamente el impacto de cada decisión para que el roadmap evolucione en función de la experiencia real del usuario.
                         </span>
                     </div>
                 }

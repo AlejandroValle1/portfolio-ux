@@ -61,6 +61,20 @@
   --scrollbar-track: rgba(0, 0, 0, 0.05); /* Muy tenue para el track */
   
   --nav-mobile-bg: #80C8F2; /* Darker than bg-color for contrast in Light Mode */
+  --accent-contrast: #FFFFFF;
+  --chat-bubble-ale: rgba(5, 16, 26, 0.05);
+  --chat-bubble-user: var(--accent-primary);
+  --surface-solid: #FFFFFF;
+  --glass-border: rgba(26, 42, 64, 0.15);
+  --card-stack-shadow: 0 -12px 35px rgba(26, 42, 64, 0.08);
+  --status-online: #059669;
+  --online-border: #FFFFFF;
+  --chat-header-bg: rgba(5, 16, 26, 0.03);
+  --chat-input-bg: rgba(255, 255, 255, 0.95);
+  --control-bg: rgba(5, 16, 26, 0.05);
+  --control-bg-hover: rgba(5, 16, 26, 0.09);
+  --control-bg-subtle: rgba(5, 16, 26, 0.025);
+  --header-bg: rgba(169, 222, 249, 0.85);
 }
 
 [data-theme='dark'] {
@@ -69,7 +83,7 @@
   /* Azul medianoche profundo */
   --text-color: #E8F1FA;
   /* Blanco estrellado */
-  --surface-color: rgba(13, 25, 48, 0.7);
+  --surface-color: rgba(13, 25, 48, 0.88);
   --accent-primary: #4DAFFF;
   /* Azul eléctrico — constelación boreal */
   --accent-secondary: #A78BFA;
@@ -79,10 +93,16 @@
   --accent-detail: #0D1930;
   --hover-color: #4DAFFF;
   --cursor-color: #E8F1FA;
-  --border-inactive: rgba(77, 175, 255, 0.12);
+  --border-inactive: rgba(77, 175, 255, 0.2);
   --scrollbar-thumb: #4DAFFF;
   --scrollbar-track: rgba(255, 255, 255, 0.03);
-  --accent-glow: rgba(77, 175, 255, 0.15);
+  --accent-glow: rgba(77, 175, 255, 0.2);
+  --accent-contrast: #05101A;
+  --chat-bubble-ale: rgba(255, 255, 255, 0.08);
+  --chat-bubble-user: var(--accent-primary);
+  --surface-solid: #0D1930;
+  --glass-border: rgba(77, 175, 255, 0.2);
+  --card-stack-shadow: 0 -25px 60px rgba(0, 0, 0, 0.7);
   --moon-size: 5%;
   --moon-core: 30%;
   /* Gradiente: Estructura de la luna original en blanco y plateado celestial (alineada al 94% 20px como el sol) */
@@ -93,6 +113,14 @@
   --hero-gradient-muted: radial-gradient(circle at 94% 20px, rgba(240, 244, 248, 0.4) 0%, rgba(188, 198, 209, 0.3) 15%, #0D1930 50%, #080E17 100%);
   
   --nav-mobile-bg: #040810;
+  --status-online: #10B981;
+  --online-border: #0D1930;
+  --chat-header-bg: rgba(255, 255, 255, 0.04);
+  --chat-input-bg: rgba(255, 255, 255, 0.06);
+  --control-bg: rgba(255, 255, 255, 0.05);
+  --control-bg-hover: rgba(255, 255, 255, 0.1);
+  --control-bg-subtle: rgba(255, 255, 255, 0.03);
+  --header-bg: rgba(11, 17, 24, 0.85);
 }
 
 @media (max-width: 991px) {

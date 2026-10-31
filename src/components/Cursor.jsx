@@ -1,21 +1,18 @@
 import React, { useEffect, useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePerformance } from '../context/PerformanceContext';
 
 const Cursor = () => {
-    const { isLowEnd, isMobile: isMobilePerf } = usePerformance();
+    const { isMobile: isMobilePerf } = usePerformance();
     const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
     const [isHovering, setIsHovering] = useState(false);
     const [cursorText, setCursorText] = useState("");
-    const [isVisible, setIsVisible] = useState(true);
-
-    useEffect(() => {
-        // No mostrar cursor en dispositivos táctiles o pantallas pequeñas
-        // No chequeamos isLowEnd porque el CSS global ya oculta el cursor nativo en pointer:fine
-        // y si el custom cursor no aparece, el usuario queda sin cursor completamente
+    const isVisible = React.useMemo(() => {
+        if (typeof window === 'undefined') return false;
         const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-        setIsVisible(!isTouch && isFinePointer && !isMobilePerf);
+        const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+        return !isTouch && isFinePointer && !isMobilePerf;
     }, [isMobilePerf]);
 
     useEffect(() => {
@@ -115,7 +112,7 @@ const Cursor = () => {
                 left: 0,
                 borderRadius: '50%',
                 pointerEvents: 'none',
-                zIndex: 1000000,
+                zIndex: 9999,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -128,7 +125,7 @@ const Cursor = () => {
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
                         style={{
-                            color: 'white',
+                            color: 'var(--accent-contrast)',
                             fontSize: '12px',
                             fontWeight: 'var(--fw-bold)',
                             letterSpacing: '0.05em',

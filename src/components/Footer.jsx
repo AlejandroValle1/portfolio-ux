@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { useVisitor } from '../context/VisitorContext';
+import SectionVoiceNote from './SectionVoiceNote';
 
 const contactLinks = [
     {
@@ -72,7 +74,7 @@ const ContactLink = ({ label, sub, url, icon, brandColor }) => {
                 {icon}
             </span>
 
-            {/* Label principal cambo a Accent */}
+            {/* Label principal cambio a Accent */}
             <span style={{
                 fontSize: '0.8rem',
                 fontWeight: 'var(--fw-bold)',
@@ -101,8 +103,25 @@ const ContactLink = ({ label, sub, url, icon, brandColor }) => {
 };
 
 const Footer = () => {
+    const { intent, name } = useVisitor();
+
+    const getFooterSubtitle = () => {
+        const clean = name.trim();
+        const prefix = clean ? `${clean}, ` : '';
+        if (intent === 'job') {
+            return `¿${prefix.toUpperCase()}BUSCÁS SUMAR DISEÑO A TU EQUIPO? ESCRIBIME Y CONVERSEMOS`;
+        }
+        if (intent === 'freelance') {
+            return `¿${prefix.toUpperCase()}TENÉS UN PROYECTO O PRODUCTO EN MENTE? CHARLEMOS Y DÉMOSLE FORMA`;
+        }
+        return `${clean ? `${clean.toUpperCase()}, ` : ''}ESTOY LISTO PARA UN NUEVO PROYECTO`;
+    };
+
     return (
         <footer id="contact" aria-label="Contacto" className="container" style={{ padding: 'var(--space-12) 0 var(--space-8) 0', borderTop: '20px solid var(--accent-primary)', textAlign: 'center' }}>
+            {/* Nota de voz de cierre interactiva */}
+            <SectionVoiceNote sectionId="contact" style={{ marginBottom: 'var(--space-10)' }} />
+
             <h2 className="brutalist-title" style={{
                 fontSize: 'clamp(2.2rem, 9vw, 6rem)',
                 lineHeight: 0.95,
@@ -115,8 +134,8 @@ const Footer = () => {
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: 'var(--space-8)', maxWidth: '800px', margin: '0 auto' }}>
-                <p style={{ fontSize: '1.5rem', opacity: 0.8, lineHeight: 1.4, textTransform: 'uppercase', fontWeight: 'var(--fw-medium)' }}>
-                    ESTOY LISTO PARA UN NUEVO PROYECTO
+                <p style={{ fontSize: '1.4rem', opacity: 0.85, lineHeight: 1.4, textTransform: 'uppercase', fontWeight: 'var(--fw-medium)' }}>
+                    {getFooterSubtitle()}
                 </p>
 
                 {/* Links estilo icono + label */}

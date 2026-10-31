@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ProjectHero from '../components/ProjectHero';
@@ -143,6 +144,28 @@ const ProjectAzafran = () => {
                 text="La interfaz responde de forma elástica: una reserva estándar para dos personas sin requerimientos especiales se resuelve en segundos. Si se indican alergias o preferencias particulares, el formulario expande únicamente los campos pertinentes sin sobrecargar al usuario."
             />
 
+                        <ProjectSection
+                icon="✦"
+                title="Microinteracciones y dirección editorial: diseño sensorial en el navegador"
+                text="Para emular la calma de la experiencia Michelin, cada componente fue proyectado con ritmos visuales precisos: transiciones desaceleradas (cubic-bezier), microanimaciones de carga con respiración y estados de hover que revelan notas de cata y maridajes sin recargar la pantalla."
+            >
+                <SpotlightGrid 
+                    items={[
+                        { label: 'Tipografía & Jerarquía', text: 'Uso de contrastes sutiles entre titulares monumentales y bloques con espacio negativo amplio, guiando el ojo de manera natural.' },
+                        { label: 'Transiciones de Sala', text: 'El selector de pasos y comensales responde con feedback suave, evitando saltos bruscos o recargas de vista.' },
+                        { label: 'Accesibilidad en Fondos Oscuros', text: 'Contraste tipográfico validado según estándares WCAG AA sobre fondos negros cálidos (#0D0D0D), cuidando la legibilidad en pantallas nocturnas.' }
+                    ]}
+                    renderItem={(item) => (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                            <p style={{ fontSize: '0.75rem', opacity: 0.85, margin: '0 0 8px', fontWeight: 'var(--fw-bold)', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--accent-primary)' }}>
+                                {item.label}
+                            </p>
+                            <p style={{ fontWeight: 'var(--fw-medium)', margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>{item.text}</p>
+                        </div>
+                    )}
+                />
+            </ProjectSection>
+
             {/* ════════════════════════════════
                 GRUPO 4: Conclusiones & Aprendizajes
             ════════════════════════════════ */}
@@ -171,15 +194,31 @@ const ProjectAzafran = () => {
                 }
             />
 
+                        <ProjectSummary
+                title="¿Qué haría distinto hoy?"
+                type="epilogue"
+                content={
+                    <div style={{ fontSize: '1.05rem', lineHeight: 1.75 }}>
+                        Si llevara este rediseño a implementación real con el equipo de Azafrán, <strong>lo primero sería realizar pruebas de usabilidad moderadas con comensales habituales</strong> en el momento exacto de reservar.
+                        <br /><br />
+                        Además, trabajaría en conjunto con los sommeliers y jefes de sala para mapear los casos límite de cancelaciones y sobre-reservas, integrando el flujo de reserva con la API del sistema de salón para garantizar sincronización de mesas en tiempo real con cero margen de error.
+                        <br /><br />
+                        <span style={{ fontSize: '0.95rem', opacity: 0.85, fontStyle: 'italic' }}>
+                            Un rediseño editorial genera una primera impresión inolvidable, pero el verdadero éxito en hospitality digital se mide cuando la logística del servicio físico y la interfaz web funcionan en perfecta sincronía.
+                        </span>
+                    </div>
+                }
+            />
+
             {/* ── Navegación al siguiente proyecto ── */}
             <div className="container" style={{ paddingTop: 'var(--space-16)', paddingBottom: 'var(--space-16)', borderTop: '1px solid var(--border-inactive)', marginTop: 'var(--space-16)' }}>
-                <Link to="/smartock" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
+                <Link to="/tienda-tecno" style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}>
                     <motion.div
                         className="glass-card btn-elegant"
                         style={{ padding: 'var(--space-12)', borderRadius: 'var(--radius-card)', textAlign: 'center', cursor: 'pointer' }}
                     >
                         <span style={{ fontSize: '0.75rem', opacity: 0.65, textTransform: 'uppercase', letterSpacing: '0.25em' }}>Siguiente Proyecto</span>
-                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>SMARTOCK →</h4>
+                        <h4 className="brutalist-title" style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', marginTop: 'var(--space-2)' }}>TIENDA TECNO →</h4>
                     </motion.div>
                 </Link>
             </div>
