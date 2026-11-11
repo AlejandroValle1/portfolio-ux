@@ -1,7 +1,9 @@
 import React from 'react';
+// eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from 'framer-motion';
 import ImageWithSkeleton from './ImageWithSkeleton';
 import { usePerformance } from '../context/PerformanceContext';
+import { useVisitor } from '../context/VisitorContext';
 
 /**
  * ProjectHero — Stacked Editorial Layout
@@ -12,6 +14,7 @@ const ProjectHero = ({ title, tagline, metadata, figmaLink, mainImage, indexItem
     const imageY = useTransform(scrollY, [0, 800], [0, 150]);
     const [hoveredIndex, setHoveredIndex] = React.useState(null);
     const { isMobile } = usePerformance();
+    const { name } = useVisitor();
 
     const scrollToSection = (id) => {
         const el = document.getElementById(id);
@@ -92,6 +95,53 @@ const ProjectHero = ({ title, tagline, metadata, figmaLink, mainImage, indexItem
                                     {tagline}
                                 </p>
                             )}
+
+                            {/* Nota conversacional personalizada de Ale */}
+                            <div style={{
+                                marginTop: 'var(--space-4)',
+                                padding: '12px 18px',
+                                borderRadius: 'var(--radius-inner)',
+                                backgroundColor: 'var(--control-bg-subtle)',
+                                border: '1.5px solid var(--border-inactive)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '12px',
+                                maxWidth: '58ch'
+                            }}>
+                                <div style={{ position: 'relative', width: '34px', height: '34px', flexShrink: 0 }}>
+                                    <img
+                                        src="/ale-valle-selfie.webp"
+                                        alt="Alejandro Valle"
+                                        style={{
+                                            width: '100%',
+                                            height: '100%',
+                                            borderRadius: '50%',
+                                            objectFit: 'cover',
+                                            border: '1.5px solid var(--accent-primary)'
+                                        }}
+                                    />
+                                    <span style={{
+                                        position: 'absolute',
+                                        bottom: 0,
+                                        right: 0,
+                                        width: '8px',
+                                        height: '8px',
+                                        backgroundColor: 'var(--status-online)',
+                                        border: '1.5px solid var(--online-border)',
+                                        borderRadius: '50%'
+                                    }} />
+                                </div>
+                                <p style={{
+                                    fontSize: '0.84rem',
+                                    lineHeight: 1.5,
+                                    margin: 0,
+                                    color: 'var(--text-color)',
+                                    opacity: 0.9
+                                }}>
+                                    {name && name.trim() ? `¡Hola ${name.trim()}! ` : '¡Hola! '}
+                                    En este caso te cuento el problema de negocio que buscábamos resolver, el razonamiento detrás de cada decisión de diseño y cómo la experiencia acompaña esa estrategia.
+                                </p>
+                            </div>
                         </div>
 
                         {figmaLink && (

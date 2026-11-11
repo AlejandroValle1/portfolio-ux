@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useVisitor } from '../context/VisitorContext';
+import { usePerformance } from '../context/PerformanceContext';
 import SectionVoiceNote from './SectionVoiceNote';
 
 const contactLinks = [
@@ -104,6 +105,7 @@ const ContactLink = ({ label, sub, url, icon, brandColor }) => {
 
 const Footer = () => {
     const { intent, name } = useVisitor();
+    const { isMobile } = usePerformance();
 
     const getFooterSubtitle = () => {
         const clean = name.trim();
@@ -118,17 +120,30 @@ const Footer = () => {
     };
 
     return (
-        <footer id="contact" aria-label="Contacto" className="container" style={{ padding: 'var(--space-12) 0 var(--space-8) 0', borderTop: '20px solid var(--accent-primary)', textAlign: 'center' }}>
-            {/* Nota de voz de cierre interactiva */}
-            <SectionVoiceNote sectionId="contact" style={{ marginBottom: 'var(--space-10)' }} />
-
-            <h2 className="brutalist-title" style={{
-                fontSize: 'clamp(2.2rem, 9vw, 6rem)',
-                lineHeight: 0.95,
-                wordBreak: 'break-word',
-                marginBottom: 'var(--space-12)',
-                color: 'var(--accent-primary)',
-                textAlign: 'center'
+        <footer id="contact" aria-label="Contacto" className="container" style={{
+            paddingTop: isMobile ? 'var(--space-8)' : 'var(--space-12)',
+            paddingBottom: isMobile ? 'var(--space-6)' : 'var(--space-8)',
+            paddingLeft: isMobile ? '16px' : '24px',
+            paddingRight: isMobile ? '16px' : '24px',
+            borderTop: '20px solid var(--accent-primary)',
+            textAlign: 'center'
+        }}>
+            {/* Nota de voz de cierre interactiva */}
+            <SectionVoiceNote
+                sectionId="contact"
+                style={{
+                    marginBottom: isMobile ? 'var(--space-6)' : 'var(--space-10)'
+                }}
+            />
+
+            <h2 className="brutalist-title" style={{
+                fontSize: 'clamp(2.2rem, 9vw, 6rem)',
+                lineHeight: 0.95,
+                wordBreak: 'break-word',
+                marginTop: 0,
+                marginBottom: isMobile ? 'var(--space-6)' : 'var(--space-8)',
+                color: 'var(--accent-primary)',
+                textAlign: 'center'
             }}>
                 ¿HABLAMOS DE DISEÑO?
             </h2>

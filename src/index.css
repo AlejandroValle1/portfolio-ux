@@ -35,8 +35,10 @@
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
+  --space-5: 2.5rem;
   --space-6: 3rem;
   --space-8: 4rem;
+  --space-10: 5rem;
   --space-12: 6rem;
   --space-16: 8rem;
   --space-24: 12rem;
@@ -74,7 +76,17 @@
   --control-bg: rgba(5, 16, 26, 0.05);
   --control-bg-hover: rgba(5, 16, 26, 0.09);
   --control-bg-subtle: rgba(5, 16, 26, 0.025);
-  --header-bg: rgba(169, 222, 249, 0.85);
+    --header-bg: rgba(169, 222, 249, 0.85);
+
+  /* Work Process Tokens — High Contrast & Design System Compliant */
+  --wp-phase-1: #FF5C28;
+  --wp-phase-2: #D97706;
+  --wp-phase-3: #0284C7;
+  --wp-card-bg: rgba(255, 255, 255, 0.78);
+  --wp-card-border: rgba(26, 42, 64, 0.12);
+  --wp-step-bg: rgba(5, 16, 26, 0.032);
+  --wp-step-border: rgba(26, 42, 64, 0.08);
+  --wp-step-hover-bg: rgba(5, 16, 26, 0.06);
 }
 
 [data-theme='dark'] {
@@ -120,7 +132,17 @@
   --control-bg: rgba(255, 255, 255, 0.05);
   --control-bg-hover: rgba(255, 255, 255, 0.1);
   --control-bg-subtle: rgba(255, 255, 255, 0.03);
-  --header-bg: rgba(11, 17, 24, 0.85);
+    --header-bg: rgba(11, 17, 24, 0.85);
+
+  /* Work Process Tokens — High Contrast & Electric Blue (--accent-primary) */
+  --wp-phase-1: #FF6B4A;
+  --wp-phase-2: #FBBF24;
+  --wp-phase-3: #4DAFFF;
+  --wp-card-bg: rgba(13, 25, 48, 0.78);
+  --wp-card-border: rgba(77, 175, 255, 0.18);
+  --wp-step-bg: rgba(255, 255, 255, 0.04);
+  --wp-step-border: rgba(255, 255, 255, 0.07);
+  --wp-step-hover-bg: rgba(77, 175, 255, 0.08);
 }
 
 @media (max-width: 991px) {
@@ -1320,4 +1342,22 @@ section {
 /* Adjustments for better visual hierarchy on hover */
 .celestial-card:hover {
   box-shadow: 0 20px 40px var(--accent-glow) !important;
+}
+/* Work Process Flow Animations */
+@keyframes wp-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 44;
+  }
+}
+
+@keyframes wp-flow-forward {
+  from {
+    stroke-dashoffset: 44;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }

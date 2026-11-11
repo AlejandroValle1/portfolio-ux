@@ -84,8 +84,8 @@ const ProjectSepara = () => {
 
             <ProjectSection
                 icon="○"
-                title="La brecha entre la intención ciudadana y la acción real"
-                text="Muchas personas tienen la intención genuina de reciclar, pero abandonan el hábito ante la primera fricción operativa: no saber qué materiales se aceptan limpios y secos, cuándo pasa el camión diferenciado o dónde queda el contenedor más cercano. El problema no era la falta de voluntad, sino la sobrecarga cognitiva y la dispersión informativa generada por canales municipales estáticos."
+                title="La brecha entre intención y acción: por qué el reciclaje se quiebra frente al tacho"
+                text="Casi cualquier vecino te dice que le preocupa el medio ambiente, pero en la práctica el hábito se quiebra ante la primera fricción operativa: dudar si una bandeja plástica va limpia o seca, no saber qué día pasa el camión diferenciado o encontrar el contenedor cerrado tras caminar diez cuadras. El obstáculo nunca fue la falta de conciencia, sino la sobrecarga cognitiva que imponen los canales municipales estáticos. Mi foco fue eliminar esa fricción para transformar la buena intención en una rutina diaria automática."
             />
 
             {/* ════════════════════════════════
@@ -158,8 +158,8 @@ const ProjectSepara = () => {
 
             <ProjectSection
                 icon="→"
-                title="Arquitectura de interacción: de la duda a la acción en 2 toques"
-                text="Estructuré el flujo para que un usuario parado frente a su tacho de basura o saliendo de casa resuelva su necesidad sin navegar menús complejos: acceso directo a la clasificación de residuos o al mapa de centros cercanos desde la pantalla de inicio."
+                title="Arquitectura de interacción: de la enciclopedia de residuos a la acción en 2 toques"
+                text="Estructuré el flujo para que un vecino parado frente a la basura o saliendo de su casa resuelva su necesidad sin perderse en menús: acceso inmediato a la clasificación con respuesta visual instantánea y geolocalización en tiempo real de Puntos Verdes activos."
             >
                 <motion.div 
                     variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.15 } } }}
@@ -241,7 +241,7 @@ const ProjectSepara = () => {
                 title="Criterio de Diseño & Hábitos"
                 content={
                     <>
-                        SE-PA-RÁ validó una premisa clave: en iniciativas ciudadanas, la interfaz debe funcionar como facilitador de hábitos, no como enciclopedia. Al estructurar la información en respuestas accionables (dónde dejar, cómo limpiar, qué ganar), la experiencia de usuario reduce la fricción y fomenta la constancia cotidiana.
+                        SE-PA-RÁ validó una premisa fundamental de behavioral design: en iniciativas comunitarias, la interfaz debe operar como un facilitador de micro-hábitos, no como una enciclopedia. Cuando convertís dudas complejas en tres certezas tangibles (dónde llevarlo, cómo acondicionarlo y qué beneficio obtenés), la tasa de abandono se desploma y el compromiso se vuelve sostenible.
                     </>
                 }
             />
@@ -252,7 +252,7 @@ const ProjectSepara = () => {
                 content={
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-8)', alignItems: 'center' }}>
                         <div style={{ flex: isMobile ? '1 1 100%' : '1 1 400px', fontSize: '1rem', lineHeight: 1.75 }}>
-                            Este proyecto fue mi primer ejercicio integral de diseño de producto UX/UI, desarrollado durante mi formación especializada en diseño de experiencias. Me permitió experimentar el ciclo completo de diseño: desde la investigación inicial y arquitectura de información hasta el diseño visual y prototipado interactivo en Figma.
+                            Este proyecto consolidó mi base metodológica en investigación de usuarios, arquitectura de flujos y diseño conductual para apps nativas. Me permitió experimentar el ciclo integral: desde la hipótesis inicial y el modelado de arquetipos urbanos hasta la depuración de componentes atómicos de alta accesibilidad para uso con una sola mano y bajo la luz solar.
                         </div>
                             <motion.div
                                 whileHover={!isMobile ? { rotate: 1, scale: 1.03 } : {}}

@@ -113,8 +113,8 @@ const ProjectSmartock = () => {
 
             <ProjectSection
                 icon="⚡"
-                title="Smartock funcionaba, pero su interfaz había crecido más rápido que su diseño"
-                text="Smartock nació como una solución de gestión y punto de venta desarrollada por dos programadores. El motor técnico resolvía las transacciones comerciales de sus primeros clientes, pero con cada nueva función implementada, la interfaz acumulaba fricción: pantallas saturadas, flujos fragmentados y tecnicismos de base de datos que dificultaban la operación diaria de comercios reales."
+                title="Smartock procesaba transacciones, pero su interfaz crecía acumulando deuda técnica"
+                text="Smartock nació de la mano de dos desarrolladores que crearon un motor técnico robusto para puntos de venta comerciales. El backend funcionaba, pero a medida que sumaban requerimientos, la interfaz acumulaba fricción operativa: pantallas abarrotadas de métricas sin jerarquía, errores fiscales incomprensibles y flujos que obligaban a los comerciantes a seguir usando planillas de papel en paralelo. Me convocaron para asumir la dirección de producto UX/UI y transformar un software tosco en una plataforma ágil, escalable y comercializable bajo modelo de Marca Blanca (White-Label)."
             />
 
             <ProjectSection

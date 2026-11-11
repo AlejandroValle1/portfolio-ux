@@ -54,8 +54,8 @@ const ProjectAzafran = () => {
 
             <ProjectSection
                 icon="⚡"
-                title="¿Puede una interfaz digital transmitir el silencio, el aire y el ritmo de un menú con estrella Michelin?"
-                text="Todo comenzó de manera orgánica. Observando el ritual de pasos en Azafrán (Mendoza, Argentina) —la vajilla artesanal, la coreografía de sala y la curaduría enológica—, surgió una pregunta de diseño: ¿cómo es la antesala digital de este espacio? Al auditar el sitio web real, la experiencia se rompía: el menú vivía atrapado en un archivo PDF estático y el flujo de reservas expulsaba al comensal a OpenTable, una plataforma genérica de terceros ajena a la identidad del restaurante. El reto fue acortar la brecha entre la excelencia física del salón y su presencia digital."
+                title="¿Puede una interfaz digital transmitir el silencio, la calma y el ritual de un menú con Estrella Michelin?"
+                text="Todo comenzó con una observación directa. En el salón de Azafrán (Mendoza), cada paso está coreografiado: la vajilla artesanal, el silencio medido, la curaduría enológica y la atención milimétrica. Sin embargo, su antesala digital estaba completamente rota: el menú vivía en un archivo PDF estático y el botón de reserva expulsaba al comensal a OpenTable, una plataforma genérica que se quedaba con el 15% de comisión y degradaba la experiencia de marca a un trámite frío. Mi propuesta fue cerrar esa brecha: recuperar el control de la reserva y transformar la espera en un preludio sensorial."
             />
 
             {/* ════════════════════════════════

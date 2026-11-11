@@ -227,7 +227,7 @@ const About = () => {
                                     width: isMobile ? '100%' : 'auto'
                                 }}
                             >
-                                Conocer más sobre mí
+                                Conocé mi historia completa
                                 <motion.span
                                     variants={{
                                         initial: { x: 0 },

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 // eslint-disable-next-line no-unused-vars
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -25,12 +25,12 @@ const projectsData = [
         category: 'B2B SaaS · En Producción',
         badge: 'CASO DESTACADO',
         brandColor: '#FF5C28',
-        role: 'Lead UX/UI Designer',
+        role: 'Diseño UX/UI & Lógica de Negocio B2B',
         year: '2024',
         metric: 'En producción activa B2B',
         readingTime: '4 min de lectura',
         image: '/Mockup-home-smartock.webp',
-        imgScale: 1.05,
+        imgScale: 1.0,
         link: '/smartock',
         tags: ['Product Design', 'Design System', 'B2B SaaS', 'IA'],
         heroStats: {
@@ -46,9 +46,9 @@ const projectsData = [
         },
         hook: 'Descubrí cómo eliminamos 40 planillas de papel y redujimos a 0 los descuadres de inventario',
         intentDetails: {
-            job: 'Foco técnico: Tokens multiplataforma, componentes atómicos y hand-off listo para React.',
-            freelance: 'Foco negocio: Transformación digital integral de software legacy a un SaaS competitivo.',
-            explore: 'Exploración UX: Proceso iterativo de rediseño de dashboards y pruebas en mostrador.'
+            job: 'Me senté con los dos programadores del equipo para armar un sistema de tokens en Figma que se tradujera 1:1 en código React, eliminando la deuda técnica al maquetar.',
+            freelance: 'El dolor del comerciante era perder plata y tiempo con 40 planillas de papel. Mi meta fue que el balance de carnicería cerrara en tiempo real con cero descuadres.',
+            explore: 'Diseñé sin acceso a usuarios reales: investigué la lógica del despiece por mi cuenta y modelé un flujo que transforma tecnicismos de base de datos en pantallas operables.'
         }
     },
     {
@@ -59,12 +59,12 @@ const projectsData = [
         category: 'Mobile App · Gamificación',
         badge: 'UX RESEARCH & APP',
         brandColor: '#10B981',
-        role: 'Diseñador UX/UI End-to-End',
+        role: 'UX Research & Estrategia de Adopción',
         year: '2023',
         metric: '+85% retención del hábito',
         readingTime: '5 min de lectura',
         image: '/Mockup-home-separa.webp',
-        imgScale: 1.05,
+        imgScale: 1.0,
         link: '/separa',
         tags: ['UX Research', 'Gamificación', 'Mobile iOS/Android', 'Hábitos'],
         heroStats: {
@@ -74,15 +74,15 @@ const projectsData = [
         fiveW: {
             who: 'Vecinos urbanos, municipios y comercios barriales sostenibles',
             what: 'App móvil nativa que gamifica la separación de residuos con recompensas tangibles',
-            why: 'El 70% desea reciclar pero desiste por falta de puntos claros y ausencia de incentivos inmediatos',
+            why: 'La separación suele quedarse en buena intención: el hábito se quiebra por falta de puntos claros y ausencia de incentivos inmediatos',
             where: 'App nativa iOS y Android para uso cotidiano en el hogar y en la vía pública',
             how: 'Investigación con 3 protopersonas, mapa interactivo de Puntos Verdes y sistema de EcoPuntos'
         },
         hook: 'Mirá la metodología de UX Research que logró un 85% de retención del hábito de reciclaje',
         intentDetails: {
-            job: 'Foco técnico: Metodología de UX Research, tests de usabilidad y patrones nativos móviles.',
-            freelance: 'Foco negocio: Modelo de incentivos y alianzas con marcas para traccionar adopción.',
-            explore: 'Exploración UX: Flujos de onboarding, sitemaps y diseño en alta fidelidad.'
+            job: 'Estructuré componentes atómicos con áreas de toque amplias y alto contraste pensando en un vecino usando la app en la calle, con luz solar directa y una sola mano.',
+            freelance: 'El reciclaje falla cuando exige esfuerzo sin recompensa. Diseñé un sistema de EcoPuntos barriales para transformar la buena intención en un hábito cotidiano.',
+            explore: 'Mapeé el viaje del vecino frente al tacho: eliminé la enciclopedia de residuos y dejé solo 2 toques para saber qué va limpio, qué seco y dónde llevarlo.'
         }
     },
     {
@@ -93,12 +93,12 @@ const projectsData = [
         category: 'Rediseño Digital · Guía Michelin',
         badge: 'HOSPITALITY UX',
         brandColor: '#E11D48',
-        role: 'UX/UI & Digital Experience',
+        role: 'Experiencia de Producto & Conversión Directa',
         year: '2023',
         metric: '0 llamadas de reserva manual',
         readingTime: '3 min de lectura',
         image: '/Mockup-home-azafran.webp',
-        imgScale: 1.05,
+        imgScale: 1.0,
         link: '/azafran',
         tags: ['Gastronomía Michelin', 'Sistema de Reservas', 'Visual Design', 'UI/UX'],
         heroStats: {
@@ -114,9 +114,9 @@ const projectsData = [
         },
         hook: 'Conocé cómo logramos 100% de reservas directas sin comisiones con una dirección de arte gastronómica',
         intentDetails: {
-            job: 'Foco técnico: Jerarquía tipográfica editorial, accesibilidad y rendimiento en carga de medios.',
-            freelance: 'Foco negocio: Aumento de reservas directas, eliminación de comisiones y presencia premium.',
-            explore: 'Exploración UX: Comparativas antes/después y prototipo navegable del flujo de reserva.'
+            job: 'Prototipé las transiciones con curvas suaves (cubic-bezier) para validar que la calma y la elegancia del salón se sintieran naturales y fluidas en el navegador.',
+            freelance: 'Recuperamos el control de la reserva: en lugar de expulsar al comensal a una plataforma genérica como OpenTable, retuvimos el cobro y la experiencia dentro de la marca.',
+            explore: '¿Cómo diseñar el silencio de un restaurante Michelin? Saqué el menú del típico PDF estático y diseñé una narrativa editorial con divulgación progresiva.'
         }
     },
     {
@@ -127,12 +127,12 @@ const projectsData = [
         category: 'E-commerce · Arquitectura UX',
         badge: 'ARQUITECTURA UX',
         brandColor: '#3B82F6',
-        role: 'Information Architect & UI',
+        role: 'Arquitectura de Información & Embudo de Compra',
         year: '2023',
         metric: 'Low-fi a High-fi interactivo',
         readingTime: '4 min de lectura',
         image: '/Mockup-home-tienda_tecno.webp',
-        imgScale: 1.05,
+        imgScale: 1.0,
         link: '/tienda-tecno',
         tags: ['Arquitectura de Información', 'Wireframing', 'User Flow', 'E-commerce'],
         heroStats: {
@@ -148,9 +148,9 @@ const projectsData = [
         },
         hook: 'Explorá el proceso completo de arquitectura de información desde diagramas hasta prototipo interactivo',
         intentDetails: {
-            job: 'Foco técnico: Definición de flujos, diagramas de arquitectura y documentación de componentes.',
-            freelance: 'Foco negocio: Optimización del embudo de conversión y minimización de carritos abandonados.',
-            explore: 'Exploración UX: Estudio de protopersonas y evolución visual pantalla a pantalla.'
+            job: 'Diseñé un sistema modular de fichas técnicas donde conviven datos duros (sockets, consumos) para expertos con explicaciones claras para principiantes.',
+            freelance: 'El mayor abandono en hardware ocurre por miedo a comprar piezas incompatibles. Diseñé la web como un asesor visual que disipa dudas antes del checkout.',
+            explore: 'Modelé a Franco (gamer experto), Camila (estudiante primeriza) y Leonardo (práctico). Cada pantalla y filtro fue testeado para que ninguno se sintiera perdido.'
         }
     }
 ];
@@ -159,8 +159,8 @@ const Projects = () => {
     const { isMobile } = usePerformance();
     const { intent, name } = useVisitor();
     const stackContainerRef = useRef(null);
-    const [activeLensTab, setActiveLensTab] = useState({});
 
+    const currentLens = intent === 'job' ? 'job' : intent === 'freelance' ? 'freelance' : 'explore';
     const displayProjects = getSortedProjects(intent);
 
     // Animación de entrada para la primera tarjeta: se amplía de 0.88 a 1 al llegar al top
@@ -186,19 +186,19 @@ const Projects = () => {
 
     const getIntroSubtitle = () => {
         const cleanName = name.trim();
-        const prefix = cleanName ? `${cleanName}, ` : '';
-
         if (intent === 'job') {
-            return `${prefix}cada caso está sintetizado respondiendo al qué, para quién y cómo resolví la arquitectura de producto. Hacé clic para ver el caso en detalle.`;
+            return cleanName
+                ? `${cleanName}, proyectos donde cada decisión parte de una necesidad real: reducir fricción operativa, ordenar la lógica del negocio y construir sistemas escalables a la par de desarrollo.`
+                : 'Proyectos donde cada decisión parte de una necesidad real: reducir fricción operativa, ordenar la lógica del negocio y construir sistemas escalables a la par de desarrollo.';
         }
         if (intent === 'freelance') {
-            return `${prefix}descubrí el dolor de negocio que motivó cada proyecto y la solución tangible que llevé a producción. Hacé clic para abrir el caso de estudio.`;
+            return cleanName
+                ? `${cleanName}, casos donde el foco estuvo en entender el modelo del negocio y diseñar soluciones que ayuden a operar mejor, reducir costos y generar tracción real.`
+                : 'Casos donde el foco estuvo en entender el modelo del negocio y diseñar soluciones que ayuden a operar mejor, reducir costos y generar tracción real.';
         }
-        return `${prefix}recorré los proyectos con la estructura de las 5 W: quién, qué, por qué, dónde y cómo. Hacé clic para ver el proceso y prototipo completo.`;
-    };
-
-    const handleSelectLens = (projectId, tabId) => {
-        setActiveLensTab(prev => ({ ...prev, [projectId]: tabId }));
+        return cleanName
+            ? `${cleanName}, cuatro proyectos donde te muestro el razonamiento de fondo: el problema de negocio de origen, las decisiones estratégicas de diseño y cómo la experiencia responde a esa necesidad.`
+            : 'Cuatro proyectos donde te muestro el razonamiento de fondo: el problema de negocio de origen, las decisiones estratégicas de diseño y cómo la experiencia responde a esa necesidad.';
     };
 
     return (
@@ -228,7 +228,7 @@ const Projects = () => {
                         marginBottom: '8px'
                     }}
                 >
-                    Scrollytelling · Pantalla Completa
+                    PROYECTOS DESTACADOS
                 </motion.span>
 
                 <motion.h2
@@ -263,7 +263,7 @@ const Projects = () => {
                 </motion.p>
             </div>
 
-            {/* ─── STACK CONTAINER DE TARJETAS (MINI HEROES A PANTALLA COMPLETA) ─── */}
+            {/* ─── STACK CONTAINER DE TARJETAS (8PX GRID + SCROLL DWELL TIME) ─── */}
             <div
                 ref={stackContainerRef}
                 style={{
@@ -278,8 +278,6 @@ const Projects = () => {
 
                     const cardScale = isFirst ? firstCardScale : (isLast ? lastCardScale : 1);
                     const cardRadius = isFirst ? firstCardRadius : (isLast ? lastCardRadius : '0px');
-
-                    const currentLens = activeLensTab[project.id] || (intent === 'job' ? 'job' : intent === 'freelance' ? 'freelance' : 'explore');
 
                     return (
                         <div
@@ -300,7 +298,7 @@ const Projects = () => {
                             <motion.article
                                 style={{
                                     width: '100%',
-                                    height: isMobile ? 'auto' : '100%',
+                                    height: isMobile ? 'auto' : '100vh',
                                     opacity: isLast ? 1 : prevCardsOpacity,
                                     scale: cardScale,
                                     borderRadius: cardRadius,
@@ -333,12 +331,12 @@ const Projects = () => {
                                     }}
                                 />
 
-                                {/* Contenedor Principal del Mini Hero (Centrado y Compacto) */}
+                                {/* Contenedor Principal: Grilla estricta de 8px (padding 32px/48px, gap 24px) */}
                                 <div style={{
                                     width: '100%',
                                     maxWidth: '1360px',
                                     margin: '0 auto',
-                                    padding: isMobile ? '28px 16px' : '20px 48px',
+                                    padding: isMobile ? '24px 16px' : '24px 48px',
                                     display: 'flex',
                                     flexDirection: 'column',
                                     alignItems: 'center',
@@ -346,19 +344,19 @@ const Projects = () => {
                                     position: 'relative',
                                     zIndex: 1,
                                     height: isMobile ? 'auto' : '100%',
-                                    gap: isMobile ? '18px' : '14px'
+                                    gap: isMobile ? '16px' : '16px'
                                 }}>
 
-                                    {/* ─── 1. TOP BAR DEL MINI HERO: Badges + Titular de Impacto ─── */}
+                                    {/* ─── 1. TOP BAR: Badges + Titular + Tagline (Gap 8px) ─── */}
                                     <div style={{
                                         textAlign: 'center',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         alignItems: 'center',
-                                        gap: '6px',
+                                        gap: '8px',
                                         maxWidth: '860px'
                                     }}>
-                                        {/* 1. Badge de categoría centrado arriba solo */}
+                                        {/* Badge de categoría */}
                                         <div>
                                             <span style={{
                                                 fontSize: '0.68rem',
@@ -367,7 +365,7 @@ const Projects = () => {
                                                 fontWeight: 'var(--fw-black)',
                                                 color: project.brandColor,
                                                 backgroundColor: `color-mix(in srgb, ${project.brandColor} 12%, var(--surface-color))`,
-                                                padding: '4px 14px',
+                                                padding: '4px 16px',
                                                 borderRadius: 'var(--radius-pill)',
                                                 border: `1px solid color-mix(in srgb, ${project.brandColor} 30%, transparent)`,
                                                 display: 'inline-block'
@@ -376,17 +374,16 @@ const Projects = () => {
                                             </span>
                                         </div>
 
-                                        {/* 2. Subtítulo: Tipo de producto, año y rol */}
+                                        {/* Subtítulo: Categoría, año y rol */}
                                         <div style={{
                                             display: 'flex',
                                             alignItems: 'center',
                                             gap: '8px',
                                             flexWrap: 'wrap',
                                             justifyContent: 'center',
-                                            fontSize: '0.76rem',
+                                            fontSize: '0.78rem',
                                             fontWeight: 'var(--fw-medium)',
-                                            opacity: 0.82,
-                                            marginTop: '-2px'
+                                            opacity: 0.85
                                         }}>
                                             <span>{project.category}</span>
                                             <span style={{ opacity: 0.4 }}>•</span>
@@ -395,11 +392,11 @@ const Projects = () => {
                                             <span>👤 {project.role}</span>
                                         </div>
 
-                                        {/* Nombre del Proyecto a Escala Monumental */}
+                                        {/* Nombre del Proyecto */}
                                         <h3 style={{
-                                            fontSize: 'clamp(2.4rem, 4.4vw, 4rem)',
+                                            fontSize: 'clamp(2.25rem, 3.8vw, 3.5rem)',
                                             fontWeight: 'var(--fw-black)',
-                                            lineHeight: 1.02,
+                                            lineHeight: 1.05,
                                             letterSpacing: '-0.035em',
                                             margin: '0',
                                             color: 'var(--text-color)'
@@ -407,54 +404,77 @@ const Projects = () => {
                                             {project.title}
                                         </h3>
 
-                                        {/* Tagline / Value Proposition de Negocio */}
+                                        {/* Tagline de Negocio */}
                                         <p style={{
-                                            fontSize: isMobile ? '0.88rem' : '1.02rem',
-                                            lineHeight: 1.45,
+                                            fontSize: isMobile ? '0.88rem' : '1rem',
+                                            lineHeight: 1.5,
                                             fontWeight: 'var(--fw-medium)',
                                             color: 'var(--text-color)',
                                             opacity: 0.9,
                                             margin: '0 auto',
-                                            maxWidth: '740px'
+                                            maxWidth: isMobile ? '340px' : '560px',
+                                            textAlign: 'center',
+                                            textWrap: 'balance'
                                         }}>
                                             {project.tagline}
                                         </p>
                                     </div>
 
-                                    {/* ─── 2. CENTER STAGE: Mockup Protagónico Flanqueado por Stats ─── */}
+                                    {/* ─── 2. CENTER STAGE: Stage Panorámico Blanco Flanqueado por Satélites (Gap 24px) ─── */}
                                     <div style={{
                                         position: 'relative',
                                         width: '100%',
-                                        maxWidth: '1160px',
+                                        maxWidth: '1120px',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        margin: isMobile ? '8px 0' : '4px 0'
+                                        gap: isMobile ? '0' : '24px',
+                                        margin: '0'
                                     }}>
-                                        {/* Stat Flotante Izquierdo (Desktop) */}
+                                        {/* Satélite Izquierdo: Hito de Negocio (Desktop) */}
                                         {!isMobile && (
                                             <div style={{
-                                                position: 'absolute',
-                                                left: '20px',
-                                                top: '50%',
-                                                transform: 'translateY(-50%)',
+                                                position: 'relative',
                                                 zIndex: 3,
-                                                padding: '16px 20px',
-                                                borderRadius: '18px',
-                                                backgroundColor: 'color-mix(in srgb, var(--surface-solid) 80%, transparent)',
+                                                padding: '16px',
+                                                borderRadius: '16px',
+                                                backgroundColor: `color-mix(in srgb, ${project.brandColor} 5%, var(--surface-solid))`,
                                                 backdropFilter: 'blur(16px)',
                                                 WebkitBackdropFilter: 'blur(16px)',
-                                                border: '1px solid var(--border-inactive)',
-                                                boxShadow: '0 16px 36px rgba(0, 0, 0, 0.12)',
-                                                minWidth: '180px',
-                                                textAlign: 'left'
+                                                border: `1.5px solid color-mix(in srgb, ${project.brandColor} 48%, var(--border-inactive))`,
+                                                boxShadow: `0 16px 32px rgba(0, 0, 0, 0.16), 0 0 24px color-mix(in srgb, ${project.brandColor} 14%, transparent)`,
+                                                width: '184px',
+                                                textAlign: 'left',
+                                                flexShrink: 0
                                             }}>
+                                                {/* Indicador de nodo */}
                                                 <div style={{
-                                                    fontSize: 'clamp(1.2rem, 1.6vw, 1.6rem)',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '8px',
+                                                    fontSize: '0.66rem',
+                                                    textTransform: 'uppercase',
+                                                    letterSpacing: '0.08em',
+                                                    fontWeight: 'var(--fw-bold)',
+                                                    color: project.brandColor,
+                                                    marginBottom: '8px'
+                                                }}>
+                                                    <span style={{
+                                                        width: '6px',
+                                                        height: '6px',
+                                                        borderRadius: '50%',
+                                                        backgroundColor: project.brandColor,
+                                                        boxShadow: `0 0 8px ${project.brandColor}`,
+                                                        display: 'inline-block'
+                                                    }} />
+                                                    <span>Impacto</span>
+                                                </div>
+                                                <div style={{
+                                                    fontSize: 'clamp(1.15rem, 1.4vw, 1.38rem)',
                                                     fontWeight: 'var(--fw-black)',
                                                     color: project.brandColor,
-                                                    lineHeight: 1.1,
-                                                    marginBottom: '4px'
+                                                    lineHeight: 1.15,
+                                                    marginBottom: '8px'
                                                 }}>
                                                     {project.heroStats.left.value}
                                                 </div>
@@ -463,21 +483,21 @@ const Projects = () => {
                                                     fontWeight: 'var(--fw-bold)',
                                                     color: 'var(--text-color)',
                                                     lineHeight: 1.25,
-                                                    marginBottom: '2px'
+                                                    marginBottom: '4px'
                                                 }}>
                                                     {project.heroStats.left.label}
                                                 </div>
                                                 <div style={{
                                                     fontSize: '0.7rem',
-                                                    opacity: 0.7,
-                                                    lineHeight: 1.2
+                                                    opacity: 0.72,
+                                                    lineHeight: 1.3
                                                 }}>
                                                     {project.heroStats.left.sub}
                                                 </div>
                                             </div>
                                         )}
 
-                                        {/* Mockup Central de Escenario */}
+                                        {/* Mockup Central: Stage Panorámico Blanco Unificado (#FFFFFF, 24px radius, 560x280) */}
                                         <Link
                                             to={project.link}
                                             aria-label={`Ver caso de estudio ${project.title}`}
@@ -491,13 +511,22 @@ const Projects = () => {
                                                 cursor: 'pointer',
                                                 width: '100%',
                                                 maxWidth: isMobile ? '340px' : '560px',
-                                                transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease'
+                                                height: isMobile ? '192px' : '256px',
+                                                backgroundColor: '#FFFFFF',
+                                                borderRadius: '24px',
+                                                boxShadow: '0 24px 48px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+                                                overflow: 'hidden',
+                                                padding: isMobile ? '16px' : '16px 24px',
+                                                flexShrink: 1,
+                                                transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease'
                                             }}
                                             onMouseEnter={(e) => {
-                                                e.currentTarget.style.transform = 'translateY(-6px) scale(1.025)';
+                                                e.currentTarget.style.transform = 'translateY(-4px) scale(1.015)';
+                                                e.currentTarget.style.boxShadow = '0 32px 64px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2)';
                                             }}
                                             onMouseLeave={(e) => {
                                                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
+                                                e.currentTarget.style.boxShadow = '0 24px 48px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.1)';
                                             }}
                                         >
                                             <img
@@ -506,39 +535,58 @@ const Projects = () => {
                                                 style={{
                                                     width: 'auto',
                                                     maxWidth: '100%',
-                                                    maxHeight: isMobile ? '200px' : 'min(300px, 34vh)',
+                                                    maxHeight: '100%',
                                                     objectFit: 'contain',
                                                     display: 'block',
-                                                    filter: 'drop-shadow(0 24px 44px rgba(0, 0, 0, 0.32))',
-                                                    transform: `scale(${project.imgScale || 1})`
+                                                    transform: project.id === 'tienda-tecno' ? 'scale(1.18)' : 'scale(1.02)'
                                                 }}
                                             />
                                         </Link>
 
-                                        {/* Stat Flotante Derecho (Desktop) */}
+                                        {/* Satélite Derecho: Aporte UX (Desktop) */}
                                         {!isMobile && (
                                             <div style={{
-                                                position: 'absolute',
-                                                right: '20px',
-                                                top: '50%',
-                                                transform: 'translateY(-50%)',
+                                                position: 'relative',
                                                 zIndex: 3,
-                                                padding: '16px 20px',
-                                                borderRadius: '18px',
-                                                backgroundColor: 'color-mix(in srgb, var(--surface-solid) 80%, transparent)',
+                                                padding: '16px',
+                                                borderRadius: '16px',
+                                                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 5%, var(--surface-solid))',
                                                 backdropFilter: 'blur(16px)',
                                                 WebkitBackdropFilter: 'blur(16px)',
-                                                border: '1px solid var(--border-inactive)',
-                                                boxShadow: '0 16px 36px rgba(0, 0, 0, 0.12)',
-                                                minWidth: '180px',
-                                                textAlign: 'left'
+                                                border: '1.5px solid color-mix(in srgb, var(--accent-primary) 48%, var(--border-inactive))',
+                                                boxShadow: '0 16px 32px rgba(0, 0, 0, 0.16), 0 0 24px color-mix(in srgb, var(--accent-primary) 14%, transparent)',
+                                                width: '184px',
+                                                textAlign: 'left',
+                                                flexShrink: 0
                                             }}>
+                                                {/* Indicador de nodo */}
                                                 <div style={{
-                                                    fontSize: 'clamp(1.2rem, 1.6vw, 1.6rem)',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    gap: '8px',
+                                                    fontSize: '0.66rem',
+                                                    textTransform: 'uppercase',
+                                                    letterSpacing: '0.08em',
+                                                    fontWeight: 'var(--fw-bold)',
+                                                    color: 'var(--accent-primary)',
+                                                    marginBottom: '8px'
+                                                }}>
+                                                    <span style={{
+                                                        width: '6px',
+                                                        height: '6px',
+                                                        borderRadius: '50%',
+                                                        backgroundColor: 'var(--accent-primary)',
+                                                        boxShadow: '0 0 8px var(--accent-primary)',
+                                                        display: 'inline-block'
+                                                    }} />
+                                                    <span>Aporte UX</span>
+                                                </div>
+                                                <div style={{
+                                                    fontSize: 'clamp(1.15rem, 1.4vw, 1.38rem)',
                                                     fontWeight: 'var(--fw-black)',
                                                     color: 'var(--accent-primary)',
-                                                    lineHeight: 1.1,
-                                                    marginBottom: '4px'
+                                                    lineHeight: 1.15,
+                                                    marginBottom: '8px'
                                                 }}>
                                                     {project.heroStats.right.value}
                                                 </div>
@@ -547,14 +595,14 @@ const Projects = () => {
                                                     fontWeight: 'var(--fw-bold)',
                                                     color: 'var(--text-color)',
                                                     lineHeight: 1.25,
-                                                    marginBottom: '2px'
+                                                    marginBottom: '4px'
                                                 }}>
                                                     {project.heroStats.right.label}
                                                 </div>
                                                 <div style={{
                                                     fontSize: '0.7rem',
-                                                    opacity: 0.7,
-                                                    lineHeight: 1.2
+                                                    opacity: 0.72,
+                                                    lineHeight: 1.3
                                                 }}>
                                                     {project.heroStats.right.sub}
                                                 </div>
@@ -562,23 +610,27 @@ const Projects = () => {
                                         )}
                                     </div>
 
-                                    {/* Stats en Móvil (Fila compacta) */}
+                                    {/* Satélites en Móvil (Fila compacta integrada bajo el mockup) */}
                                     {isMobile && (
                                         <div style={{
                                             display: 'grid',
                                             gridTemplateColumns: '1fr 1fr',
-                                            gap: '12px',
+                                            gap: '16px',
                                             width: '100%',
                                             maxWidth: '340px'
                                         }}>
                                             <div style={{
-                                                padding: '10px 12px',
-                                                borderRadius: '14px',
-                                                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                                                border: '1px solid var(--border-inactive)',
-                                                textAlign: 'center'
+                                                padding: '16px',
+                                                borderRadius: '16px',
+                                                backgroundColor: `color-mix(in srgb, ${project.brandColor} 8%, var(--surface-solid))`,
+                                                border: `1px solid color-mix(in srgb, ${project.brandColor} 26%, var(--border-inactive))`,
+                                                textAlign: 'left'
                                             }}>
-                                                <div style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-black)', color: project.brandColor, lineHeight: 1.1, marginBottom: '2px' }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 'var(--fw-bold)', color: project.brandColor, marginBottom: '4px' }}>
+                                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: project.brandColor, display: 'inline-block' }} />
+                                                    <span>Impacto</span>
+                                                </div>
+                                                <div style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-black)', color: project.brandColor, lineHeight: 1.15, marginBottom: '4px' }}>
                                                     {project.heroStats.left.value}
                                                 </div>
                                                 <div style={{ fontSize: '0.72rem', fontWeight: 'var(--fw-bold)', opacity: 0.9 }}>
@@ -587,13 +639,17 @@ const Projects = () => {
                                             </div>
 
                                             <div style={{
-                                                padding: '10px 12px',
-                                                borderRadius: '14px',
-                                                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                                                border: '1px solid var(--border-inactive)',
-                                                textAlign: 'center'
+                                                padding: '16px',
+                                                borderRadius: '16px',
+                                                backgroundColor: 'color-mix(in srgb, var(--accent-primary) 8%, var(--surface-solid))',
+                                                border: '1px solid color-mix(in srgb, var(--accent-primary) 26%, var(--border-inactive))',
+                                                textAlign: 'left'
                                             }}>
-                                                <div style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)', lineHeight: 1.1, marginBottom: '2px' }}>
+                                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.62rem', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 'var(--fw-bold)', color: 'var(--accent-primary)', marginBottom: '4px' }}>
+                                                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'var(--accent-primary)', display: 'inline-block' }} />
+                                                    <span>Aporte UX</span>
+                                                </div>
+                                                <div style={{ fontSize: '1.05rem', fontWeight: 'var(--fw-black)', color: 'var(--accent-primary)', lineHeight: 1.15, marginBottom: '4px' }}>
                                                     {project.heroStats.right.value}
                                                 </div>
                                                 <div style={{ fontSize: '0.72rem', fontWeight: 'var(--fw-bold)', opacity: 0.9 }}>
@@ -603,72 +659,45 @@ const Projects = () => {
                                         </div>
                                     )}
 
-                                    {/* ─── 3. BOTTOM BAR: Lente Interactiva + Botón CTA Cinemático ─── */}
+                                    {/* ─── 3. BOTTOM BAR: Frase Adaptada + Botón CTA (Gap 16px) ─── */}
                                     <div style={{
                                         display: 'flex',
                                         flexDirection: 'column',
                                         alignItems: 'center',
-                                        gap: '10px',
+                                        gap: '16px',
                                         width: '100%',
-                                        maxWidth: '780px'
+                                        maxWidth: '720px',
+                                        marginTop: '0'
                                     }}>
-                                        {/* Switcher de Lente según Perfil */}
+                                        {/* Frase de perspectiva adaptada al perfil del visitante */}
                                         <div style={{
-                                            display: 'flex',
+                                            display: 'inline-flex',
                                             alignItems: 'center',
-                                            gap: '6px',
-                                            flexWrap: 'wrap',
-                                            justifyContent: 'center'
-                                        }}>
-                                            {[
-                                                { id: 'job', label: 'Técnico / Dev', icon: '🛠️' },
-                                                { id: 'freelance', label: 'Negocio / ROI', icon: '💼' },
-                                                { id: 'explore', label: 'UX & Proceso', icon: '🔍' }
-                                            ].map((tab) => {
-                                                const isCurrent = currentLens === tab.id;
-                                                return (
-                                                    <button
-                                                        key={tab.id}
-                                                        type="button"
-                                                        onClick={() => handleSelectLens(project.id, tab.id)}
-                                                        style={{
-                                                            padding: '4px 12px',
-                                                            borderRadius: 'var(--radius-pill)',
-                                                            border: isCurrent
-                                                                ? `1.5px solid ${project.brandColor}`
-                                                                : '1px solid var(--border-inactive)',
-                                                            backgroundColor: isCurrent
-                                                                ? `color-mix(in srgb, ${project.brandColor} 14%, var(--surface-color))`
-                                                                : 'rgba(255, 255, 255, 0.03)',
-                                                            color: isCurrent ? 'var(--text-color)' : 'var(--text-color)',
-                                                            fontSize: '0.72rem',
-                                                            fontWeight: isCurrent ? 'var(--fw-bold)' : 'var(--fw-medium)',
-                                                            cursor: 'pointer',
-                                                            display: 'inline-flex',
-                                                            alignItems: 'center',
-                                                            gap: '5px',
-                                                            transition: 'all 0.2s ease',
-                                                            opacity: isCurrent ? 1 : 0.75
-                                                        }}
-                                                    >
-                                                        <span>{tab.icon}</span>
-                                                        <span>{tab.label}</span>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-
-                                        {/* Texto dinámico de la lente activa */}
-                                        <div style={{
-                                            fontSize: '0.82rem',
+                                            justifyContent: 'center',
+                                            gap: '8px',
+                                            padding: isMobile ? '8px 16px' : '8px 24px',
+                                            borderRadius: 'var(--radius-pill)',
+                                            backgroundColor: `color-mix(in srgb, ${project.brandColor} 8%, var(--surface-solid))`,
+                                            border: `1px solid color-mix(in srgb, ${project.brandColor} 22%, var(--border-inactive))`,
+                                            fontSize: isMobile ? '0.78rem' : '0.85rem',
                                             fontWeight: 'var(--fw-medium)',
                                             color: 'var(--text-color)',
-                                            opacity: 0.85,
                                             textAlign: 'center',
                                             maxWidth: '680px',
-                                            lineHeight: 1.4
+                                            lineHeight: 1.5,
+                                            textWrap: 'balance'
                                         }}>
-                                            💡 {project.intentDetails[currentLens]}
+                                            <span style={{
+                                                color: project.brandColor,
+                                                fontSize: '0.9rem',
+                                                lineHeight: 1,
+                                                flexShrink: 0
+                                            }}>
+                                                ✦
+                                            </span>
+                                            <span style={{ opacity: 0.9 }}>
+                                                {project.intentDetails[currentLens]}
+                                            </span>
                                         </div>
 
                                         {/* Botón CTA Cinemático hacia el Caso de Estudio */}
@@ -679,19 +708,18 @@ const Projects = () => {
                                                 textDecoration: 'none',
                                                 backgroundColor: 'var(--accent-primary)',
                                                 color: 'var(--accent-contrast)',
-                                                padding: '12px 36px',
+                                                padding: isMobile ? '12px 24px' : '12px 32px',
                                                 borderRadius: 'var(--radius-pill)',
                                                 fontWeight: 'var(--fw-black)',
-                                                fontSize: '0.86rem',
+                                                fontSize: isMobile ? '0.82rem' : '0.875rem',
                                                 textTransform: 'uppercase',
                                                 letterSpacing: '0.08em',
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
-                                                gap: '10px',
+                                                gap: '8px',
                                                 boxShadow: '0 8px 24px var(--accent-glow)',
-                                                transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                                                marginTop: '2px'
+                                                transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
                                             }}
                                             onMouseEnter={(e) => {
                                                 e.currentTarget.style.transform = 'translateY(-2px) scale(1.02)';
@@ -715,7 +743,7 @@ const Projects = () => {
 
                 {/* Runway de scroll para que la 4ta tarjeta permanezca apilada y legible */}
                 {!isMobile && (
-                    <div style={{ height: '70vh', pointerEvents: 'none' }} aria-hidden="true" />
+                    <div style={{ height: '80vh', pointerEvents: 'none' }} aria-hidden="true" />
                 )}
             </div>
         </section>

@@ -86,8 +86,8 @@ const ProjectTienda = () => {
 
             <ProjectSection
                 icon="○"
-                title="Trasladar la confianza del mostrador físico al canal digital"
-                text="Comprar hardware de computación implica decisiones de alto costo y dudas técnicas complejas sobre compatibilidad (sockets, consumo, fuentes). En el local físico, el vendedor disipa esas dudas en el acto; en la web, la mayoría de las tiendas se limitan a listar especificaciones áridas, generando abandono por inseguridad. El reto fue diseñar un e-commerce que actúe como asesor visual, guiando al usuario sin importar su nivel técnico."
+                title="Comprar hardware no es como comprar ropa: el temor a la incompatibilidad que vacía los carritos"
+                text="Comprar hardware de computación implica desembolsos altos y una barrera técnica intimidante: sockets de procesador, consumo en watts, compatibilidad de memorias y cuellos de botella. En el mostrador de un local, el vendedor disipa esas dudas en el acto; en un e-commerce tradicional, el usuario se encuentra con una planilla fría de especificaciones técnicas y abandona la compra por miedo a equivocarse. Mi objetivo fue diseñar una arquitectura de información que actúe como un asesor de confianza en cada paso del embudo."
             />
 
             {/* ════════════════════════════════
@@ -146,7 +146,7 @@ const ProjectTienda = () => {
 
             <ProjectSection
                 icon="→"
-                title="Arquitectura de información orientada a la reducción de fricción"
+                title="Arquitectura de información: divulgación progresiva para que un novato y un pro compren con la misma seguridad"
                 text="Estructuré un embudo de compra con visibilidad de estado permanente: breadcrumbs en todo momento, desglose de costos en el carrito sin sorpresas de último momento y selección clara de método de entrega."
             >
                 <motion.div 
@@ -227,7 +227,7 @@ const ProjectTienda = () => {
                 title="Diseño Modular & Arquitectura para E-commerce"
                 content={
                     <>
-                        Tienda Tecno demostró que el diseño de un e-commerce técnico no debe elegir entre simpleza o profundidad: a través de <strong>divulgación progresiva</strong>, la pantalla ofrece primero lo esencial (compatibilidad, precio y entrega) y permite profundizar a demanda. Estructurar la experiencia pensando en perfiles opuestos enriqueció la arquitectura de todo el sistema.
+                        Tienda Tecno demostró que un e-commerce técnico no tiene que sacrificar profundidad para ser simple: mediante <strong>divulgación progresiva</strong>, la interfaz entrega primero los datos decisivos para la compra (compatibilidad asegurada, precio final y método de entrega) y ofrece el desglose técnico avanzado a demanda para los usuarios que lo necesitan.
                     </>
                 }
             />

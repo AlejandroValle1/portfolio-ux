@@ -1,52 +1,50 @@
 import React from 'react';
 import ToolIcons from '../components/ToolIcons';
 
-export const SEPARA_DATA = {
-    title: "SE-PA-RÁ",
-    tagline: <>SE‑PA‑RÁ nació de una <span className="editorial-highlight">inquietud concreta</span>: ¿cómo logramos que separar residuos sea parte de la rutina diaria? Mi objetivo fue diseñar una experiencia digital clara que motivara al <span className="editorial-highlight">accionar</span> ciudadano.</>,
-    figmaLink: "https://www.figma.com/proto/9tZ8o95QpwKsMJEE9Iqw96/Proyecto-SE-PA-RA?node-id=65-59&starting-point-node-id=65%3A55&t=ethJmLuKXdVEIEMc-1&hide-ui=1",
+export const SMARTOCK_DATA = {
+    title: "SMARTOCK",
+    tagline: <>De 40 planillas de papel a control de inventario y balance de despiece en tiempo real. Rediseño integral de un SaaS B2B con <span className="editorial-highlight">0 descuadres de caja</span> y arquitectura de tokens lista para React.</>,
+    figmaLink: "https://www.figma.com/design/A9KfW3BHOCaqBsTmKqzJEa/Smartock-Original?node-id=0-1&t=ENi9VSmvRBqclzMT-1",
     metadata: [
-        { label: "Rol", value: "UX/UI Designer" },
-        { label: "Alcance", value: "MVP" },
-        { label: "Contexto", value: "Proyecto Académico" },
+        { label: "Rol", value: "Product Designer" },
+        { label: "Producto", value: "SaaS B2B en producción" },
+        { label: "Equipo", value: "1 Designer + 2 Developers" },
+        { label: "Herramientas", value: <ToolIcons tools={['Figma', 'Gemini']} /> }
+    ]
+};
+
+export const AZAFRAN_DATA = {
+    title: "AZAFRÁN MENDOZA",
+    tagline: <>¿Cómo diseñar el silencio y la calma de un restaurante Michelin? Saqué el menú del típico PDF estático y creé un motor propio para <span className="editorial-highlight">recuperar el 100% de las reservas directas sin pagar comisiones</span>.</>,
+    figmaLink: "https://www.figma.com/make/a7RsHw8auTSX3JrWlGsz7g/Azafr%C3%A1n.resto.com?fullscreen=1&t=hzaBqowg5FKRjxoN-1&code-node-id=0-9",
+    metadata: [
+        { label: "Rol", value: "Product Designer" },
+        { label: "Alcance", value: "Experiencia de Producto & Conversión" },
+        { label: "Enfoque", value: "Hospitality UX & Micro-interacciones" },
         { label: "Herramientas", value: <ToolIcons /> }
     ]
 };
 
 export const TIENDA_DATA = {
     title: "TIENDA TECNO",
-    tagline: <>Tienda Tecno nace como respuesta a la necesidad de expandirse al <span className="editorial-highlight">mundo digital</span>. El objetivo era crear un <span style={{ whiteSpace: 'nowrap' }}>e-commerce</span> que no solo venda hardware, sino que asesore y acompañe al usuario en su compra.</>,
+    tagline: <>Comprar hardware genera temor a la incompatibilidad y abandono masivo del carrito. Diseñé una <span className="editorial-highlight">arquitectura de información guiada</span> que valida componentes en tiempo real, desde el wireframe Low-Fi hasta el prototipo interactivo.</>,
     figmaLink: "https://www.figma.com/proto/BerM7QNvQfAiNONrNjHLVX/Wireframe-Tienda-Tecno.?node-id=232-705&t=WoaQTWZcyQQrxDfD-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=232%3A705&hide-ui=1",
     metadata: [
         { label: "Rol", value: "UX/UI Designer" },
-        { label: "Alcance", value: "Diseño Integral" },
-        { label: "Tiempo", value: "4 Meses" },
+        { label: "Alcance", value: "Arquitectura UX & Embudo de Compra" },
+        { label: "Metodología", value: "Evolución Low-Fi a High-Fi" },
         { label: "Herramientas", value: <ToolIcons /> }
     ]
 };
 
-export const AZAFRAN_DATA = {
-    title: "AZAFRÁN MENDOZA",
-    tagline: <>Rediseñando la alta hospitalidad digital. Un sistema de reservas nativo y elástico para un restaurante con <span className="editorial-highlight">estrella Michelin</span>.</>,
-    figmaLink: "https://www.figma.com/make/a7RsHw8auTSX3JrWlGsz7g/Azafr%C3%A1n.resto.com?fullscreen=1&t=hzaBqowg5FKRjxoN-1&code-node-id=0-9",
+export const SEPARA_DATA = {
+    title: "SE-PA-RÁ",
+    tagline: <>Separar residuos suele quedarse en una buena intención: el hábito se quiebra frente al tacho ante la falta de certezas. Diseñé una app nativa con <span className="editorial-highlight">gamificación barrial y flujo en 2 toques</span> para transformar la intención en constancia cotidiana.</>,
+    figmaLink: "https://www.figma.com/proto/9tZ8o95QpwKsMJEE9Iqw96/Proyecto-SE-PA-RA?node-id=65-59&starting-point-node-id=65%3A55&t=ethJmLuKXdVEIEMc-1&hide-ui=1",
     metadata: [
-        { label: "Rol", value: "Product Designer" },
-        { label: "Alcance", value: "Rediseño de Producto" },
-        { label: "Enfoque", value: "UX/UI & Animación" },
+        { label: "Rol", value: "UX Research & Product Designer" },
+        { label: "Alcance", value: "Investigación, Flujos & Prototipo Mobile" },
+        { label: "Contexto", value: "Diseño para Cambio de Hábitos" },
         { label: "Herramientas", value: <ToolIcons /> }
     ]
 };
-
-export const SMARTOCK_DATA = {
-    title: "SMARTOCK",
-    tagline: <>Cómo transformé un sistema de gestión saturado en una plataforma clara para <span className="editorial-highlight">comercios que están pasando del papel al digital</span>.</>,
-    figmaLink: "https://www.figma.com/design/A9KfW3BHOCaqBsTmKqzJEa/Smartock-Original?node-id=0-1&t=ENi9VSmvRBqclzMT-1",
-    metadata: [
-        { label: "Rol", value: "Product Designer" },
-        { label: "Producto", value: "SaaS B2B en producción" },
-        { label: "Equipo", value: "Designer + 2 Developers" },
-        { label: "Herramientas", value: <ToolIcons tools={['Figma', 'Gemini']} /> }
-    ]
-};
-
-

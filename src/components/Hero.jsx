@@ -275,13 +275,20 @@ const Hero = () => {
     };
 
     const getTransformedHeroText = () => {
+        const clean = (name || '').trim();
         if (intent === 'job') {
-            return 'Diseño productos digitales donde cada flujo tiene una intención y cada componente responde a un sistema escalable con tokens, reduciendo la fricción tanto para el usuario como para el equipo de desarrollo.';
+            return clean
+                ? `${clean}, pienso el diseño como un puente entre producto e ingeniería. Como tu foco hoy es sumar diseño al equipo, te preparé un recorrido centrado en cómo resuelvo la arquitectura de sistemas, diseño con tokens atómicos y facilito la vida de los desarrolladores en el hand-off.`
+                : 'Pienso el diseño como un puente entre producto e ingeniería. Como tu foco hoy es sumar diseño al equipo, te preparé un recorrido centrado en cómo resuelvo la arquitectura de sistemas, diseño con tokens atómicos y facilito la vida de los desarrolladores en el hand-off.';
         }
         if (intent === 'freelance') {
-            return 'Transformo ideas y requerimientos de negocio en productos digitales viables y listos para producción, maximizando la claridad para los clientes y acelerando el tiempo de llegada al mercado.';
+            return clean
+                ? `${clean}, me enfoco en que cada pantalla y cada flujo responda a un objetivo de negocio concreto. Te voy a mostrar cómo trabajo productos de punta a punta: desde entender el problema comercial hasta dejar una interfaz clara, viable y lista para vender.`
+                : 'Me enfoco en que cada pantalla y cada flujo responda a un objetivo de negocio concreto. Te voy a mostrar cómo trabajo productos de punta a punta: desde entender el problema comercial hasta dejar una interfaz clara, viable y lista para vender.';
         }
-        return 'Diseño productos digitales estructurando flujos de comunicación claros que conectan las necesidades del usuario con los objetivos de negocio, reduciendo la fricción y la carga cognitiva en cada interacción.';
+        return clean
+            ? `${clean}, te invito a recorrer mi proceso de trabajo con total transparencia: los desafíos reales con los que me encontré, los caminos que descarté y el criterio con el que tomé cada decisión de diseño.`
+            : 'Te invito a recorrer mi proceso de trabajo con total transparencia: los desafíos reales con los que me encontré, los caminos que descarté y el criterio con el que tomé cada decisión de diseño.';
     };
 
     return (
@@ -994,16 +1001,17 @@ const Hero = () => {
                         justifyContent: 'center',
                         gap: '16px',
                         width: '100%',
-                        marginTop: 'var(--space-2)'
+                        marginTop: 'var(--space-4)'
                     }}
                 >
                     <motion.button
                         onClick={scrollToProjects}
-                        className="hero-cta btn-elegant"
+                        className="btn-elegant"
                         whileTap={{ scale: 0.98 }}
                         style={{
-                            padding: isMobile ? '12px 26px' : '14px 34px',
-                            minHeight: isMobile ? '46px' : '52px',
+                            padding: isMobile ? '0 24px' : '0 32px',
+                            height: isMobile ? '48px' : '52px',
+                            minHeight: isMobile ? '48px' : '52px',
                             fontSize: isMobile ? '0.88rem' : '0.96rem',
                             lineHeight: 1,
                             backgroundColor: 'var(--accent-primary)',
@@ -1018,7 +1026,8 @@ const Hero = () => {
                             letterSpacing: '0.05em',
                             cursor: 'pointer',
                             boxShadow: '0 8px 25px rgba(0, 0, 0, 0.2)',
-                            boxSizing: 'border-box'
+                            boxSizing: 'border-box',
+                            margin: 0
                         }}
                     >
                         <span>EXPLORÁ MI TRABAJO</span>
@@ -1037,8 +1046,9 @@ const Hero = () => {
                         rel="noopener noreferrer"
                         className="btn-elegant"
                         style={{
-                            padding: isMobile ? '12px 26px' : '14px 34px',
-                            minHeight: isMobile ? '46px' : '52px',
+                            padding: isMobile ? '0 24px' : '0 32px',
+                            height: isMobile ? '48px' : '52px',
+                            minHeight: isMobile ? '48px' : '52px',
                             fontSize: isMobile ? '0.88rem' : '0.96rem',
                             lineHeight: 1,
                             backgroundColor: 'var(--surface-color)',
@@ -1055,7 +1065,8 @@ const Hero = () => {
                             letterSpacing: '0.05em',
                             textDecoration: 'none',
                             cursor: 'pointer',
-                            boxSizing: 'border-box'
+                            boxSizing: 'border-box',
+                            margin: 0
                         }}
                     >
                         <span>DESCARGAR CV</span>
